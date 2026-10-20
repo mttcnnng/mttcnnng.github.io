@@ -37,7 +37,14 @@ for (const [id, expected] of [["builds", selectedWork], ["ideas", selectedIdeas]
 }
 const selectedWorkLabels = [...section(home, "builds").matchAll(/<strong>([^<]+)<\/strong>/g)].map((match) => match[1]);
 if (JSON.stringify(selectedWorkLabels) !== JSON.stringify(selectedWorkNames)) failures.push("Home selected work names or order differ from the approved list");
-if (idsIn(home).length !== 9 || home.includes('class="index-row"')) failures.push("Home still contains a full catalogue or extra historical selection");
+if (idsIn(home).length !== 10 || home.includes('class="index-row"')) failures.push("Home must contain the latest build, six selected works and three selected ideas");
+const latestBuild = section(home, "latest-build");
+if (JSON.stringify(idsIn(latestBuild)) !== JSON.stringify(["builds/my-dream-my-wish"])
+  || !latestBuild.includes('href="builds/my-dream-my-wish/"')
+  || !latestBuild.includes("My Dream, My Wish") || !latestBuild.includes("£1 Experiment")
+  || !existsSync(join(root, "builds/my-dream-my-wish/index.html"))) {
+  failures.push("Home latest build feature is missing or broken");
+}
 for (const fragment of ["builds", "startups", "ideas", "contact"]) {
   if (!home.includes(`id="${fragment}"`)) failures.push(`Home #${fragment} compatibility anchor is missing`);
 }
@@ -65,40 +72,51 @@ if (!journey.includes('class="journey-map"') || !journey.includes("A broader vie
 if (!journey.includes("This chapter isn't finished.") || !journey.includes('href="../workbench/"')) failures.push("Journey no longer ends at the unfinished present and Workbench");
 const confirmedWorkbench = [
   ["alphacapture", "AlphaCapture", "building"],
-  ["one-pound-experiment", "£1 Experiment", "building"],
   ["till", "TILL", "exploring"],
-  ["professional-memory", "Professional Memory", "exploring"],
+  ["professional-memory", "Professional Memory", "shelved"],
   ["hop", "Hop", "shelved"],
 ];
-if (workbench.reviewedAt !== "2026-09-23"
-  || !workbenchPage.includes('Last reviewed <time datetime="2026-09-23">23 Sep 2026</time>')) {
+if (workbench.reviewedAt !== "2026-10-20"
+  || !workbenchPage.includes('Last reviewed <time datetime="2026-10-20">20 Oct 2026</time>')) {
   failures.push("Workbench review date differs from the confirmed human review date");
 }
 if (JSON.stringify(workbench.entries.map(({ id, name, status }) => [id, name, status])) !== JSON.stringify(confirmedWorkbench)
-  || JSON.stringify(workbench.entries.map(({ sortOrder }) => sortOrder)) !== JSON.stringify([10, 20, 10, 20, 10])
-  || workbench.entries.some((entry) => !entry.visible || entry.url || entry.relatedIds.length
+  || JSON.stringify(workbench.entries.map(({ sortOrder }) => sortOrder)) !== JSON.stringify([10, 10, 20, 10])
+  || workbench.entries.some((entry) => !entry.visible || entry.id !== "alphacapture" && (entry.url || entry.relatedIds.length)
     || entry.startedAt || entry.updatedAt || entry.shelvedAt)) {
   failures.push("Workbench entries, status order, or manually confirmed fields differ from the approved set");
+}
+const alphaCapture = workbench.entries.find((entry) => entry.id === "alphacapture");
+if (alphaCapture?.url !== "https://alphacapture.com/"
+  || JSON.stringify(alphaCapture.relatedIds) !== JSON.stringify(["builds/harkster"])) {
+  failures.push("AlphaCapture must link to its public site and the related Harkster build");
 }
 if (workbench.entries.find((entry) => entry.id === "hop")?.shelvedReason
   !== "Interesting mechanic; distribution and verification looked harder than the value it created.") {
   failures.push("Hop's confirmed shelving reason changed");
 }
-if ((workbenchPage.match(/class="workbench-entry"/g) ?? []).length !== 5
+const shelved = workbenchPage.match(/<section class="workbench-group" aria-labelledby="workbench-shelved">[\s\S]*?<\/section>/)?.[0] ?? "";
+const memoryReason = "Still a good idea, but AI agent harnesses are developing too quickly to know whether a separate product is needed. Parked until that becomes clearer.";
+if (workbench.entries.find((entry) => entry.id === "professional-memory")?.shelvedReason !== memoryReason
+  || !shelved.includes("Professional Memory") || !shelved.includes(memoryReason)
+  || workbenchPage.includes("£1 Experiment")) {
+  failures.push("Professional Memory shelving reason or completed experiment removal is incorrect");
+}
+if ((workbenchPage.match(/class="workbench-entry"/g) ?? []).length !== 4
   || !workbenchPage.includes('<h2 id="workbench-building">Building</h2>')
   || !workbenchPage.includes('<h2 id="workbench-exploring">Exploring</h2>')
   || !workbenchPage.includes('<h2 id="workbench-shelved">Shelved</h2>')
   || workbenchPage.includes('id="workbench-thinking"')) {
-  failures.push("Workbench does not render two Building, two Exploring and one Shelved entry with Thinking empty");
+  failures.push("Workbench must render one Building, one Exploring and two Shelved entries with Thinking empty");
 }
 const homeWorkbench = home.match(/<section class="home-v2-section home-v2-workbench"[\s\S]*?<\/section>/)?.[0] ?? "";
 const previewIds = [...homeWorkbench.matchAll(/data-workbench-id="([^"]+)"/g)].map((match) => match[1]);
-if (JSON.stringify(previewIds) !== JSON.stringify(["alphacapture", "one-pound-experiment", "till"])
+if (JSON.stringify(previewIds) !== JSON.stringify(["alphacapture", "till"])
   || !homeWorkbench.includes("<h3>Building</h3>") || !homeWorkbench.includes("<h3>Exploring</h3>")
-  || !homeWorkbench.includes("£1 Experiment") || home.includes("My Dream, My Wish")
+  || homeWorkbench.includes("£1 Experiment")
   || !homeWorkbench.includes("See the Workbench")
   || home.includes("Professional Memory") || home.includes("Hop")) {
-  failures.push("Home Workbench preview differs from the approved three entries");
+  failures.push("Home Workbench preview must show AlphaCapture and TILL");
 }
 if (notes.notes.some((note) => note.status === "published")) failures.push("A Note was published during Gate C");
 if (sitemap.includes("https://mttcnnng.com/notes/")) failures.push("Empty Notes appears in the sitemap");
@@ -110,6 +128,6 @@ if (failures.length) {
   console.error(`Gate C validation failed with ${failures.length} issue(s):\n${failures.map((issue) => `- ${issue}`).join("\n")}`);
   process.exitCode = 1;
 } else {
-  console.log("Gate C validation passed: 6 selected works in the requested order, 3 selected ideas, 8 Journey chapters.");
+  console.log("Gate C validation passed: latest build, 6 selected works in the requested order, 3 selected ideas, 8 Journey chapters.");
   console.log("Legacy fragments, Journey anchors, populated Workbench, empty Notes, and editorial privacy checks passed.");
 }

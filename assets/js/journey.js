@@ -1,22 +1,139 @@
-const journeyChapters = document.querySelectorAll("[data-journey-chapter]");
+const journeyChapters = [...document.querySelectorAll("[data-journey-chapter]")];
 
 if (journeyChapters.length) {
-  document.documentElement.classList.add("journey-enhanced");
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  const chapterLinks = [...document.querySelectorAll(".journey-chapter-nav a")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let routes = [];
+  let measureFrame = 0;
+  let progressFrame = 0;
+  let activeChapter = -1;
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -18%", threshold: 0.08 },
-    );
-
-    for (const chapter of journeyChapters) observer.observe(chapter);
-  } else {
-    for (const chapter of journeyChapters) chapter.classList.add("is-revealed");
+  function svgElement(tag, attributes) {
+    const element = document.createElementNS(svgNamespace, tag);
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    return element;
   }
+
+  // Resolve a branch against the real curve, so its junction stays attached.
+  function pointAtHeight(path, height, length) {
+    let low = 0;
+    let high = length;
+    for (let step = 0; step < 14; step += 1) {
+      const middle = (low + high) / 2;
+      if (path.getPointAtLength(middle).y < height) low = middle;
+      else high = middle;
+    }
+    return path.getPointAtLength((low + high) / 2);
+  }
+
+  function updateProgress() {
+    progressFrame = 0;
+    const readingPosition = window.scrollY + window.innerHeight * 0.6;
+    let nextActive = 0;
+
+    routes.forEach((route, index) => {
+      const progress = reducedMotion.matches ? 1
+        : Math.max(0, Math.min(1, (readingPosition - route.top) / route.historyHeight));
+      route.progress.style.strokeDashoffset = (1 - progress).toFixed(4);
+      route.chapter.classList.toggle("is-traversed", readingPosition >= route.top + route.stopY);
+      for (const branch of route.branches) {
+        branch.element.classList.toggle("is-branch-reached", readingPosition >= route.top + branch.y);
+      }
+      if (readingPosition >= route.top + route.stopY) nextActive = index;
+    });
+
+    if (nextActive === activeChapter) return;
+    activeChapter = nextActive;
+    journeyChapters.forEach((chapter, index) => chapter.classList.toggle("is-active-chapter", index === activeChapter));
+    chapterLinks.forEach((link, index) => {
+      link.classList.toggle("is-active", index === activeChapter);
+      if (index === activeChapter) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function scheduleProgress() {
+    if (!progressFrame) progressFrame = window.requestAnimationFrame(updateProgress);
+  }
+
+  function measureRoutes() {
+    measureFrame = 0;
+    const scrollY = window.scrollY;
+    routes = journeyChapters.map((chapter) => {
+      const svg = chapter.querySelector(".journey-chapter__route");
+      const number = chapter.querySelector(".journey-chapter__number");
+      const stop = chapter.querySelector(".journey-chapter__stop");
+      const bounds = svg.getBoundingClientRect();
+      const chapterBounds = chapter.getBoundingClientRect();
+      const numberBounds = number.getBoundingClientRect();
+      const centre = bounds.width / 2;
+      const stopY = numberBounds.top + numberBounds.height / 2 - bounds.top;
+      const anchor = chapter.querySelector(".journey-anchor");
+      const trail = chapter.querySelector(".journey-trail");
+      const lead = anchor ?? trail;
+      const leadBounds = lead.getBoundingClientRect();
+      const leadY = leadBounds.top - bounds.top + (anchor ? 64 : 40);
+      const isLeft = leadBounds.left < bounds.left;
+      const bend = centre + (isLeft ? -1 : 1) * Math.min(20, bounds.width * 0.25);
+      const firstControl = Math.max(0, Math.min(120, (leadY - stopY) * 0.4));
+      const lastControl = Math.max(0, Math.min(160, (bounds.height - leadY) * 0.4));
+      const opening = `M ${centre} 0 L ${centre} ${stopY} C ${centre} ${stopY + firstControl}, ${bend} ${leadY - firstControl}, ${bend} ${leadY}`;
+      const ending = ` C ${bend} ${leadY + lastControl}, ${centre} ${bounds.height - lastControl}, ${centre} ${bounds.height}`;
+      const isOpen = chapter.classList.contains("journey-chapter--open");
+      const history = isOpen ? opening : opening + ending;
+      const line = svg.querySelector(".journey-route__line");
+      const progress = svg.querySelector(".journey-route__progress");
+
+      svg.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+      svg.querySelector(".journey-route__rail").setAttribute("d", opening + ending);
+      line.setAttribute("d", history);
+      progress.setAttribute("d", history);
+      if (isOpen) svg.querySelector(".journey-route__future").setAttribute("d", `M ${bend} ${leadY}${ending}`);
+      stop.style.top = `${numberBounds.top + numberBounds.height / 2 - chapterBounds.top}px`;
+
+      let branchGroup = svg.querySelector(".journey-route__branches");
+      if (!branchGroup) {
+        branchGroup = svgElement("g", { class: "journey-route__branches" });
+        svg.append(branchGroup);
+      }
+      branchGroup.replaceChildren();
+      const length = line.getTotalLength();
+      const branches = [];
+
+      for (const target of [anchor, trail].filter(Boolean)) {
+        const targetBounds = target.getBoundingClientRect();
+        const y = targetBounds.top - bounds.top + (target === anchor ? 64 : 40);
+        const junction = pointAtHeight(line, y, length);
+        const left = targetBounds.left < bounds.left;
+        const endX = (left ? targetBounds.right : targetBounds.left) - bounds.left;
+        const element = svgElement("g", {});
+        element.append(
+          svgElement("path", { class: "journey-route__branch", d: `M ${junction.x} ${junction.y} L ${endX} ${y}` }),
+          svgElement("circle", { class: "journey-route__pin", cx: endX, cy: y, r: 4 }),
+        );
+        branchGroup.append(element);
+        branches.push({ element, y });
+      }
+
+      return { chapter, progress, branches, stopY, top: bounds.top + scrollY, historyHeight: isOpen ? leadY : bounds.height };
+    });
+    document.documentElement.classList.add("journey-enhanced");
+    updateProgress();
+  }
+
+  function scheduleMeasure() {
+    if (!measureFrame) measureFrame = window.requestAnimationFrame(measureRoutes);
+  }
+
+  window.addEventListener("scroll", scheduleProgress, { passive: true });
+  window.addEventListener("resize", scheduleMeasure, { passive: true });
+  window.addEventListener("load", scheduleMeasure, { once: true });
+  reducedMotion.addEventListener?.("change", scheduleProgress);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(scheduleMeasure);
+    for (const chapter of journeyChapters) observer.observe(chapter);
+  }
+  if (document.fonts) document.fonts.ready.then(scheduleMeasure);
+  scheduleMeasure();
 }

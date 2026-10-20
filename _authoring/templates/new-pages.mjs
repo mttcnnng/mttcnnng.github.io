@@ -128,6 +128,7 @@ ${entries.map((entry) => {
     return `<a href="../${page.path.slice(1)}">${escapeHtml(page.listing.title)}</a>`;
   });
   const optional = [
+    ...(entry.details ?? []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`),
     entry.startedAt && `<p class="workbench-entry__meta">Started ${escapeHtml(entry.startedAt)}</p>`,
     entry.updatedAt && `<p class="workbench-entry__meta">Updated ${escapeHtml(entry.updatedAt)}</p>`,
     status === "shelved" && entry.shelvedAt && `<p class="workbench-entry__meta">Shelved ${escapeHtml(entry.shelvedAt)}</p>`,

@@ -1,23 +1,19 @@
 {
-  "reviewedAt": "2026-09-23",
+  "reviewedAt": "2026-10-20",
   "entries": [
     {
       "id": "alphacapture",
       "name": "AlphaCapture",
-      "description": "Turning investment language into structured, measurable objects that can be distributed, evaluated and consumed by people or machines.",
+      "description": "A lot of good investment thinking gets buried in research, emails and conversations. I'm building AlphaCapture to pull out the actual idea, keep track of where it came from and see what happened to it.",
+      "details": [
+        "With Harkster, I was organising the research. With AlphaCapture, I want to get at the thinking inside it: what is the view, how might you trade it, and what would need to happen? Then come back later and work out what held up, what didn't, and whether the timing or the way you traded it made the difference.",
+        "I'm still building the private product. The free Research Directory is already live, with official institutions, independent analysts and specialist providers in one place."
+      ],
       "status": "building",
       "sortOrder": 10,
       "visible": true,
-      "relatedIds": []
-    },
-    {
-      "id": "one-pound-experiment",
-      "name": "£1 Experiment",
-      "description": "An exercise in building something stupidly simple that can earn £1. Self-imposed constraints force me to learn the payment process, marketing, trust and, ultimately, what makes somebody decide something is worth paying for.",
-      "status": "building",
-      "sortOrder": 20,
-      "visible": true,
-      "relatedIds": []
+      "relatedIds": ["builds/harkster"],
+      "url": "https://alphacapture.com/"
     },
     {
       "id": "till",
@@ -32,7 +28,8 @@
       "id": "professional-memory",
       "name": "Professional Memory",
       "description": "A lightweight way for chats, agents and coding sessions to leave behind a useful record of what changed, what was decided and what might be worth sharing.",
-      "status": "exploring",
+      "status": "shelved",
+      "shelvedReason": "Still a good idea, but AI agent harnesses are developing too quickly to know whether a separate product is needed. Parked until that becomes clearer.",
       "sortOrder": 20,
       "visible": true,
       "relatedIds": []

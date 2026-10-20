@@ -86,7 +86,10 @@ for (const file of pages) {
   if (meta(html, "og:description", "property") !== description || meta(html, "twitter:description") !== description) {
     failures.push(`${label} social descriptions do not match the meta description.`);
   }
-  const expectedSocial = label === "builds/mp3-home-player/index.html"
+  const isWishingWell = label === "builds/my-dream-my-wish/index.html";
+  const expectedSocial = isWishingWell
+    ? "https://mttcnnng.com/assets/img/builds/my-dream-my-wish-launch.png"
+    : label === "builds/mp3-home-player/index.html"
     ? "https://mttcnnng.com/assets/img/builds/mp3-home-player-social.jpg"
     : "https://mttcnnng.com/assets/img/social-matt-canning.jpg";
   const ogImage = meta(html, "og:image", "property");
@@ -96,7 +99,7 @@ for (const file of pages) {
   if (!meta(html, "og:image:alt", "property") || meta(html, "twitter:image:alt") !== meta(html, "og:image:alt", "property")) {
     failures.push(`${label} social image alt metadata is missing or inconsistent.`);
   }
-  if (meta(html, "og:image:width", "property") !== "1200" || meta(html, "og:image:height", "property") !== "630" || meta(html, "og:image:type", "property") !== "image/jpeg") {
+  if (meta(html, "og:image:width", "property") !== "1200" || meta(html, "og:image:height", "property") !== "630" || meta(html, "og:image:type", "property") !== (isWishingWell ? "image/png" : "image/jpeg")) {
     failures.push(`${label} social image dimensions or type are incorrect.`);
   }
   if (meta(html, "og:url", "property") !== expectedCanonical) failures.push(`${label} Open Graph URL differs from canonical.`);
@@ -182,6 +185,12 @@ for (const file of pages) {
       if (reference && !existsSync(localTarget(file, reference).target)) failures.push(`${label} srcset reference ${reference} does not resolve.`);
     }
   }
+}
+
+const wishingWellCard = readFileSync(join(root, "assets/img/builds/my-dream-my-wish-launch.png"));
+if (wishingWellCard.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a"
+  || wishingWellCard.readUInt32BE(16) !== 1200 || wishingWellCard.readUInt32BE(20) !== 630) {
+  failures.push("My Dream, My Wish social card is not a 1200×630 PNG.");
 }
 
 for (const path of ["assets/img/social-matt-canning.jpg", "assets/img/builds/mp3-home-player-social.jpg"]) {

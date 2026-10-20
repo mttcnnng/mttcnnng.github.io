@@ -8,6 +8,15 @@ export function publicTitle(title) {
 }
 
 export function socialImage(page) {
+  if (page.id === "builds/my-dream-my-wish") {
+    return {
+      url: `${origin}/assets/img/builds/my-dream-my-wish-launch.png`,
+      alt: "My Dream, My Wish: a gold coin on a stone wishing well",
+      width: 1200,
+      height: 630,
+      type: "image/png",
+    };
+  }
   const isMp3 = page.id === "builds/mp3-home-player";
   return {
     url: `${origin}/assets/img/${isMp3 ? "builds/mp3-home-player-social.jpg" : "social-matt-canning.jpg"}`,

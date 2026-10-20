@@ -11,7 +11,7 @@ publishes the repository root; it does not run the generator.
 
 ## Structure
 
-- `index.html` is a selective introduction with six works, three ideas, a
+- `index.html` is a selective introduction with a latest-build feature, six selected works, three ideas, a
   Workbench preview, a Journey bridge and career context. Archive owns the full
   historical catalogue.
 - `builds/*/index.html` contains static build detail pages for the portfolio.
@@ -28,12 +28,15 @@ publishes the repository root; it does not run the generator.
 - `assets/css/journey.css` contains the Journey page's path, waypoint, chapter,
   and responsive layout rules.
 - `assets/js/main.js` updates the current year when JavaScript is available.
-- `assets/js/journey.js` progressively reveals Journey route segments as they
-  enter the viewport; all Journey content works without it.
+- `assets/js/journey.js` fits the Journey route and its project branches to the
+  page layout, tracks reading progress and marks the active chapter. Numbered
+  stops and a static route remain visible without JavaScript; reduced motion
+  shows the completed route without scroll drawing.
 - `assets/img/profile-matt.webp` is the displayed Home portrait; its original
   `profile-matt.png` is retained.
 - `assets/img/social-matt-canning.jpg` is the shared 1200×630 social card;
-  MP3 Home Player uses `assets/img/builds/mp3-home-player-social.jpg`.
+  MP3 Home Player uses `assets/img/builds/mp3-home-player-social.jpg`, and
+  My Dream, My Wish uses `assets/img/builds/my-dream-my-wish-launch.png`.
 - `assets/img/world-map.svg` is the optimized Natural Earth map shown in a
   closed, career-wide context disclosure in Journey Chapter 04.
 - `assets/img/builds/` contains generated and reused images for builds. Original
@@ -45,7 +48,7 @@ publishes the repository root; it does not run the generator.
 - `assets/img/journey/` contains optimized chapter-anchor images for Journey.
 - `assets/favicon.svg` is the monochrome site favicon.
 - `CNAME` configures `mttcnnng.com` as the GitHub Pages custom domain.
-- `_authoring/catalog.json` lists the 49 original pages. Each
+- `_authoring/catalog.json` lists the 49 original pages and subsequent additions. Each
   `_authoring/pages/<id>/` directory holds publication-safe metadata in
   `page.json` and public main content in `content.html`.
   `_authoring/templates/` holds four shared head templates and the site shell
@@ -122,11 +125,19 @@ public evidence is checked against the small manifest above. The shared site she
 head metadata remain the same in both modes; editorial pages use a restrained
 prose-first layout with technical notes where the source supports them.
 
+New details use editorial rendering. Add their ID to the catalogue and an entry
+to the appropriate Journey chapter. The generator includes them in Archive and
+appends their routes to the sitemap without changing the original sitemap base.
+My Dream, My Wish is the first addition: the completed £1 Experiment, now a
+2026 build with its own page and a latest-build feature on Home. Its well and
+launch artwork are reused from the product's original assets.
+
 `_authoring/templates/metadata.mjs` applies the public title rule and resolves
 social images. Most titles end in `| Matt Canning`; long project titles stay
 shorter. The MPFrequency build and startup retain distinct titles. All pages
 use a 1200×630 social card with dimensions and alt metadata, and MP3 Home
-Player uses its original photograph. The empty Notes index is `noindex` and
+Player uses its original photograph. My Dream, My Wish uses its launch artwork,
+with a smaller WebP copy for the page itself. The empty Notes index is `noindex` and
 excluded from the sitemap until a Note is published; `robots.txt` remains the
 production policy. The optional homepage JSON-LD was left out of Gate E.
 
@@ -154,12 +165,14 @@ career-wide context and are not confined to Chapter 04's dates.
 ### Workbench
 
 Edit `_authoring/workbench.json` to add or update the manually confirmed entries.
-The current `reviewedAt` is `2026-09-23`; it is an editorial review date, not a
+The current `reviewedAt` is `2026-10-20`; it is an editorial review date, not a
 generated timestamp. Each entry has a stable
 lowercase `id`, `name`, `description`, `status`, `sortOrder`, `visible`, and
 `relatedIds`. Supported statuses are `building`, `exploring`, `thinking`, and
 `shelved`. Optional fields are `startedAt`, `shelvedAt`, `shelvedReason`,
-`url`, and `updatedAt`; dates use `YYYY-MM-DD`, and public URLs use HTTPS.
+`url`, `updatedAt`, and `details`; dates use `YYYY-MM-DD`, and public URLs use HTTPS.
+Use `details` for an optional array of extra plain-text paragraphs after the
+description. The generator escapes each paragraph before rendering it.
 
 Entry shape (illustrative only; no entry is seeded):
 
@@ -254,14 +267,14 @@ node tools/validate-gate-c.mjs
 node tools/validate-gate-d.mjs
 ```
 
-The site validator checks all 57 pages, including `404.html`. The Journey
-validator requires all 46 catalogue records to appear exactly once as Journey
+The site validator checks all generated pages, including `404.html`. The Journey
+validator requires all catalogue detail records to appear exactly once as Journey
 entries, with valid local targets and matching type totals. The Gate B
 validator checks all Archive views and preservation of historical detail
 anchors, headings, media and routes for the 40 unchanged legacy pages. The
 Gate C validator checks the selective Home composition and Journey changes.
-The Gate D validator checks that only the six approved pilots use editorial
-rendering, compares their evidence baseline with public media, links and
+The Gate D validator preserves the historical six editorial / 40 legacy split
+while allowing new editorial details, compares the pilots' evidence baseline with public media, links and
 anchors, and checks selected facts. If local factual-audit notes are present,
 an active unresolved issue on a pilot blocks validation. Optional historical
 details do not block an otherwise factual page. Private TODOs remain in

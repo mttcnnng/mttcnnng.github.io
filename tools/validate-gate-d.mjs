@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
 const catalog = JSON.parse(read("_authoring/catalog.json"));
+const baseline = JSON.parse(read("_authoring/baseline.json"));
 const originalEvidence = JSON.parse(read("_authoring/legacy-evidence-baseline.json"));
 const pilots = [
   "builds/harkster",
@@ -85,6 +86,10 @@ let editorialCount = 0;
 let legacyCount = 0;
 for (const id of catalog.pages.filter((value) => /^(?:builds|startups|ideas)\//.test(value))) {
   const page = JSON.parse(read(`_authoring/pages/${id}/page.json`));
+  if (!Object.hasOwn(baseline.pages, page.output)) {
+    if (page.rendering !== "editorial") failures.push(`${id}: new details must use editorial rendering`);
+    continue;
+  }
   const isPilot = expected.has(id);
   if (page.rendering !== (isPilot ? "editorial" : "legacy")) failures.push(`${id}: unexpected rendering mode`);
   if (page.rendering === "editorial") editorialCount += 1;

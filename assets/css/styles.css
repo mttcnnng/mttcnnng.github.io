@@ -449,6 +449,37 @@ h1 {
   line-height: 1.7;
 }
 
+.home-v2-latest {
+  display: grid;
+  align-items: center;
+  gap: 32px;
+}
+
+.home-v2-latest__copy > p:not(.eyebrow) {
+  margin-top: 20px;
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-v2-latest__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 760px) {
+  .home-v2-latest {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .home-v2-latest__image {
+    height: 310px;
+    object-fit: cover;
+  }
+}
+
 .home-v2-workbench__preview {
   max-width: 650px;
   margin-top: 28px;

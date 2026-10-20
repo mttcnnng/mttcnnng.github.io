@@ -1,0 +1,57 @@
+    <main id="main-content" class="page-shell editorial-detail editorial-detail--build">
+      <a class="back-link" href="../../archive/builds/"><span aria-hidden="true">&larr;</span> Builds archive</a>
+      <header class="editorial-detail__hero">
+        <p class="editorial-detail__meta">2026 <span aria-hidden="true">·</span> Build <span aria-hidden="true">·</span> The £1 Experiment</p>
+        <h1 id="page-title">My Dream, My Wish</h1>
+        <p class="editorial-detail__lede">An exercise in earning a single pound became a private wishing well on the internet. Buy a coin, make a wish you never share, and let it go.</p>
+        <a class="editorial-detail__link" href="https://mydreammywish.com/" target="_blank" rel="noopener">Visit the well <span aria-hidden="true">&nearr;</span></a>
+      </header>
+
+      <div class="editorial-detail__body">
+        <section class="editorial-detail__section" aria-labelledby="wish-origin">
+          <h2 id="wish-origin">The smallest possible brief</h2>
+          <p>I gave myself a deliberately small challenge: build something stupidly simple that could earn £1. It would force me to learn the bits around the software—payments, marketing, trust and why somebody would actually pay.</p>
+          <p>It became a wishing well on the internet. The idea was simple. Making everything around that pound work properly took rather more effort.</p>
+        </section>
+
+        <figure class="editorial-detail__figure">
+          <img src="../../assets/img/builds/my-dream-my-wish-launch.webp" alt="My Dream, My Wish launch artwork: a gold coin on a stone well beneath the question What will you wish for?" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Launch artwork for My Dream, My Wish. The invitation is simple; the wish stays private.</figcaption>
+        </figure>
+
+        <section class="editorial-detail__section" aria-labelledby="wish-experience">
+          <h2 id="wish-experience">Making a webpage feel like a place</h2>
+          <p>The experience begins at an old stone well. You pick up a coin, pause and throw it. The camera follows it over the rim, through the water and down to a quiet resting place. A little movement, sound, light and stillness do most of the work.</p>
+          <p>That pause before the throw matters. Picking up or putting down the coin doesn't spend it; a deliberate throw does. The gesture is forgiving, the coin is assisted into the well, and there is a keyboard route through the same ritual. Sound is optional.</p>
+          <p>I built the scene around original generated artwork, a Three.js coin and a 3D well interior, with custom water, camera movement and audio. The descent is art-directed rather than a physical simulation: the aim is to make the moment feel right.</p>
+        </section>
+
+        <section class="editorial-detail__section" aria-labelledby="wish-privacy">
+          <h2 id="wish-privacy">The wish never enters the system</h2>
+          <p>There is no box to type into. The site never asks for, receives or stores the wish. There is no generated answer and no promise that paying will make anything come true. The product is the moment of making the wish.</p>
+          <p>Afterwards, you can save or share an optional keepsake without revealing what you wished for. The image is made locally in the browser. Gifting follows the same principle: send someone a coin through a private link and leave their wish to them.</p>
+        </section>
+
+        <section class="editorial-detail__section" aria-labelledby="wish-payments">
+          <h2 id="wish-payments">A pound still needs a proper payment system</h2>
+          <p>Taking a pound still means dealing with failed payments, interrupted sessions, refunds and people coming back for an unused coin. Gifting adds another question: who owns it now?</p>
+          <p>Stripe handles checkout, with a Cloudflare Worker and D1 keeping track of payments and coins. A payment must only issue one coin, a gift can only be claimed once, and a refunded unused coin must stop working. If the graphics fail, people still need access to recovery and payment help.</p>
+        </section>
+
+        <section class="editorial-detail__technical" aria-labelledby="wish-technical">
+          <h2 id="wish-technical">Technical notes</h2>
+          <dl>
+            <div><dt>Experience</dt><dd>Vanilla JavaScript and CSS · Three.js · custom camera, water and audio work</dd></div>
+            <div><dt>Payments &amp; state</dt><dd>Stripe Checkout · Cloudflare Workers · D1 · server-verified payments, coin ownership, gifting and refunds</dd></div>
+            <div><dt>Delivery</dt><dd>Vite · static assets with a serverless payment backend · separate test and live environments</dd></div>
+            <div><dt>Reach</dt><dd>Eleven languages · six currencies · keyboard interaction · optional sound · local keepsake export</dd></div>
+          </dl>
+        </section>
+
+        <section class="editorial-detail__section" aria-labelledby="wish-finished">
+          <h2 id="wish-finished">Where I ended up</h2>
+          <p>My Dream, My Wish reached v1.0 in October 2026. Along the way, the £1 challenge picked up gifting, keepsakes, eleven languages and six currencies. Each offered value still buys one coin and the same experience.</p>
+          <p>The build is finished and live. It grew a bit beyond the original brief, but it did what I wanted: made me work through the whole process, from someone deciding to buy a coin to what happens when they need a refund.</p>
+        </section>
+      </div>
+    </main>

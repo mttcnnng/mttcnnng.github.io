@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This is a static GitHub Pages portfolio with no framework or backend. A dependency-free Node generator reads `_authoring/` and writes checked-in public HTML. The root `index.html` is the selective homepage with six works; `archive/` holds the complete historical catalogue, and `workbench/` holds current work. Detail pages live under `builds/`, `ideas/`, and `startups/`; exactly six use editorial rendering and 40 retain legacy content. `journey/` is the eight-chapter timeline. Shared styling is in `assets/css/styles.css`, Journey styling in `assets/css/journey.css`, and small progressive scripts in `assets/js/`. Keep page links and assets relative so the site works from the repository root or a GitHub Pages subpath.
+This is a static GitHub Pages portfolio with no framework or backend. A dependency-free Node generator reads `_authoring/` and writes checked-in public HTML. The root `index.html` is the selective homepage with a latest-build feature and six selected works; `archive/` holds the complete catalogue, and `workbench/` holds current work. Detail pages live under `builds/`, `ideas/`, and `startups/`; six historical pages use editorial rendering and 40 retain legacy content. New detail pages use editorial rendering. `journey/` is the eight-chapter timeline. Shared styling is in `assets/css/styles.css`, Journey styling in `assets/css/journey.css`, and small progressive scripts in `assets/js/`. Keep page links and assets relative so the site works from the repository root or a GitHub Pages subpath.
 
 ## Build, Test, and Development Commands
 
@@ -27,7 +27,7 @@ Use semantic HTML and vanilla CSS/JavaScript. Match the existing two-space inden
 
 ## Testing Guidelines
 
-The existing Node validators protect content and generated output. Validate changes in a browser at desktop and mobile widths. Check navigation, image loading, focus states, responsive layout, and nested-page asset paths. For content changes, confirm metadata such as `<title>`, descriptions, social tags, and indexability still match the page. Keep historical dates, evidence, media, Archive chronology, and the six/40 rendering split intact.
+The existing Node validators protect content and generated output. Validate changes in a browser at desktop and mobile widths. Check navigation, image loading, focus states, responsive layout, and nested-page asset paths. For content changes, confirm metadata such as `<title>`, descriptions, social tags, and indexability still match the page. Keep historical dates, evidence, media, Archive chronology, and the historical six/40 rendering split intact. Register new details in the catalogue and Journey; generation adds their routes to the sitemap.
 
 ## Commit & Pull Request Guidelines
 

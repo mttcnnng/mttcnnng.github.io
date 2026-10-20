@@ -32,7 +32,8 @@ for (const id of catalog.pages) {
 }
 
 for (const [category, count] of Object.entries({ builds: 26, startups: 5, ideas: 15 })) {
-  if (records[category].length !== count) failures.push(`${category}: expected ${count} records, found ${records[category].length}`);
+  const historical = records[category].filter((page) => Object.hasOwn(baseline.pages, page.output));
+  if (historical.length !== count) failures.push(`${category}: expected ${count} historical records, found ${historical.length}`);
 }
 
 const categories = { all: Object.values(records).flat(), ...records };
@@ -118,6 +119,6 @@ if (failures.length) {
   console.error(`Gate B validation failed with ${failures.length} issue(s):\n${failures.map((issue) => `- ${issue}`).join("\n")}`);
   process.exitCode = 1;
 } else {
-  console.log("Gate B validation passed: 46 Archive records (26 builds, 5 startups, 15 ideas).");
+  console.log(`Gate B validation passed: ${categories.all.length} Archive records, including all 46 historical records.`);
   console.log("Legacy detail prose, anchors, headings and media are preserved; historical routes, new routes, sitemap, Notes, Contact and 404 checks passed.");
 }

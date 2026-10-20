@@ -1,0 +1,40 @@
+{
+  "id": "builds/my-dream-my-wish",
+  "path": "/builds/my-dream-my-wish/",
+  "output": "builds/my-dream-my-wish/index.html",
+  "kind": "build",
+  "root": "../../",
+  "rendering": "editorial",
+  "title": "My Dream, My Wish",
+  "listing": {
+    "title": "My Dream, My Wish",
+    "summary": "The £1 Experiment: a private wishing well with real payments, gifting and a 3D coin ritual.",
+    "dateLabel": "2026"
+  },
+  "head": {
+    "description": "The £1 Experiment became My Dream, My Wish: a private digital wishing well with a 3D coin ritual, real payments, gifting and eleven languages.",
+    "canonical": "https://mttcnnng.com/builds/my-dream-my-wish/",
+    "ogTitle": "My Dream, My Wish | Matt",
+    "ogDescription": "The £1 Experiment became My Dream, My Wish: a private digital wishing well with a 3D coin ritual, real payments, gifting and eleven languages.",
+    "ogUrl": "https://mttcnnng.com/builds/my-dream-my-wish/",
+    "ogImage": "https://mttcnnng.com/assets/img/builds/my-dream-my-wish-launch.png",
+    "ogImageAlt": "My Dream, My Wish: a gold coin on a stone wishing well",
+    "twitterCard": "summary_large_image",
+    "twitterTitle": "My Dream, My Wish | Matt",
+    "twitterDescription": "The £1 Experiment became My Dream, My Wish: a private digital wishing well with a 3D coin ritual, real payments, gifting and eleven languages.",
+    "twitterImage": "https://mttcnnng.com/assets/img/builds/my-dream-my-wish-launch.png",
+    "title": "My Dream, My Wish | Matt"
+  },
+  "newline": "crlf",
+  "layout": {
+    "prefix": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>",
+    "beforeHeader": "  </head>\r\n  <body>\r\n    <a class=\"skip-link\" href=\"#main-content\">Skip to content</a>\r\n",
+    "betweenHeaderAndMain": "\r\n",
+    "betweenMainAndFooter": "\r\n",
+    "suffix": "\r\n  </body>\r\n</html>\r\n"
+  },
+  "archive": {
+    "dateLabel": "2026",
+    "sortYear": 2026
+  }
+}

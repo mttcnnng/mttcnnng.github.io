@@ -29,6 +29,8 @@ function validateWorkbench(model, records) {
     ids.add(entry.id);
     if (!states.has(entry.status)) fail(`${entry.id}: invalid Workbench status`);
     if (typeof entry.name !== "string" || !entry.name.trim() || typeof entry.description !== "string" || !entry.description.trim()) fail(`${entry.id}: name and description are required`);
+    if (entry.details !== undefined && (!Array.isArray(entry.details)
+      || entry.details.some((paragraph) => typeof paragraph !== "string" || !paragraph.trim()))) fail(`${entry.id}: details must be an array of nonempty paragraphs`);
     if (typeof entry.visible !== "boolean" || !Number.isInteger(entry.sortOrder) || entry.sortOrder < 0) fail(`${entry.id}: visible must be Boolean and sortOrder a nonnegative integer`);
     if (!Array.isArray(entry.relatedIds) || new Set(entry.relatedIds).size !== entry.relatedIds.length || entry.relatedIds.some((id) => !recordIds.has(id))) fail(`${entry.id}: invalid related historical ID`);
     for (const key of ["startedAt", "shelvedAt", "updatedAt"]) {
@@ -68,12 +70,14 @@ function page(id, kind, title, description) {
 
 export function loadGateB(legacyPages) {
   const originalEvidence = readJson("legacy-evidence-baseline.json");
+  const baseline = readJson("baseline.json");
   const records = legacyPages.map(({ page: legacy }) => legacy)
     .filter((legacy) => Object.hasOwn(historicalKinds, legacy.kind))
     .map((legacy) => ({ page: legacy, archive: legacy.archive }));
-  if (records.length !== 46) fail(`Expected 46 historical records, found ${records.length}`);
+  const historical = records.filter(({ page }) => Object.hasOwn(baseline.pages, page.output));
+  if (historical.length !== 46) fail(`Expected 46 historical records, found ${historical.length}`);
   for (const [kind, expected] of Object.entries(historicalKinds)) {
-    if (records.filter((record) => record.page.kind === kind).length !== expected) fail(`Expected ${expected} ${kind} records`);
+    if (historical.filter((record) => record.page.kind === kind).length !== expected) fail(`Expected ${expected} historical ${kind} records`);
   }
   for (const { page: legacy, archive } of records) {
     if (!archive || !Object.hasOwn(archive, "dateLabel") || !Object.hasOwn(archive, "sortYear")) fail(`${legacy.id}: missing archive date`);
@@ -124,7 +128,9 @@ export function loadGateB(legacyPages) {
   }
   const base = readFileSync(join(authoring, "sitemap-base.xml"), "utf8");
   if (!/<\/urlset>\r?\n?$/.test(base)) fail("Base sitemap has changed unexpectedly");
-  const sitemapRoutes = pages.filter(({ page: spec }) => !["404", "notes"].includes(spec.id) && (spec.kind !== "notes" || hasPublishedNotes))
+  const baseRoutes = new Set([...base.matchAll(/<loc>https:\/\/mttcnnng\.com([^<]+)<\/loc>/g)].map((match) => match[1]));
+  const sitemapRoutes = [...legacyPages, ...pages]
+    .filter(({ page: spec }) => !baseRoutes.has(spec.path) && !["404", "notes"].includes(spec.id) && (spec.kind !== "notes" || hasPublishedNotes))
     .map(({ page: spec }) => spec.path);
   if (hasPublishedNotes) sitemapRoutes.push("/notes/");
   const eol = base.includes("\r\n") ? "\r\n" : "\n";

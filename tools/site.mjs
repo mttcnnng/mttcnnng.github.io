@@ -228,7 +228,7 @@ function loadPages() {
     const page = json(join(directory, "page.json"));
     if (page.id !== id || !["legacy", "editorial"].includes(page.rendering)) fail(`${id}: unsupported rendering mode`);
     if (page.rendering === "editorial" && !["build", "startup", "idea"].includes(page.kind)) {
-      fail(`${id}: editorial rendering is for historical detail pages only`);
+      fail(`${id}: editorial rendering is for detail pages only`);
     }
     const expectedOutput = id === "home" ? "index.html" : `${id}/index.html`;
     const expectedRoot = id === "home" ? "" : "../".repeat(id.split("/").length);

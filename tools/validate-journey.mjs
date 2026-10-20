@@ -14,10 +14,6 @@ const entries = [...journey.matchAll(journeyEntryPattern)].map((match) => ({
 }));
 const failures = [];
 
-if (expected.length !== 46) {
-  failures.push(`Expected 46 catalogue entries, found ${expected.length}.`);
-}
-
 const expectedSet = new Set(expected);
 const represented = entries.map((entry) => entry.href);
 const representedSet = new Set(represented);
@@ -52,7 +48,8 @@ for (const href of representedSet) {
   if (type in counts) counts[type] += 1;
 }
 
-const expectedCounts = { builds: 26, startups: 5, ideas: 15 };
+const expectedCounts = { builds: 0, startups: 0, ideas: 0 };
+for (const href of expected) expectedCounts[href.split("/")[0]] += 1;
 for (const [type, count] of Object.entries(expectedCounts)) {
   if (counts[type] !== count) {
     failures.push(`Expected ${count} ${type}, found ${counts[type]}.`);
