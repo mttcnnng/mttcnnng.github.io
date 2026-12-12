@@ -19,7 +19,7 @@ export function renderNewPage(page, main, hasPublishedNotes = false) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="${description}">
     <meta name="generator" content="mttcnnng static authoring">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f8f6ef">
     ${page.kind === "not-found" || page.kind === "notes" && !hasPublishedNotes ? '<meta name="robots" content="noindex">\n    ' : ""}<link rel="canonical" href="${canonical}">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
@@ -65,10 +65,10 @@ const archiveKinds = [
 function archiveRow(record, root) {
   const page = record.page;
   const label = record.archive.dateLabel ?? "Date not recorded";
-  const showRange = label.includes("–");
+  const showDate = !/^\d{4}$/.test(label) && record.archive.sortYear !== null;
   return `        <li class="archive-row">
           <a href="${root}${page.path.slice(1)}">
-            <span class="archive-row__meta"><span${showRange ? "" : " hidden"}>${escapeHtml(label)}</span><span>${escapeHtml(page.kind)}</span></span>
+            <span class="archive-row__meta"><span${showDate ? "" : " hidden"}>${escapeHtml(label)}</span><span>${escapeHtml(page.kind)}</span></span>
             <span class="archive-row__copy"><strong>${escapeHtml(page.listing.title)}</strong><span>${escapeHtml(page.listing.summary)}</span></span>
             <span class="archive-row__arrow" aria-hidden="true">→</span>
           </a>
@@ -96,7 +96,7 @@ ${items.map((record) => archiveRow(record, page.root)).join("\n")}
     years.get(year).push(record);
   }
   return `      <div class="editorial-intro">
-        <h1>${label}</h1>
+        <h1>${label}<sup aria-label="${selected.length} entries">${selected.length}</sup></h1>
       </div>
       <div class="archive-tools">
         <nav class="archive-filters" aria-label="Archive categories">
@@ -197,7 +197,7 @@ ${body}
 export function renderContact() {
   return `      <div class="editorial-intro">
         <p class="eyebrow">Contact</p>
-        <h1>Get in touch</h1>
+        <h1>Get in <em>touch</em></h1>
         <p>If you've got a problem you think I'd enjoy getting my teeth into, drop me a line. And if you've used something I've built, I'd love to know what you made of it.</p>
       </div>
       <ul class="contact-list">
@@ -211,8 +211,8 @@ export function renderContact() {
 export function renderNotFound() {
   return `      <div class="editorial-intro">
         <p class="eyebrow">Page not found</p>
-        <h1>404</h1>
-        <p>That page could not be found. You can continue from one of these pages.</p>
+        <h1 class="missing-page" aria-label="404">4<span aria-hidden="true">0</span>4</h1>
+        <p>I've managed to keep hold of a photo of my desk from 2001. I seem to have lost this page.</p>
       </div>
       <nav class="not-found-links" aria-label="Continue browsing">
         <a href="/">Home</a>

@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync,
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderPage } from "../_authoring/templates/site.mjs";
+import { journeyLocations, renderProject } from "../_authoring/templates/project.mjs";
 import { loadGateB } from "./gate-b.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -219,6 +220,7 @@ function loadPages() {
   const pages = [];
   const outputs = new Set();
   const ids = new Set();
+  const locations = journeyLocations(read(join(authoring, "pages/journey/content.html")));
   const hasPublishedNotes = json(join(authoring, "notes.json")).notes.some((note) => note.status === "published");
   for (const id of catalog.pages) {
     if (typeof id !== "string" || !/^(?:home|journey|domains-for-sale|(?:builds|startups|ideas)\/[a-z0-9-]+)$/.test(id)) {
@@ -245,7 +247,9 @@ function loadPages() {
     outputs.add(page.output);
     ids.add(id);
     const headTemplate = read(join(authoring, "templates", `head-${headTemplateName(page.kind)}.html`));
-    const html = renderPage(page, headTemplate, read(join(directory, "content.html")), hasPublishedNotes);
+    const content = read(join(directory, "content.html"));
+    const main = headTemplateName(page.kind) === "detail" ? renderProject(page, content, locations.get(id)) : content;
+    const html = renderPage(page, headTemplate, main, hasPublishedNotes);
     if (privateMarker.test(html)) fail(`${id}: private editorial marker found in public output`);
     pages.push({ page, html });
   }

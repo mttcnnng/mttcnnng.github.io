@@ -87,11 +87,21 @@ for (const file of pages) {
     failures.push(`${label} social descriptions do not match the meta description.`);
   }
   const isWishingWell = label === "builds/my-dream-my-wish/index.html" || label === "notes/did-i-earn-the-pound/index.html";
+  const isMp3 = label === "builds/mp3-home-player/index.html" || label === "notes/30-years-of-building-software/index.html";
+  const cardId = label === "index.html" ? "home" : label.replace(/(?:\/index)?\.html$/, "").replaceAll("/", "--");
   const expectedSocial = isWishingWell
     ? "https://mttcnnng.com/assets/img/builds/my-dream-my-wish-launch.png"
-    : label === "builds/mp3-home-player/index.html" || label === "notes/30-years-of-building-software/index.html"
+    : isMp3
     ? "https://mttcnnng.com/assets/img/builds/mp3-home-player-social.jpg"
-    : "https://mttcnnng.com/assets/img/social-matt-canning.jpg";
+    : `https://mttcnnng.com/assets/img/social/${cardId}.png`;
+  if (!isMp3 && !isWishingWell) {
+    const file = join(root, "assets/img/social", cardId + ".png");
+    const png = existsSync(file) && readFileSync(file);
+    if (!png || png.length < 24 || png.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a"
+      || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) {
+      failures.push(`${label} needs a 1200×630 PNG. Run tools/render-social.ps1 after building.`);
+    }
+  }
   const ogImage = meta(html, "og:image", "property");
   if (ogImage !== expectedSocial || meta(html, "twitter:image") !== expectedSocial) {
     failures.push(`${label} has an unexpected social image.`);
@@ -99,7 +109,7 @@ for (const file of pages) {
   if (!meta(html, "og:image:alt", "property") || meta(html, "twitter:image:alt") !== meta(html, "og:image:alt", "property")) {
     failures.push(`${label} social image alt metadata is missing or inconsistent.`);
   }
-  if (meta(html, "og:image:width", "property") !== "1200" || meta(html, "og:image:height", "property") !== "630" || meta(html, "og:image:type", "property") !== (isWishingWell ? "image/png" : "image/jpeg")) {
+  if (meta(html, "og:image:width", "property") !== "1200" || meta(html, "og:image:height", "property") !== "630" || meta(html, "og:image:type", "property") !== (isMp3 ? "image/jpeg" : "image/png")) {
     failures.push(`${label} social image dimensions or type are incorrect.`);
   }
   if (meta(html, "og:url", "property") !== expectedCanonical) failures.push(`${label} Open Graph URL differs from canonical.`);
@@ -111,7 +121,7 @@ for (const file of pages) {
     [/<html\s+lang="en">/, "an English document language"],
     [/<meta\s+name="viewport"/, "a viewport meta tag"],
     [/<meta\s+name="description"\s+content="[^"]+"/, "a meta description"],
-    [/<meta\s+name="theme-color"\s+content="#ffffff">/, "the shared theme colour"],
+    [/<meta\s+name="theme-color"\s+content="#f8f6ef">/, "the shared theme colour"],
     [/<meta\s+property="og:title"/, "an Open Graph title"],
     [/<meta\s+property="og:description"/, "an Open Graph description"],
     [/<meta\s+property="og:url"/, "an Open Graph URL"],

@@ -5,7 +5,7 @@ Static GitHub Pages portfolio for `mttcnnng`.
 Live site: <https://mttcnnng.com>
 
 The published site uses semantic HTML, vanilla CSS, and small progressive
-enhancement scripts for the footer year, Archive search and Journey navigation. A local,
+enhancements for the Home photo, image viewer, Archive search and Journey navigation. A local,
 dependency-free Node tool now generates the checked-in HTML. GitHub Pages still
 publishes the repository root; it does not run the generator.
 
@@ -31,25 +31,25 @@ publishes the repository root; it does not run the generator.
   summary, category and year. The search term carries across categories in
   the `q` query parameter. The full catalogue is available without scripts.
 - `assets/js/journey.js` fits the Journey route and its project branches to the
-  page layout and marks the active chapter in a sticky menu. Supporting entries
+  page layout, marks the active chapter and controls the eight-picture gallery.
+  Readers can click the arrows, use arrow keys or swipe. Supporting entries
   use native disclosures and direct links reveal the relevant entry. Numbered
   stops and a static route remain visible without JavaScript; reduced motion
   shows the completed route without scroll drawing.
-- `assets/img/profile-matt.webp` is the displayed Home portrait; its original
-  `profile-matt.png` is retained.
-- `assets/img/social-matt-canning.jpg` is the shared 1200×630 social card;
-  MP3 Home Player uses `assets/img/builds/mp3-home-player-social.jpg`, and
-  My Dream, My Wish uses `assets/img/builds/my-dream-my-wish-launch.png`.
+- The Home print uses the original 1024×738 photo at
+  `assets/img/builds/mp3-home-player-photo.jpg`. The cut line in
+  `.desk-print__frame` follows the desk and equipment in that particular photo.
+  The “View original” control removes the CSS effects. The photograph is also
+  available on the MP3 build page with scripting disabled.
+- `assets/img/social/` holds the 1200×630 typographic link previews.
+  The MP3 and wishing well projects and their associated Notes use the
+  original photograph and launch artwork for sharing.
 - `assets/img/world-map.svg` is the optimized Natural Earth map shown in a
   closed, career-wide context disclosure in Journey Chapter 04.
-- `assets/img/builds/` contains generated and reused images for builds. Original
-  PNGs are retained; optimized WebP versions are served in the page.
-- `assets/img/ideas/` contains generated monochrome concept images for ideas,
-  with original PNGs and optimized WebP page assets.
-- `assets/img/startups/` contains generated and reused images for startup pages,
-  with original PNGs and optimized WebP page assets.
-- `assets/img/journey/` contains optimized chapter-anchor images for Journey.
-- `assets/favicon.svg` is the monochrome site favicon.
+- The image directories retain the first edition's artwork. Only LiquiPak and
+  Postbox still show those drawings. The original photos, product screenshots,
+  posters and launch artwork have their own captions and full-size links.
+- `assets/favicon.svg` is the orange mark used in the masthead and footer.
 - `CNAME` configures `mttcnnng.com` as the GitHub Pages custom domain.
 - `_authoring/catalog.json` lists the 49 original pages and subsequent additions. Each
   `_authoring/pages/<id>/` directory holds publication-safe metadata in
@@ -57,6 +57,9 @@ publishes the repository root; it does not run the generator.
   `_authoring/templates/` holds four shared head templates and the site shell
   used for the header, footer, and legacy pages. The new-page template renders
   Archive, Workbench, Notes, Contact, and 404 from structured authoring data.
+  `_authoring/templates/project.mjs` links each project to its entry in
+  Journey. The editorial pages include custom SVG artwork and a section
+  index generated from the headings in each story.
 - `_authoring/workbench.json` holds manually authored current-work entries.
   `_authoring/notes.json` is the Notes publication manifest; published Note
   bodies live in `_authoring/notes/<id>.html` when one is ready.
@@ -66,7 +69,8 @@ publishes the repository root; it does not run the generator.
 - `_authoring/baseline.json` records hashes of pre-generator HTML and assets,
   plus the original headings, anchors, links, and image references.
 - `_authoring/legacy-prose-baseline.json` records text digests for the 40 legacy
-  introductions and narratives; Gate B validates them after generation.
+  introductions and narratives. Gate B validates them after generation.
+  The Syscretionary.com digest includes the author’s approximate date.
 - `_authoring/legacy-evidence-baseline.json` holds only media references, image
   descriptions, links, anchors, and the original startup date needed to check
   the six editorial pilots. Superseded full-page copies stay out of the public
@@ -88,7 +92,7 @@ publishes the repository root; it does not run the generator.
 - `tools/validate-site.mjs` checks metadata, headings, images, local references,
   cross-page anchors, indexability, social cards, the sitemap, and external-link
   safety across every page.
-- `tools/generate-gate-e-images.py` regenerates the shared social cards and
+- `tools/generate-gate-e-images.py` regenerates the older photographic cards and
   optimized portrait from existing assets using Pillow.
 - `tools/remove-unused-css.mjs` removes selectors only when their classes are
   absent from generated pages, authoring markup/templates, and runtime scripts.
@@ -133,8 +137,8 @@ to the appropriate Journey chapter. The generator includes them in Archive and
 appends their routes to the sitemap without changing the original sitemap base.
 The 2026 additions are My Dream, My Wish and AlphaCapture. Home features
 AlphaCapture's public Research Directory. Its build page includes a local
-WebM walkthrough and a desktop screenshot. Harkster's Event Risk Calendar
-screenshot accompanies the original illustration.
+WebM walkthrough and a desktop screenshot. Harkster’s original Event Risk Calendar screenshot
+can be opened from Journey and the project page.
 
 `_authoring/templates/metadata.mjs` applies the public title rule and resolves
 social images. Most titles end in `| Matt Canning`; long project titles stay
@@ -145,18 +149,23 @@ with a smaller WebP copy for the page itself. The empty Notes index is `noindex`
 excluded from the sitemap until a Note is published; `robots.txt` remains the
 production policy. The optional homepage JSON-LD was left out of Gate E.
 
-The shared header/footer and Journey shell cap at 1160px; Home and all detail
-pages cap at 900px. Prose caps at 680px, ordinary media at 760px, and posters
-at 900px; supporting illustrations cap at 520px. Legacy detail pages keep
-their original wording and images, with a 520px narrative and 340px image
-separated by 40px above 1100px. Below that, the narrative precedes the
-illustration.
+After adding a route or changing a card title, category or date, run
+`node tools/site.mjs build`, then `pwsh -File tools/render-social.ps1` on Windows.
+This optional authoring tool uses the social metadata in the generated pages
+and System.Drawing to typeset the cards. Commit the PNGs alongside the HTML.
+Normal builds, validation and serving use the checked-in files. Restart a
+running preview after adding files so it picks up the new asset paths.
+
+The shared header, footer, Journey and Home cap at 1160px. Listing pages cap
+at 980px and project details at 1080px. Editorial prose caps at 680px.
+
 Each detail page's
 `page.json` also has an `archive` object with a recorded `dateLabel` and
 `sortYear` (the starting year for a range). `null` for both means the date was
 not recorded. The Archive reads these entries directly from the catalogue and
 does not scrape the homepage. Keep historical dates at their recorded
-precision; do not infer months or assign a date to an undated item.
+precision. For an approximate year, use a label such as `Around 2011` and
+a numeric sort year of `2011`, as on Syscretionary.com.
 
 The Gate C homepage selection and copy live in
 `_authoring/pages/home/content.html`; its title and description live in the

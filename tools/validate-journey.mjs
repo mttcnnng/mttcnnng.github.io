@@ -42,7 +42,18 @@ if (entries.length !== representedSet.size) {
   failures.push("Journey contains duplicate data-entry-id or primary entry links.");
 }
 
-const navigation = [...journey.matchAll(/<a href="#(chapter-[^"]+)">/g)].map((match) => match[1]);
+const returns = [...journey.matchAll(/\bid="(entry-[^"]+)"\s+data-entry-id="([^"]+)"/g)];
+if (returns.length !== expected.length) failures.push("Each Journey entry needs a stable fragment.");
+for (const [, fragment, id] of returns) {
+  if (!expectedSet.has(id + "/")) continue;
+  const file = join(root, id, "index.html");
+  if (!existsSync(file) || !readFileSync(file, "utf8").includes('href="../../journey/#' + fragment + '"')) {
+    failures.push(id + " does not link back to its Journey entry.");
+  }
+}
+
+const menu = journey.match(/<nav id="chapter-list"[\s\S]*?<\/nav>/)?.[0] ?? "";
+const navigation = [...menu.matchAll(/<a href="#(chapter-[^"]+)">/g)].map((match) => match[1]);
 const chapters = [...journey.matchAll(/<section class="journey-chapter[^"]*" id="([^"]+)"/g)].map((match) => match[1]);
 if (navigation.length !== 8 || navigation.join() !== chapters.join()) failures.push("Chapter navigation differs from chapter order.");
 if ((journey.match(/<details\b/g) ?? []).length !== (journey.match(/<\/details>/g) ?? []).length) {

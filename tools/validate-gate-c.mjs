@@ -56,7 +56,8 @@ for (const fragment of ["builds", "startups", "ideas", "contact"]) {
 }
 if (!home.includes('id="startups" data-content-id="startups/hedgd-limited"')) failures.push("#startups no longer points to the selected startup");
 if (home.includes("world-map.svg") || home.includes('class="global-footprint"')) failures.push("Home still contains the global map");
-if (!home.includes("I've been building things with software since 1996.") || home.includes('class="hero-signals"')) failures.push("Home hero positioning has regressed");
+const headline = home.match(/<h1 id="page-title">([\s\S]+?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "").trim();
+if (headline !== "I've been building things with software since 1996." || home.includes('class="hero-signals"')) failures.push("Home hero positioning has regressed");
 if (!home.includes("I still like writing the code.") || !home.includes("31 offices in 18 countries") || home.includes("Career evidence")) failures.push("Home lost its first-person introduction");
 const story = home.indexOf('class="home-v2-section home-v2-story"');
 if (story < home.indexOf('id="latest-build"') || story > home.indexOf('id="builds"')

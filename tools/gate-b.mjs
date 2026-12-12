@@ -84,12 +84,12 @@ export function loadGateB(legacyPages) {
   for (const { page: legacy, archive } of records) {
     if (!archive || !Object.hasOwn(archive, "dateLabel") || !Object.hasOwn(archive, "sortYear")) fail(`${legacy.id}: missing archive date`);
     if (archive.sortYear === null) {
-      if (archive.dateLabel !== null || /^\d{4}/.test(legacy.listing.dateLabel)) fail(`${legacy.id}: invalid undated archive record`);
-    } else if (!Number.isInteger(archive.sortYear) || !/^\d{4}(?:\u2013(?:\d{4}|Present))?$/.test(archive.dateLabel ?? "")
-      || Number(archive.dateLabel.slice(0, 4)) !== archive.sortYear) {
+      if (archive.dateLabel !== null || /^(?:Around )?\d{4}/.test(legacy.listing.dateLabel)) fail(`${legacy.id}: invalid undated archive record`);
+    } else if (!Number.isInteger(archive.sortYear) || !/^(?:Around )?\d{4}(?:\u2013(?:\d{4}|Present))?$/.test(archive.dateLabel ?? "")
+      || Number(archive.dateLabel.match(/\d{4}/)[0]) !== archive.sortYear) {
       fail(`${legacy.id}: archive date must retain recorded year or range`);
     }
-    let originalLabel = /^\d{4}$/.test(legacy.listing.dateLabel) ? legacy.listing.dateLabel : null;
+    let originalLabel = /^(?:Around )?\d{4}$/.test(legacy.listing.dateLabel) ? legacy.listing.dateLabel : null;
     if (legacy.kind === "startup") {
       if (legacy.rendering === "editorial") {
         originalLabel = originalEvidence[legacy.id]?.dateLabel;

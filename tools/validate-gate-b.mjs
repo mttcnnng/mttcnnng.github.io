@@ -55,7 +55,7 @@ for (const [category, expected] of Object.entries(categories)) {
     }
   }
   const years = rows.filter((row) => row.date !== "Date not recorded")
-    .map((row) => Number(row.date.slice(0, 4)));
+    .map((row) => Number(row.date.match(/\d{4}/)?.[0]));
   const groupLabels = [...html.matchAll(/<section class="archive-group" aria-label="(\d{4})">/g)].map((match) => Number(match[1]));
   if (JSON.stringify(groupLabels) !== JSON.stringify([...new Set(years)])) failures.push(`${file}: incorrect Archive year groups`);
   if (!html.includes('type="search" id="archive-query"')) failures.push(`${file}: missing Archive search control`);
@@ -65,9 +65,11 @@ for (const [category, expected] of Object.entries(categories)) {
   }
 }
 
-const undated = Object.values(records).flat().filter((page) => page.archive.sortYear === null);
-if (undated.length !== 1 || undated[0].id !== "ideas/syscretionary-com" || undated[0].archive.dateLabel !== null) {
-  failures.push("The original undated idea must remain undated");
+const syscretionary = records.ideas.find(page => page.id === "ideas/syscretionary-com");
+if (syscretionary?.archive.sortYear !== 2011 || syscretionary.archive.dateLabel !== "Around 2011"
+  || !read("journey/index.html").includes("Around 2011</span></span><strong>Syscretionary.com")
+  || !read(syscretionary.output).includes('class="project-year">Around 2011</p>')) {
+  failures.push("Syscretionary.com must retain its approximate date across the site");
 }
 for (const page of Object.values(records).flat()) {
   const html = read(page.output);
@@ -95,7 +97,10 @@ for (const [file, before] of Object.entries(baseline.pages)) {
   const imagesNow = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g)].map((match) => match[1]);
   if (JSON.stringify(idsNow) !== JSON.stringify(before.ids)) failures.push(`${file}: baseline anchors changed`);
   if (JSON.stringify(headingsNow) !== JSON.stringify(expectedHeadings)) failures.push(`${file}: baseline headings changed`);
-  if (JSON.stringify(imagesNow) !== JSON.stringify(before.images)) failures.push(`${file}: baseline media changed`);
+  // Retain the two drawings of physical products and all documentary material.
+  const imagesExpected = before.images.filter(src => !src.endsWith("-playful.webp")
+    || ["ideas/liquipak/index.html", "ideas/postbox/index.html"].includes(file));
+  if (JSON.stringify(imagesNow) !== JSON.stringify(imagesExpected)) failures.push(`${file}: baseline media changed`);
 }
 
 const home = read("index.html");
@@ -130,5 +135,5 @@ if (failures.length) {
   process.exitCode = 1;
 } else {
   console.log(`Gate B validation passed: ${categories.all.length} Archive records, including all 46 historical records.`);
-  console.log("Legacy detail prose, anchors, headings and media are preserved; historical routes, new routes, sitemap, Notes, Contact and 404 checks passed.");
+  console.log("Legacy detail prose, anchors, headings and documentary media are preserved; historical routes, new routes, sitemap, Notes, Contact and 404 checks passed.");
 }

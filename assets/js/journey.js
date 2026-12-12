@@ -1,3 +1,46 @@
+// A small stack of material from the projects. The first photograph and
+// its link work without JavaScript. Let the reader set the pace.
+const stack = document.querySelector(".print-stack");
+if (stack) {
+  const sheets = [...stack.querySelectorAll("figure")];
+  const controls = stack.querySelector(".print-stack__controls");
+  const [previous, next] = controls.querySelectorAll("button");
+  const counter = controls.querySelector(".print-stack__index");
+  const digits = number => String(number).padStart(2, "0");
+  let current = 0;
+
+  function showSheet(index) {
+    sheets[current].hidden = true;
+    current = (index + sheets.length) % sheets.length;
+    sheets[current].hidden = false;
+    counter.textContent = `${digits(current + 1)} / ${digits(sheets.length)}`;
+  }
+
+  previous.addEventListener("click", () => showSheet(current - 1));
+  next.addEventListener("click", () => showSheet(current + 1));
+  stack.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const onImage = sheets[current].contains(document.activeElement);
+    showSheet(current + (event.key === "ArrowLeft" ? -1 : 1));
+    if (onImage) sheets[current].querySelector("a").focus({ preventScroll: true });
+  });
+  let start;
+  stack.addEventListener("pointerdown", event => {
+    if (event.pointerType === "touch") start = { x: event.clientX, y: event.clientY };
+  });
+  stack.addEventListener("pointercancel", () => { start = null; });
+  stack.addEventListener("pointerup", event => {
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 2 * Math.abs(dy)) showSheet(current + (dx < 0 ? 1 : -1));
+  });
+  showSheet(0);
+  controls.hidden = false;
+}
+
 const journeyChapters = [...document.querySelectorAll("[data-journey-chapter]")];
 
 if (journeyChapters.length) {
@@ -13,6 +56,30 @@ if (journeyChapters.length) {
   const chapterMenu = picker.parentElement;
   const pickerLabel = picker.querySelector(".journey-picker__current");
   picker.hidden = false;
+
+  const dates = chapterMenu.querySelector(".journey-dates");
+  const steps = chapterMenu.querySelector(".journey-steps");
+  const [previous, next] = steps.querySelectorAll("button");
+  const dateLinks = journeyChapters.map((chapter, index) => {
+    const link = document.createElement("a");
+    const year = chapter.querySelector(".journey-chapter__number time").textContent;
+    link.href = chapterLinks[index].getAttribute("href");
+    link.textContent = year;
+    link.title = chapter.querySelector("h2").textContent;
+    link.setAttribute("aria-label", `${year} · ${link.title}`);
+    link.addEventListener("click", closeMenu);
+    dates.append(link);
+    return link;
+  });
+  dates.hidden = steps.hidden = false;
+  function stepBy(offset) {
+    const link = dateLinks[activeChapter + offset];
+    if (!link) return;
+    closeMenu();
+    location.hash = link.hash;
+  }
+  previous.addEventListener("click", () => stepBy(-1));
+  next.addEventListener("click", () => stepBy(1));
 
   function closeMenu() {
     picker.setAttribute("aria-expanded", "false");
@@ -76,12 +143,19 @@ if (journeyChapters.length) {
       for (const branch of route.branches) {
         branch.element.classList.toggle("is-branch-reached", readingPosition >= route.top + branch.y);
       }
-      if (readingPosition >= route.top + route.stopY) nextActive = index;
+      if (window.scrollY + Math.min(260, window.innerHeight * 0.45) >= route.top + route.stopY) nextActive = index;
     });
 
     if (nextActive === activeChapter) return;
     activeChapter = nextActive;
     pickerLabel.textContent = chapterLinks[activeChapter].textContent;
+    previous.disabled = activeChapter === 0;
+    next.disabled = activeChapter === journeyChapters.length - 1;
+    dates.style.setProperty("--completed", String(activeChapter / (dateLinks.length - 1)));
+    dateLinks.forEach((link, index) => {
+      if (index === activeChapter) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
     journeyChapters.forEach((chapter, index) => chapter.classList.toggle("is-active-chapter", index === activeChapter));
     chapterLinks.forEach((link, index) => {
       link.classList.toggle("is-active", index === activeChapter);
@@ -170,6 +244,7 @@ if (journeyChapters.length) {
   reducedMotion.addEventListener?.("change", scheduleProgress);
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(scheduleMeasure);
+    if (stack) observer.observe(stack);
     for (const chapter of journeyChapters) observer.observe(chapter);
   }
   if (document.fonts) document.fonts.ready.then(scheduleMeasure);

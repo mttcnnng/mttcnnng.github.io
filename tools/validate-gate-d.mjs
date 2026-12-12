@@ -112,9 +112,12 @@ for (const id of catalog.pages.filter((value) => /^(?:builds|startups|ideas)\//.
   }
   const originalMedia = images.filter((tag) => id !== "builds/harkster" || !tag.includes(`src="${calendar}"`)).join("\n");
   const currentImages = attributes(originalMedia, "img", "src").sort();
-  if (JSON.stringify(evidence.imageSources) !== JSON.stringify(currentImages)) failures.push(`${id}: original media was lost or changed`);
+  // The first edition's decorative illustrations are retired. Keep every original photo.
+  const sources = evidence.imageSources.filter(src => !src.endsWith("-playful.webp"));
+  const descriptions = evidence.imageDescriptions.filter(alt => !alt.startsWith("Playful "));
+  if (JSON.stringify(sources) !== JSON.stringify(currentImages)) failures.push(`${id}: original media was lost or changed`);
   const currentImageDescriptions = attributes(originalMedia, "img", "alt").sort();
-  if (JSON.stringify(evidence.imageDescriptions) !== JSON.stringify(currentImageDescriptions)) failures.push(`${id}: original image descriptions were lost or changed`);
+  if (JSON.stringify(descriptions) !== JSON.stringify(currentImageDescriptions)) failures.push(`${id}: original image descriptions were lost or changed`);
   for (const link of evidence.links) {
     if (!attributes(main, "a", "href").includes(link)) failures.push(`${id}: original link ${link} was lost`);
   }
@@ -177,5 +180,5 @@ if (failures.length) {
   process.exitCode = 1;
 } else {
   console.log("Gate D validation passed: exactly six editorial pilots and 40 legacy details.");
-  console.log("Original media, links, anchors and selected factual evidence are preserved; no private editorial material was published.");
+  console.log("Documentary media, links, anchors and selected factual evidence are preserved; no private editorial material was published.");
 }

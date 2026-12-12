@@ -4,22 +4,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/harkster/">
     <meta property="og:title" content="Harkster | Matt Canning">
     <meta property="og:description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/harkster/">
-    <meta property="og:image" content="https://mttcnnng.com/assets/img/social-matt-canning.jpg">
-    <meta property="og:image:alt" content="Matt Canning — MTTCNNNG">
+    <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--harkster.png">
+    <meta property="og:image:alt" content="Harkster — Matt Canning / Build · 2023">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Harkster | Matt Canning">
     <meta name="twitter:description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
-    <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social-matt-canning.jpg">
-    <meta name="twitter:image:alt" content="Matt Canning — MTTCNNNG">
+    <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--harkster.png">
+    <meta name="twitter:image:alt" content="Harkster — Matt Canning / Build · 2023">
     <title>Harkster | Matt Canning</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,14 +43,42 @@
       </div>
     </header>
     <main id="main-content" class="page-shell editorial-detail editorial-detail--build">
-      <a class="back-link" href="../../archive/builds/"><span aria-hidden="true">&larr;</span> Builds archive</a>
+      <nav class="project-path" aria-label="Project navigation">
+        <a class="back-link" href="../../archive/builds/"><span aria-hidden="true">&larr;</span> Builds archive</a>
+        <a href="../../journey/#entry-harkster-build">Journey · 07<span> / What's in all those emails?</span> →</a>
+      </nav>
       <header class="editorial-detail__hero">
+        <svg class="feature-print" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
+          <circle cx="110" cy="110" r="95" fill="var(--color-accent)"/>
+    <g fill="var(--color-bg)" stroke="currentColor" stroke-width="6">
+      <path d="M45 64l130 -40 27 88-130 40z"/>
+      <path d="M27 65l144 -12 8 94-144 12z"/>
+      <g transform="rotate(11 110 132)">
+        <path d="M18 83h152v104H18z"/>
+        <path d="M20 86l74 57 74-57M20 184l55-55m38 0 55 55"/>
+      </g>
+    </g>
+    <circle cx="172" cy="159" r="32" fill="currentColor"/>
+    <path d="M172 140v24m0 5v7" stroke="var(--color-bg)" stroke-width="7"/>
+        </svg>
         <p class="editorial-detail__meta">2023 <span aria-hidden="true">·</span> Build <span aria-hidden="true">·</span> Harkster Limited</p>
         <h1 id="page-title">Harkster</h1>
         <p class="editorial-detail__lede">We built an institutional research platform to help people get through the research in their inboxes. We now help firms use the Harkster Kernel to build their own tools.</p>
         <a class="editorial-detail__link" href="https://harkster.com" target="_blank" rel="noopener">Visit Harkster <span aria-hidden="true">&nearr;</span></a>
       </header>
 
+      <nav class="feature-index" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+            <li><a href="#harkster-origin">Where it came from</a></li>
+            <li><a href="#harkster-purpose">What the problem became</a></li>
+            <li><a href="#harkster-contribution">What I built</a></li>
+            <li><a href="#harkster-constraint">The hard part</a></li>
+            <li><a href="#harkster-kernel">The bit behind the screen</a></li>
+            <li><a href="#harkster-technical">Technical notes</a></li>
+            <li><a href="#harkster-looking-back">Where it stands</a></li>
+        </ol>
+      </nav>
       <div class="editorial-detail__body">
         <section class="editorial-detail__section" aria-labelledby="harkster-origin">
           <h2 id="harkster-origin">Where it came from</h2>
@@ -69,7 +97,7 @@
           <p>It helped users turn existing research into timely consensus signals, hidden trade ideas and awareness of market-moving events.</p>
         </section>
         <figure class="editorial-detail__figure editorial-detail__figure--supporting">
-          <a href="../../assets/img/builds/harkster-event-risk-calendar.png">
+          <a class="plate-link" href="../../assets/img/builds/harkster-event-risk-calendar.png">
             <img src="../../assets/img/builds/harkster-event-risk-calendar.png"
               alt="Harkster's Event Risk Calendar showing the week's earnings, economic releases and central bank events. Open the full-size screenshot."
               width="843" height="891" loading="lazy" decoding="async">
@@ -82,7 +110,7 @@
         </section>
         <section class="editorial-detail__section" aria-labelledby="harkster-kernel">
           <h2 id="harkster-kernel">The bit behind the screen</h2>
-          <p>If you've already got a research platform and a team of developers, why would you want another research platform?</p>
+          <p class="feature-line">If you've already got a research platform and a team of developers, why would you want another research platform?</p>
           <p>You might, however, be quite interested in the work we'd done to get the research out of thousands of emails and attachments, remove the duplicates and make the contents searchable, right down to the relevant paragraph in the original document.</p>
           <p>That's where the consulting work comes in. We install the <a href="https://harkster.ai/kernel">Harkster Kernel</a> in the firm's own environment. Their developers can use the same data we used to build the calendar, for example, and do something entirely different with it.</p>
           <ol class="kernel-flow" aria-label="How research moves through the Harkster Kernel">
@@ -91,10 +119,6 @@
             <li><strong>In-house tools</strong>Search, calendars and AI assistants via API or MCP</li>
           </ol>
         </section>
-        <figure class="editorial-detail__figure editorial-detail__figure--supporting">
-          <img src="../../assets/img/builds/harkster-playful.webp" alt="Playful Harkster illustration inspired by the build concept" width="1693" height="929" loading="lazy" decoding="async">
-          <figcaption>Playful monochrome illustration inspired by Harkster.</figcaption>
-        </figure>
         <section class="editorial-detail__technical" aria-labelledby="harkster-technical">
           <h2 id="harkster-technical">Technical notes</h2>
           <dl>
@@ -114,11 +138,13 @@
 
     <footer class="site-footer">
       <div class="page-shell site-footer__inner">
-        <p>&copy; <span data-current-year>2026</span> mttcnnng.com. All rights reserved.</p>
+        <p><a class="footer-name" href="../../">Matt Canning</a> &copy; <span data-current-year>2026</span></p>
         <nav class="footer-links" aria-label="Footer links">
+          <a href="../../contact/">Contact</a>
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>
     </footer>

@@ -47,3 +47,82 @@ if (archiveSearch) {
   archiveSearch.hidden = false;
   filterArchive();
 }
+
+const photoButton = document.querySelector(".desk-print__toggle");
+if (photoButton) {
+  const print = photoButton.closest(".desk-print");
+  const action = photoButton.querySelector("span");
+  photoButton.hidden = false;
+  photoButton.addEventListener("click", () => {
+    const original = print.classList.toggle("is-original");
+    action.textContent = original ? "Back to print" : "View original";
+  });
+}
+
+// Enhance the original media links. A modified click can still open a file directly.
+const plates = document.querySelectorAll(
+  ".print-stack__image, .journey-anchor__media a, .editorial-detail__figure a[href*='/assets/img/'], .plate-link"
+);
+if (plates.length && typeof HTMLDialogElement !== "undefined") {
+  const viewer = document.createElement("dialog");
+  viewer.className = "plate-viewer";
+  viewer.setAttribute("aria-label", "Enlarged picture");
+  viewer.innerHTML = `
+    <div class="plate-viewer__bar">
+      <a>Full size <span aria-hidden="true">↗</span></a>
+      <button type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <img alt="">
+    <p></p>`;
+  document.body.append(viewer);
+  const enlarged = viewer.querySelector("img");
+  const source = viewer.querySelector("a");
+  const caption = viewer.querySelector("p");
+  viewer.querySelector("button").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+
+  for (const link of plates) {
+    const image = link.querySelector("img");
+    if (!image) continue;
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const text = link.closest("figure")?.querySelector("figcaption")?.textContent.trim();
+      enlarged.alt = image.alt;
+      enlarged.src = source.href = link.href;
+      caption.textContent = text?.replace(/\s*→$/, "") || image.alt;
+      viewer.showModal();
+    });
+  }
+}
+
+// Mark the section crossing the top of the reading column.
+const indexLinks = [...document.querySelectorAll(".feature-index a")];
+if (indexLinks.length) {
+  const headings = indexLinks.map(link => document.getElementById(link.hash.slice(1)));
+  let scheduled = false;
+  function markSection() {
+    scheduled = false;
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    let current = -1;
+    headings.forEach((heading, i) => {
+      if (bottom || heading.getBoundingClientRect().top <= window.innerHeight * 0.25) current = i;
+    });
+    indexLinks.forEach((link, i) => {
+      if (current === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function scheduleSection() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(markSection);
+  }
+  window.addEventListener("scroll", scheduleSection, { passive: true });
+  window.addEventListener("resize", scheduleSection);
+  window.addEventListener("load", scheduleSection, { once: true });
+  markSection();
+}
