@@ -197,6 +197,9 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mttcnnng.com/builds/alphacapture/</loc>
+  </url>
+  <url>
     <loc>https://mttcnnng.com/builds/my-dream-my-wish/</loc>
   </url>
   <url>
@@ -216,5 +219,14 @@
   </url>
   <url>
     <loc>https://mttcnnng.com/contact/</loc>
+  </url>
+  <url>
+    <loc>https://mttcnnng.com/notes/did-i-earn-the-pound/</loc>
+  </url>
+  <url>
+    <loc>https://mttcnnng.com/notes/30-years-of-building-software/</loc>
+  </url>
+  <url>
+    <loc>https://mttcnnng.com/notes/</loc>
   </url>
 </urlset>

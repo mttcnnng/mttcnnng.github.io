@@ -55,6 +55,8 @@ function validateNotes(model) {
     }
     if (note.status === "published") {
       if (typeof note.title !== "string" || !note.title.trim() || typeof note.description !== "string" || !note.description.trim() || !validDate(note.publishedAt)) fail(`${note.id}: published Note requires title, description and publishedAt`);
+      if (note.cover !== undefined && (!/^[a-z0-9-]+\.(webp|jpg|png)$/.test(note.cover)
+        || !existsSync(join(authoring, "..", "assets", "img", "builds", note.cover)))) fail(`${note.id}: invalid Note cover`);
       if (!existsSync(join(authoring, "notes", `${note.id}.html`))) fail(`${note.id}: published Note body is missing`);
     }
   }
@@ -118,8 +120,8 @@ export function loadGateB(legacyPages) {
     add(spec, renderArchive(spec, records, filter));
   }
   add(page("workbench", "workbench", "Workbench | Matt", "Current work and ideas by Matt Canning."), renderWorkbench(workbench, records));
-  add(page("notes", "notes", "Notes | Matt", hasPublishedNotes ? "Published notes by Matt Canning." : "Notes by Matt Canning will appear here when published."), renderNotesIndex(notes.notes));
-  add(page("contact", "contact", "Contact | Matt", "Public profiles and ways to contact Matt Canning."), renderContact());
+  add(page("notes", "notes", "Notes | Matt", hasPublishedNotes ? "Matt Canning on writing software, starting companies and finding out whether anyone wants what he’s built." : "Notes by Matt Canning will appear here when published."), renderNotesIndex(notes.notes));
+  add(page("contact", "contact", "Contact | Matt", "Get in touch with Matt Canning on LinkedIn or email the team behind Harkster and AlphaCapture."), renderContact());
   add(page("404", "not-found", "Page not found | Matt", "The requested page could not be found."), renderNotFound());
   for (const note of published) {
     const spec = page(`notes/${note.id}`, "notes", `${note.title} | Matt`, note.description);

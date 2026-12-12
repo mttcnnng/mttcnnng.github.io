@@ -5,31 +5,34 @@ Static GitHub Pages portfolio for `mttcnnng`.
 Live site: <https://mttcnnng.com>
 
 The published site uses semantic HTML, vanilla CSS, and small progressive
-enhancement scripts for the footer year and Journey route state. A local,
+enhancement scripts for the footer year, Archive search and Journey navigation. A local,
 dependency-free Node tool now generates the checked-in HTML. GitHub Pages still
 publishes the repository root; it does not run the generator.
 
 ## Structure
 
-- `index.html` is a selective introduction with a latest-build feature, six selected works, three ideas, a
-  Workbench preview, a Journey bridge and career context. Archive owns the full
-  historical catalogue.
+- `index.html` combines the latest build and Workbench update, a featured
+  Note with the original MP3 player photograph, six selected works and three
+  ideas. The Archive contains the complete catalogue.
 - `builds/*/index.html` contains static build detail pages for the portfolio.
 - `ideas/*/index.html` contains static idea detail pages.
-- `journey/index.html` is the eight-chapter product archaeology Journey page.
+- `journey/index.html` tells the story in eight chapters.
   Chapter 08 deliberately overlaps Chapter 07 and remains unfinished.
 - `startups/*/index.html` contains static startup detail pages.
 - `archive/` contains the complete historical catalogue and its three category
-  views; `workbench/` is the current-work page.
-- `notes/` has an empty index until a real Note is published; `contact/` lists
-  confirmed public profiles, and root `404.html` handles missing routes.
+  views, grouped by year. `workbench/` is the current-work page.
+- `notes/` lists published writing. `contact/` links public profiles and the
+  Harkster project inbox. Root `404.html` handles missing routes.
 - `assets/css/styles.css` contains design tokens, shared components, page
   layouts, and responsive rules.
 - `assets/css/journey.css` contains the Journey page's path, waypoint, chapter,
   and responsive layout rules.
-- `assets/js/main.js` updates the current year when JavaScript is available.
+- `assets/js/main.js` updates the current year and filters the Archive by title,
+  summary, category and year. The search term carries across categories in
+  the `q` query parameter. The full catalogue is available without scripts.
 - `assets/js/journey.js` fits the Journey route and its project branches to the
-  page layout, tracks reading progress and marks the active chapter. Numbered
+  page layout and marks the active chapter in a sticky menu. Supporting entries
+  use native disclosures and direct links reveal the relevant entry. Numbered
   stops and a static route remain visible without JavaScript; reduced motion
   shows the completed route without scroll drawing.
 - `assets/img/profile-matt.webp` is the displayed Home portrait; its original
@@ -74,7 +77,7 @@ publishes the repository root; it does not run the generator.
   Notes visibility, Contact, 404, and the sitemap.
 - `tools/validate-gate-c.mjs` checks Home's exact selection and Workbench preview,
   retained fragments, the Journey map move and Chapter 08, the curated Workbench,
-  and the empty Notes boundary.
+  and published Notes navigation and sitemap entries.
 - `tools/validate-gate-d.mjs` checks the six editorial pilots, the 40 remaining
   legacy detail pages, and preservation of source evidence and media.
 - `_config.yml` excludes authoring files and tools from GitHub Pages output.
@@ -128,9 +131,10 @@ prose-first layout with technical notes where the source supports them.
 New details use editorial rendering. Add their ID to the catalogue and an entry
 to the appropriate Journey chapter. The generator includes them in Archive and
 appends their routes to the sitemap without changing the original sitemap base.
-My Dream, My Wish is the first addition: the completed £1 Experiment, now a
-2026 build with its own page and a latest-build feature on Home. Its well and
-launch artwork are reused from the product's original assets.
+The 2026 additions are My Dream, My Wish and AlphaCapture. Home features
+AlphaCapture's public Research Directory. Its build page includes a local
+WebM walkthrough and a desktop screenshot. Harkster's Event Risk Calendar
+screenshot accompanies the original illustration.
 
 `_authoring/templates/metadata.mjs` applies the public title rule and resolves
 social images. Most titles end in `| Matt Canning`; long project titles stay
@@ -157,16 +161,16 @@ precision; do not infer months or assign a date to an undated item.
 The Gate C homepage selection and copy live in
 `_authoring/pages/home/content.html`; its title and description live in the
 adjacent `page.json`. Journey Chapter 08 and the map disclosure live in
-`_authoring/pages/journey/content.html`. The nine Home selections are an
-editorial subset with summaries copied from the catalogue; editing them does
-not change Archive completeness. The map's displayed locations provide
+`_authoring/pages/journey/content.html`. The nine Home selections have their own
+first-person introductions. Keep the factual Archive summaries in each
+detail page’s `listing.summary`. Put short onward reading links in a
+`read-on` aside after the historical narrative or in the editorial body. The map's displayed locations provide
 career-wide context and are not confined to Chapter 04's dates.
 
 ### Workbench
 
 Edit `_authoring/workbench.json` to add or update the manually confirmed entries.
-The current `reviewedAt` is `2026-10-20`; it is an editorial review date, not a
-generated timestamp. Each entry has a stable
+Set `reviewedAt` to the date of the editorial review. Each entry has a stable
 lowercase `id`, `name`, `description`, `status`, `sortOrder`, `visible`, and
 `relatedIds`. Supported statuses are `building`, `exploring`, `thinking`, and
 `shelved`. Optional fields are `startedAt`, `shelvedAt`, `shelvedReason`,
@@ -218,7 +222,9 @@ When ready to publish, add publication-safe `id`, `status: "published"`,
 `status: "draft"` reservation may contain only an ID and status; its content
 stays local and generates no detail page. While no Note is published, the
 restrained `/notes/` index exists but Notes is absent from primary navigation
-and the sitemap. No Note has been published through Gate E.
+and the sitemap. The first two Notes cover the MP3 player and the wishing well experiment.
+An optional `cover` filename under `assets/img/builds/` supplies the index
+thumbnail. Each Note uses its corresponding project image for social sharing.
 
 Generate the checked-in HTML after editing authoring content:
 

@@ -42,6 +42,19 @@ if (entries.length !== representedSet.size) {
   failures.push("Journey contains duplicate data-entry-id or primary entry links.");
 }
 
+const navigation = [...journey.matchAll(/<a href="#(chapter-[^"]+)">/g)].map((match) => match[1]);
+const chapters = [...journey.matchAll(/<section class="journey-chapter[^"]*" id="([^"]+)"/g)].map((match) => match[1]);
+if (navigation.length !== 8 || navigation.join() !== chapters.join()) failures.push("Chapter navigation differs from chapter order.");
+if ((journey.match(/<details\b/g) ?? []).length !== (journey.match(/<\/details>/g) ?? []).length) {
+  failures.push("Unbalanced Journey disclosures.");
+}
+const groups = [...journey.matchAll(/<details class="journey-more">([\s\S]*?)<\/details>/g)];
+if (groups.length !== 7) failures.push("Expected secondary projects in each of the first seven chapters.");
+for (const [, group] of groups) {
+  const total = (group.match(/data-entry-id=/g) ?? []).length;
+  if (!total || !group.includes(`(${total})</summary>`)) failures.push("Project count on a chapter disclosure is incorrect.");
+}
+
 const counts = { builds: 0, startups: 0, ideas: 0 };
 for (const href of representedSet) {
   const type = href.split("/")[0];

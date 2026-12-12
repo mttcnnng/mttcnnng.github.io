@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Harkster build: AI-powered institutional research platform for market intelligence, alpha discovery and real-time research workflow automation.">
+    <meta name="description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://mttcnnng.com/builds/harkster/">
     <meta property="og:title" content="Harkster | Matt Canning">
-    <meta property="og:description" content="Harkster build: AI-powered institutional research platform for market intelligence, alpha discovery and real-time research workflow automation.">
+    <meta property="og:description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/harkster/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social-matt-canning.jpg">
@@ -17,7 +17,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Harkster | Matt Canning">
-    <meta name="twitter:description" content="Harkster build: AI-powered institutional research platform for market intelligence, alpha discovery and real-time research workflow automation.">
+    <meta name="twitter:description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social-matt-canning.jpg">
     <meta name="twitter:image:alt" content="Matt Canning — MTTCNNNG">
     <title>Harkster | Matt Canning</title>
@@ -37,6 +37,7 @@
           <a class="site-nav__link" href="../../journey/">Journey</a>
           <a class="site-nav__link" href="../../workbench/">Workbench</a>
           <a class="site-nav__link is-active" href="../../archive/" aria-current="location">Archive</a>
+          <a class="site-nav__link" href="../../notes/">Notes</a>
           <a class="site-nav__link" href="../../contact/">Contact</a>
         </nav>
       </div>
@@ -46,7 +47,7 @@
       <header class="editorial-detail__hero">
         <p class="editorial-detail__meta">2023 <span aria-hidden="true">·</span> Build <span aria-hidden="true">·</span> Harkster Limited</p>
         <h1 id="page-title">Harkster</h1>
-        <p class="editorial-detail__lede">An AI-powered institutional research platform for identifying consensus, uncovering hidden trade ideas and highlighting market-moving events across existing research feeds.</p>
+        <p class="editorial-detail__lede">We built an institutional research platform to help people get through the research in their inboxes. We now help firms use the Harkster Kernel to build their own tools.</p>
         <a class="editorial-detail__link" href="https://harkster.com" target="_blank" rel="noopener">Visit Harkster <span aria-hidden="true">&nearr;</span></a>
       </header>
 
@@ -67,11 +68,30 @@
           <p>I developed the platform using C#, Vue, ASP.NET and .NET Orleans, including support for bespoke AI assistants and agents tailored to client workflows.</p>
           <p>It helped users turn existing research into timely consensus signals, hidden trade ideas and awareness of market-moving events.</p>
         </section>
+        <figure class="editorial-detail__figure editorial-detail__figure--supporting">
+          <a href="../../assets/img/builds/harkster-event-risk-calendar.png">
+            <img src="../../assets/img/builds/harkster-event-risk-calendar.png"
+              alt="Harkster's Event Risk Calendar showing the week's earnings, economic releases and central bank events. Open the full-size screenshot."
+              width="843" height="891" loading="lazy" decoding="async">
+          </a>
+          <figcaption>The Event Risk Calendar. Pick an event, say UK GDP, and you can see what the people you follow have written about it.</figcaption>
+        </figure>
         <section class="editorial-detail__section" aria-labelledby="harkster-constraint">
           <h2 id="harkster-constraint">The hard part</h2>
           <p>The biggest constraint now isn't summarisation. It's access to the research itself. Most of the research we work with flows through email or attachments and can be processed. Some arrives as a link to a publisher portal behind authentication or a paywall. Harkster can summarise and structure content it can reach; it cannot create access to content locked in another system.</p>
         </section>
-        <figure class="editorial-detail__figure">
+        <section class="editorial-detail__section" aria-labelledby="harkster-kernel">
+          <h2 id="harkster-kernel">The bit behind the screen</h2>
+          <p>If you've already got a research platform and a team of developers, why would you want another research platform?</p>
+          <p>You might, however, be quite interested in the work we'd done to get the research out of thousands of emails and attachments, remove the duplicates and make the contents searchable, right down to the relevant paragraph in the original document.</p>
+          <p>That's where the consulting work comes in. We install the <a href="https://harkster.ai/kernel">Harkster Kernel</a> in the firm's own environment. Their developers can use the same data we used to build the calendar, for example, and do something entirely different with it.</p>
+          <ol class="kernel-flow" aria-label="How research moves through the Harkster Kernel">
+            <li><strong>Research</strong>Emails, files and data feeds</li>
+            <li><strong>Harkster Kernel</strong>Extract, deduplicate and index the contents</li>
+            <li><strong>In-house tools</strong>Search, calendars and AI assistants via API or MCP</li>
+          </ol>
+        </section>
+        <figure class="editorial-detail__figure editorial-detail__figure--supporting">
           <img src="../../assets/img/builds/harkster-playful.webp" alt="Playful Harkster illustration inspired by the build concept" width="1693" height="929" loading="lazy" decoding="async">
           <figcaption>Playful monochrome illustration inspired by Harkster.</figcaption>
         </figure>
@@ -86,7 +106,8 @@
         </section>
         <section class="editorial-detail__section" aria-labelledby="harkster-looking-back">
           <h2 id="harkster-looking-back">Where it stands</h2>
-          <p>Harkster has shown me that AI has a real place in working with macro research. It can turn a large, messy flow into something more concise and usable. But I don't think we've proved product-market fit. I still don't know whether we've solved a problem important enough for someone to say, “I need this in my life.”</p>
+          <p>Harkster has shown me that AI has a real place in working with macro research. But I don't think we've proved product-market fit for the original application. I still don't know whether we've solved a problem important enough for someone to say, “I need this in my life.”</p>
+          <p>The Kernel also gave me a way of looking at something else. Once I'd found the trade idea in a piece of research, I wanted to know what had happened to it. That's what I'm working on with <a href="../alphacapture/">AlphaCapture</a>.</p>
         </section>
       </div>
     </main>

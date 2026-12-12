@@ -40,7 +40,7 @@ const categories = { all: Object.values(records).flat(), ...records };
 for (const [category, expected] of Object.entries(categories)) {
   const file = category === "all" ? "archive/index.html" : `archive/${category}/index.html`;
   const html = read(file);
-  const rows = [...html.matchAll(/<li class="archive-row">\s*<a href="([^"]+)">\s*<span class="archive-row__meta"><span>([^<]+)<\/span><span>([^<]+)<\/span>/g)]
+  const rows = [...html.matchAll(/<li class="archive-row">\s*<a href="([^"]+)">\s*<span class="archive-row__meta"><span(?: hidden)?>([^<]+)<\/span><span>([^<]+)<\/span>/g)]
     .map((match) => ({ href: `/${match[1].replace(/^(?:\.\.\/)+/, "")}`, date: match[2], type: match[3] }));
   const hrefs = rows.map((row) => row.href);
   if (hrefs.length !== expected.length || new Set(hrefs).size !== expected.length) failures.push(`${file}: incorrect row count or duplicate route`);
@@ -56,6 +56,9 @@ for (const [category, expected] of Object.entries(categories)) {
   }
   const years = rows.filter((row) => row.date !== "Date not recorded")
     .map((row) => Number(row.date.slice(0, 4)));
+  const groupLabels = [...html.matchAll(/<section class="archive-group" aria-label="(\d{4})">/g)].map((match) => Number(match[1]));
+  if (JSON.stringify(groupLabels) !== JSON.stringify([...new Set(years)])) failures.push(`${file}: incorrect Archive year groups`);
+  if (!html.includes('type="search" id="archive-query"')) failures.push(`${file}: missing Archive search control`);
   if (years.some((year, index) => index > 0 && year > years[index - 1])) failures.push(`${file}: chronology is not newest first`);
   if (expected.some((page) => page.archive.sortYear === null) && !html.includes('<section class="archive-group" aria-label="Date not recorded">')) {
     failures.push(`${file}: missing undated section`);
@@ -69,6 +72,10 @@ if (undated.length !== 1 || undated[0].id !== "ideas/syscretionary-com" || undat
 for (const page of Object.values(records).flat()) {
   const html = read(page.output);
   const category = `${page.kind}s`;
+  const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+  if (!/<a [^>]*href="(?:\.\.\/)+(?!archive\/|assets\/)[a-z][^"]*"/.test(main) || /\$\{/.test(main)) {
+    failures.push(`${page.id}: missing or incomplete onward reading link`);
+  }
   if (!html.includes(`class="back-link" href="../../archive/${category}/"`)) failures.push(`${page.id}: back-link does not reach its Archive category`);
 }
 
@@ -109,8 +116,11 @@ for (const route of ["/archive/", "/archive/builds/", "/archive/startups/", "/ar
   if (!sitemap.includes(`<loc>https://mttcnnng.com${route}</loc>`)) failures.push(`${route}: absent from sitemap`);
 }
 if (sitemap.includes("/404.html")) failures.push("404 must not appear in sitemap");
-const contact = read("contact/index.html");
-if (/mailto:|@/.test(contact.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "")) failures.push("Contact invents an email destination");
+const contact = read("contact/index.html").match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+const projectEmail = '<a href="mailto:hello@harkster.com">hello@harkster.com</a>';
+if (!contact.includes(projectEmail) || /mailto:|@/.test(contact.replace(projectEmail, ""))) {
+  failures.push("Contact must use the published Harkster address for project email");
+}
 const notFound = read("404.html");
 if (!notFound.includes('name="robots" content="noindex"') || !notFound.includes('href="/archive/"')
   || !notFound.includes('href="/assets/css/styles.css"')) failures.push("404 page is incomplete");

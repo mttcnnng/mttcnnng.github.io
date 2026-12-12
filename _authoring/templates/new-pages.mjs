@@ -23,7 +23,7 @@ export function renderNewPage(page, main, hasPublishedNotes = false) {
     ${page.kind === "not-found" || page.kind === "notes" && !hasPublishedNotes ? '<meta name="robots" content="noindex">\n    ' : ""}<link rel="canonical" href="${canonical}">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="${page.id.startsWith("notes/") ? "article" : "website"}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:image" content="${social.url}">
     <meta property="og:image:alt" content="${social.alt}">
@@ -65,11 +65,12 @@ const archiveKinds = [
 function archiveRow(record, root) {
   const page = record.page;
   const label = record.archive.dateLabel ?? "Date not recorded";
+  const showRange = label.includes("–");
   return `        <li class="archive-row">
           <a href="${root}${page.path.slice(1)}">
-            <span class="archive-row__meta"><span>${escapeHtml(label)}</span><span>${escapeHtml(page.kind)}</span></span>
+            <span class="archive-row__meta"><span${showRange ? "" : " hidden"}>${escapeHtml(label)}</span><span>${escapeHtml(page.kind)}</span></span>
             <span class="archive-row__copy"><strong>${escapeHtml(page.listing.title)}</strong><span>${escapeHtml(page.listing.summary)}</span></span>
-            <span class="archive-row__arrow" aria-hidden="true">↗</span>
+            <span class="archive-row__arrow" aria-hidden="true">→</span>
           </a>
         </li>`;
 }
@@ -81,22 +82,33 @@ export function renderArchive(page, records, filter) {
     .sort((a, b) => b.archive.sortYear - a.archive.sortYear || a.page.listing.title.localeCompare(b.page.listing.title));
   const undated = selected.filter((record) => record.archive.sortYear === null)
     .sort((a, b) => a.page.listing.title.localeCompare(b.page.listing.title));
-  const filters = archiveKinds.map(([kind, text, path]) => `      <a href="${page.root}${path}"${filter === kind ? ' aria-current="page"' : ""}>${text}</a>`).join("\n");
+  const filters = archiveKinds.map(([kind, text, path]) => `          <a href="${page.root}${path}"${filter === kind ? ' aria-current="page"' : ""}>${text}</a>`).join("\n");
   const group = (title, items) => items.length ? `      <section class="archive-group" aria-label="${title}">
         <h2>${title}</h2>
         <ol class="archive-list">
 ${items.map((record) => archiveRow(record, page.root)).join("\n")}
         </ol>
       </section>` : "";
+  const years = new Map();
+  for (const record of dated) {
+    const year = record.archive.sortYear;
+    if (!years.has(year)) years.set(year, []);
+    years.get(year).push(record);
+  }
   return `      <div class="editorial-intro">
-        <p class="eyebrow">Historical record</p>
         <h1>${label}</h1>
-        <p>${filter === "all" ? "Builds, startups and ideas across the years." : `The ${filter}s in the historical archive.`}</p>
       </div>
-      <nav class="archive-filters" aria-label="Archive categories">
+      <div class="archive-tools">
+        <nav class="archive-filters" aria-label="Archive categories">
 ${filters}
-      </nav>
-${group("Chronology", dated)}
+        </nav>
+        <search class="archive-search" hidden>
+          <label for="archive-query">Search ${filter === "all" ? "all work" : label.toLowerCase()}</label>
+          <input type="search" id="archive-query" placeholder="Title, topic or year" autocomplete="off">
+        </search>
+      </div>
+      <p class="archive-results" role="status"></p>
+${[...years].map(([year, items]) => group(year, items)).join("\n")}
 ${group("Date not recorded", undated)}
 `;
 }
@@ -106,7 +118,7 @@ const workbenchStates = [
   ["thinking", "Thinking about"], ["shelved", "Shelved"],
 ];
 
-function formatReviewDate(date) {
+function formatDate(date) {
   const [year, month, day] = date.split("-");
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   return `${Number(day)} ${months[Number(month) - 1]} ${year}`;
@@ -125,19 +137,18 @@ export function renderWorkbench(model, records) {
 ${entries.map((entry) => {
   const related = entry.relatedIds.map((id) => {
     const page = byId.get(id);
-    return `<a href="../${page.path.slice(1)}">${escapeHtml(page.listing.title)}</a>`;
+    return `<a href="../${page.path.slice(1)}">${escapeHtml(page.listing.title)} <span aria-hidden="true">→</span></a>`;
   });
   const optional = [
     ...(entry.details ?? []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`),
     entry.startedAt && `<p class="workbench-entry__meta">Started ${escapeHtml(entry.startedAt)}</p>`,
-    entry.updatedAt && `<p class="workbench-entry__meta">Updated ${escapeHtml(entry.updatedAt)}</p>`,
     status === "shelved" && entry.shelvedAt && `<p class="workbench-entry__meta">Shelved ${escapeHtml(entry.shelvedAt)}</p>`,
     status === "shelved" && entry.shelvedReason && `<p>${escapeHtml(entry.shelvedReason)}</p>`,
-    related.length && `<p class="workbench-entry__links">Related: ${related.join(" · ")}</p>`,
-    entry.url && `<p class="workbench-entry__links"><a href="${escapeHtml(entry.url)}">Visit project ↗</a></p>`,
+    related.length && `<p class="workbench-entry__links">${related.length === 1 ? "Related build" : "Related builds"} <span>${related.join(" ")}</span></p>`,
+    entry.url && `<p class="workbench-entry__links"><a href="${escapeHtml(entry.url)}">Visit ${escapeHtml(entry.name)} <span aria-hidden="true">↗</span></a></p>`,
   ].filter(Boolean).map((line) => `            ${line}`).join("\n");
   return `          <article class="workbench-entry">
-            <h3>${escapeHtml(entry.name)}</h3>
+            <h3>${escapeHtml(entry.name)}</h3>${entry.updatedAt ? `\n            <p class="workbench-entry__meta">Updated <time datetime="${entry.updatedAt}">${formatDate(entry.updatedAt)}</time></p>` : ""}
             <p>${escapeHtml(entry.description)}</p>${optional ? `\n${optional}` : ""}
           </article>`;
 }).join("\n")}
@@ -147,8 +158,8 @@ ${entries.map((entry) => {
   return `      <div class="editorial-intro">
         <p class="eyebrow">Current work</p>
         <h1>Workbench</h1>
-        <p>What I am building, exploring, thinking about and shelving.</p>
-        ${model.reviewedAt ? `<p class="editorial-intro__reviewed">Last reviewed <time datetime="${escapeHtml(model.reviewedAt)}">${escapeHtml(formatReviewDate(model.reviewedAt))}</time></p>` : ""}
+        <p>What I'm working on and a couple of things I've put to one side.</p>
+        ${model.reviewedAt ? `<p class="editorial-intro__reviewed">Last reviewed <time datetime="${escapeHtml(model.reviewedAt)}">${formatDate(model.reviewedAt)}</time></p>` : ""}
       </div>
       ${sections.length ? sections.join("\n") : '<p class="editorial-empty">Current work will live here.</p>'}
 `;
@@ -156,18 +167,25 @@ ${entries.map((entry) => {
 
 export function renderNotesIndex(notes) {
   const published = notes.filter((note) => note.status === "published");
+  const items = published.map((note) => `        <li>${note.cover ? `\n          <img src="../assets/img/builds/${note.cover}" alt="" width="480" height="270" loading="lazy" decoding="async">` : ""}
+          <time datetime="${note.publishedAt}">${formatDate(note.publishedAt)}</time>
+          <h2><a href="${escapeHtml(note.id)}/">${escapeHtml(note.title)} <span aria-hidden="true">→</span></a></h2>
+          <p>${escapeHtml(note.description)}</p>
+        </li>`);
   return `      <div class="editorial-intro">
-        <p class="eyebrow">Writing</p>
         <h1>Notes</h1>
+        <p>A few things I've learnt, usually after I'd finished building something.</p>
       </div>
-      ${published.length ? `<ol class="notes-list">${published.map((note) => `<li><a href="${escapeHtml(note.id)}/">${escapeHtml(note.title)}</a><span>${escapeHtml(note.publishedAt)}</span><p>${escapeHtml(note.description)}</p></li>`).join("")}</ol>` : '<p class="editorial-empty">Notes will appear here when published.</p>'}
+      ${items.length ? `<ol class="notes-list">
+${items.join("\n")}
+      </ol>` : '<p class="editorial-empty">Notes will appear here when published.</p>'}
 `;
 }
 
 export function renderNote(note, body) {
   return `      <article class="note-detail">
         <a class="back-link" href="../"><span aria-hidden="true">&larr;</span> Back to notes</a>
-        <p class="eyebrow">Note · ${escapeHtml(note.publishedAt)}</p>
+        <p class="eyebrow"><time datetime="${note.publishedAt}">${formatDate(note.publishedAt)}</time></p>
         <h1>${escapeHtml(note.title)}</h1>
         <p class="note-detail__lede">${escapeHtml(note.description)}</p>
         <div class="note-detail__body">
@@ -180,14 +198,13 @@ export function renderContact() {
   return `      <div class="editorial-intro">
         <p class="eyebrow">Contact</p>
         <h1>Get in touch</h1>
-        <p>You can find me through these public profiles.</p>
+        <p>If you've got a problem you think I'd enjoy getting my teeth into, drop me a line. And if you've used something I've built, I'd love to know what you made of it.</p>
       </div>
       <ul class="contact-list">
-        <li><a href="https://x.com/mttcnnng" rel="me">X <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn <span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/mttcnnng" rel="me">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/mttcnnng" rel="me">Message me on LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><small>For Harkster or AlphaCapture</small><a href="mailto:hello@harkster.com">hello@harkster.com</a></li>
       </ul>
-      <p class="contact-domains"><a href="../domains-for-sale/">Domains for sale <span aria-hidden="true">↗</span></a></p>
+      <p class="contact-domains"><a href="../domains-for-sale/">Domains for sale <span aria-hidden="true">→</span></a></p>
 `;
 }
 

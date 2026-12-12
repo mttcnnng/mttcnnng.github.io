@@ -86,10 +86,10 @@ for (const file of pages) {
   if (meta(html, "og:description", "property") !== description || meta(html, "twitter:description") !== description) {
     failures.push(`${label} social descriptions do not match the meta description.`);
   }
-  const isWishingWell = label === "builds/my-dream-my-wish/index.html";
+  const isWishingWell = label === "builds/my-dream-my-wish/index.html" || label === "notes/did-i-earn-the-pound/index.html";
   const expectedSocial = isWishingWell
     ? "https://mttcnnng.com/assets/img/builds/my-dream-my-wish-launch.png"
-    : label === "builds/mp3-home-player/index.html"
+    : label === "builds/mp3-home-player/index.html" || label === "notes/30-years-of-building-software/index.html"
     ? "https://mttcnnng.com/assets/img/builds/mp3-home-player-social.jpg"
     : "https://mttcnnng.com/assets/img/social-matt-canning.jpg";
   const ogImage = meta(html, "og:image", "property");
@@ -161,7 +161,7 @@ for (const file of pages) {
     }
   }
 
-  for (const match of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+  for (const match of html.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) {
     const reference = match[1];
     if (/^(?:https?:|mailto:|tel:|data:)/.test(reference)) continue;
 

@@ -8,7 +8,7 @@ export function publicTitle(title) {
 }
 
 export function socialImage(page) {
-  if (page.id === "builds/my-dream-my-wish") {
+  if (page.id === "builds/my-dream-my-wish" || page.id === "notes/did-i-earn-the-pound") {
     return {
       url: `${origin}/assets/img/builds/my-dream-my-wish-launch.png`,
       alt: "My Dream, My Wish: a gold coin on a stone wishing well",
@@ -17,7 +17,7 @@ export function socialImage(page) {
       type: "image/png",
     };
   }
-  const isMp3 = page.id === "builds/mp3-home-player";
+  const isMp3 = page.id === "builds/mp3-home-player" || page.id === "notes/30-years-of-building-software";
   return {
     url: `${origin}/assets/img/${isMp3 ? "builds/mp3-home-player-social.jpg" : "social-matt-canning.jpg"}`,
     alt: isMp3 ? "Original MP3 Home Player hardware and Matt Canning" : "Matt Canning — MTTCNNNG",

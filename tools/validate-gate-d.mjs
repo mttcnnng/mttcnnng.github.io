@@ -105,9 +105,15 @@ for (const id of catalog.pages.filter((value) => /^(?:builds|startups|ideas)\//.
   const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
   if (!main.includes('class="page-shell editorial-detail')) failures.push(`${id}: editorial layout is missing`);
   if (page.output !== `${id}/index.html` || page.path !== `/${id}/`) failures.push(`${id}: route changed`);
-  const currentImages = attributes(main, "img", "src").sort();
+  const images = [...main.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
+  const calendar = "../../assets/img/builds/harkster-event-risk-calendar.png";
+  if (id === "builds/harkster" && !images.some((tag) => tag.includes(`src="${calendar}"`) && tag.includes("Event Risk Calendar"))) {
+    failures.push("Harkster is missing its Event Risk Calendar screenshot or description");
+  }
+  const originalMedia = images.filter((tag) => id !== "builds/harkster" || !tag.includes(`src="${calendar}"`)).join("\n");
+  const currentImages = attributes(originalMedia, "img", "src").sort();
   if (JSON.stringify(evidence.imageSources) !== JSON.stringify(currentImages)) failures.push(`${id}: original media was lost or changed`);
-  const currentImageDescriptions = attributes(main, "img", "alt").sort();
+  const currentImageDescriptions = attributes(originalMedia, "img", "alt").sort();
   if (JSON.stringify(evidence.imageDescriptions) !== JSON.stringify(currentImageDescriptions)) failures.push(`${id}: original image descriptions were lost or changed`);
   for (const link of evidence.links) {
     if (!attributes(main, "a", "href").includes(link)) failures.push(`${id}: original link ${link} was lost`);

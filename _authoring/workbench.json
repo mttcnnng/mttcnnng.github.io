@@ -1,28 +1,33 @@
 {
-  "reviewedAt": "2026-10-20",
+  "reviewedAt": "2026-12-12",
   "entries": [
     {
       "id": "alphacapture",
       "name": "AlphaCapture",
-      "description": "A lot of good investment thinking gets buried in research, emails and conversations. I'm building AlphaCapture to pull out the actual idea, keep track of where it came from and see what happened to it.",
+      "description": "I can read a piece of research, agree with most of it and come up with a completely different trade to the person who wrote it.",
       "details": [
-        "With Harkster, I was organising the research. With AlphaCapture, I want to get at the thinking inside it: what is the view, how might you trade it, and what would need to happen? Then come back later and work out what held up, what didn't, and whether the timing or the way you traded it made the difference.",
-        "I'm still building the private product. The free Research Directory is already live, with official institutions, independent analysts and specialist providers in one place."
+        "Six months later I'd quite like to know which of us, if either, got it right.",
+        "The free Research Directory is live. In the private product I'm working out how to get back to the paragraph that prompted a trade, even when I've interpreted it rather differently."
       ],
       "status": "building",
+      "updatedAt": "2026-12-12",
       "sortOrder": 10,
       "visible": true,
-      "relatedIds": ["builds/harkster"],
+      "relatedIds": ["builds/alphacapture", "builds/harkster"],
       "url": "https://alphacapture.com/"
     },
     {
       "id": "till",
       "name": "TILL",
-      "description": "A shopkeeper's handbook for the processes behind online payments — refunds, disputes, failures, access and everything that happens after checkout.",
+      "description": "Someone's paid you, the money's left their account and as far as your website's concerned the transaction hasn't happened. What do you do?",
+      "details": [
+        "I had to think about this when I built a wishing well. I'm exploring the idea of a shopkeeper's handbook for online payments. Where do you look first? When do you give someone access, and when do you give them their money back?"
+      ],
       "status": "exploring",
+      "updatedAt": "2026-12-12",
       "sortOrder": 10,
       "visible": true,
-      "relatedIds": []
+      "relatedIds": ["builds/my-dream-my-wish"]
     },
     {
       "id": "professional-memory",

@@ -1,29 +1,24 @@
     <main id="main-content" class="page-shell journey-essay-page">
       <header class="journey-essay-hero">
-        <p class="journey-essay-kicker">A builder&rsquo;s story</p>
-        <h1>How the builds connect.</h1>
-        <p class="journey-essay-hero__lead">
-          Looking back, the work feels less like a list of jobs and more like one long conversation with the same kinds of
-          problems. Each build taught me something, and many of those lessons found their way into the next.
-        </p>
-        <p class="journey-essay-hero__note">Eight overlapping chapters. Forty-seven builds, startups and ideas. One route through them.</p>
+        <p class="journey-essay-kicker">Journey · 1996 onwards</p>
+        <h1>How I got here.</h1>
+        <p class="journey-essay-hero__lead">I went from keeping track of when a car needed servicing to writing software that traded on behalf of a hedge fund. There were a few things in between.</p>
       </header>
 
       <div class="journey-route-key">
-        <div class="journey-type-key" aria-label="Entry types">
-          <span><i class="journey-type-icon journey-type-icon--build" aria-hidden="true"><svg><use href="#journey-icon-build"></use></svg></i>Build</span>
-          <span><i class="journey-type-icon journey-type-icon--startup" aria-hidden="true"><svg><use href="#journey-icon-startup"></use></svg></i>Startup</span>
-          <span><i class="journey-type-icon journey-type-icon--idea" aria-hidden="true"><svg><use href="#journey-icon-idea"></use></svg></i>Idea</span>
-        </div>
-        <nav class="journey-chapter-nav" aria-label="Journey chapters">
-          <a href="#chapter-useful">01 <span>Useful things</span></a>
-          <a href="#chapter-workflow">02 <span>Trading workflow</span></a>
-          <a href="#chapter-edge">03 <span>Trading edge</span></a>
-          <a href="#chapter-scale">04 <span>Founder scale</span></a>
-          <a href="#chapter-market">05 <span>Code in market</span></a>
-          <a href="#chapter-saas">06 <span>SaaS products</span></a>
-          <a href="#chapter-ai">07 <span>AI research</span></a>
-          <a href="#chapter-open">08 <span>?</span></a>
+        <button class="journey-picker" type="button" aria-controls="chapter-list" aria-expanded="false" hidden>
+          <span>Chapters</span>
+          <span class="journey-picker__current"></span>
+        </button>
+        <nav id="chapter-list" class="journey-chapter-nav" aria-label="Journey chapters">
+          <a href="#chapter-useful">01 <span>Getting started</span></a>
+          <a href="#chapter-workflow">02 <span>Trade capture</span></a>
+          <a href="#chapter-edge">03 <span>Inside a hedge fund</span></a>
+          <a href="#chapter-scale">04 <span>Capital Coders</span></a>
+          <a href="#chapter-market">05 <span>Trading a model</span></a>
+          <a href="#chapter-saas">06 <span>Starting HEDGD</span></a>
+          <a href="#chapter-ai">07 <span>Harkster</span></a>
+          <a href="#chapter-open">08 <span>What's next</span></a>
         </nav>
       </div>
 
@@ -36,10 +31,9 @@
           </svg>
           <span class="journey-chapter__stop" aria-hidden="true">01</span>
           <header class="journey-chapter__header">
-            <p class="journey-chapter__number">Chapter 01 <span><time datetime="1996">1996</time>-<time datetime="2001">2001</time></span></p>
-            <h2 id="chapter-useful-title">Useful things become products</h2>
-            <p>I started with small, practical things I wanted to fix. Before long, that curiosity had grown into hardware, publishing, digital services and my first attempts at building companies.</p>
-            <p class="journey-chapter__bridge">A self-taught Visual Basic tool led me towards a technical degree, connected products and, eventually, professional financial software.</p>
+            <p class="journey-chapter__number">Chapter 01 <span><time datetime="1996">1996</time>–<time datetime="2001">2001</time></span></p>
+            <h2 id="chapter-useful-title">It started with a car</h2>
+            <p>In 1996 I taught myself Visual Basic and wrote a little application to keep track of servicing, repairs and receipts for cars and motorbikes. Five years later I was trying to get a keypad and an LCD to talk to a computer running FreeBSD.</p>
           </header>
 
           <article
@@ -53,40 +47,34 @@
             <span class="journey-anchor__marker journey-anchor__marker--build" aria-hidden="true"><svg><use href="#journey-icon-build"></use></svg></span>
             <div class="journey-entry-meta"><span>Build</span><time datetime="2001">2001</time></div>
             <h3><a href="../builds/mp3-home-player/">MP3 Home Player</a></h3>
-                <p>This was the first time I brought hardware, server software and a desktop application together as one product: a standalone home audio unit with its own networked music library.</p>
+            <p>I could sit at my Windows PC, copy an MP3 across the network and play it through my stereo. A few people asked if I'd build them one.</p>
             <figure class="journey-anchor__media">
               <img src="../assets/img/builds/mp3-home-player-photo.jpg" alt="The original MP3 Home Player hardware and development setup" width="1024" height="738" loading="lazy" decoding="async">
             </figure>
-            <a class="journey-anchor__link" href="../builds/mp3-home-player/">Explore the build <span aria-hidden="true">&nearr;</span></a>
+            <a class="journey-anchor__link" href="../builds/mp3-home-player/">Explore the build <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <ol class="journey-trail" aria-label="Supporting entries in chapter one">
-            <li id="entry-car-motorcycle-manager" data-entry-id="builds/car-motorcycle-manager" data-entry-type="build" data-themes="workflow personal-data" data-prominence="supporting">
-                <a href="../builds/car-motorcycle-manager/"><span class="journey-entry-meta"><span>Build</span><time datetime="1996">1996</time></span><strong>Car &amp; Motorcycle Manager</strong><small>I built a simple way to keep on top of servicing, repairs and running costs.</small></a>
-            </li>
-            <li id="entry-mpfrequency-build" data-entry-id="builds/mpfrequency-com" data-entry-type="build" data-themes="discovery product-making" data-prominence="supporting">
-                <a href="../builds/mpfrequency-com/"><span class="journey-entry-meta"><span>Build</span><time datetime="2000">2000</time></span><strong>MPFrequency.com</strong><small>New MP3 players were hard to compare, so I built a place for independent reviews.</small></a>
-            </li>
-            <li id="entry-mpfrequency-startup" data-entry-id="startups/mpfrequency-com" data-entry-type="startup" data-themes="discovery product-making" data-prominence="supporting">
-                <a href="../startups/mpfrequency-com/"><span class="journey-entry-meta"><span>Startup</span><time datetime="2000">2000</time></span><strong>MPFrequency.com</strong><small>The review site became my first attempt to turn useful content into a business.</small></a>
-            </li>
-            <li id="entry-cool-oak" data-entry-id="startups/cool-oak-technologies" data-entry-type="startup" data-themes="workflow product-making" data-prominence="supporting">
-                <a href="../startups/cool-oak-technologies/"><span class="journey-entry-meta"><span>Startup</span><time datetime="2000">2000</time></span><strong>Cool Oak Technologies</strong><small>A small company built around practical web, server and bespoke software work.</small></a>
-            </li>
-            <li id="entry-liquipak" data-entry-id="ideas/liquipak" data-entry-type="idea" data-themes="workflow" data-prominence="supporting">
-                <a href="../ideas/liquipak/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2001">2001</time></span><strong>LiquiPak</strong><small>A different kind of problem: what if the service came to the crowd instead of everyone queuing?</small></a>
-            </li>
-          </ol>
-
-          <aside class="journey-connection" data-evidence="explicit" aria-label="Explicit relationship">
-            <span>Explicit connection</span>
-              <p>MPFrequency was both a product and my first experience of building a company around one. The MP3 Home Player took that a step further, just before my work moved into professional financial technology.</p>
-          </aside>
-          <details class="journey-chapter__notes">
-            <summary>Why these projects belong together</summary>
-              <p>Looking back, I was already doing the thing I still enjoy most: noticing an everyday frustration and wondering whether a thoughtfully designed system could make it easier.</p>
+          <details class="journey-more">
+            <summary>More from my early days (5)</summary>
+            <ol class="journey-trail" aria-label="Supporting entries in chapter one">
+              <li id="entry-car-motorcycle-manager" data-entry-id="builds/car-motorcycle-manager" data-entry-type="build" data-themes="workflow personal-data" data-prominence="supporting">
+                  <a href="../builds/car-motorcycle-manager/"><span class="journey-entry-meta"><span>Build</span><time datetime="1996">1996</time></span><strong>Car &amp; Motorcycle Manager</strong><small>My first Visual Basic application.</small></a>
+              </li>
+              <li id="entry-mpfrequency-build" data-entry-id="builds/mpfrequency-com" data-entry-type="build" data-themes="discovery product-making" data-prominence="supporting">
+                  <a href="../builds/mpfrequency-com/"><span class="journey-entry-meta"><span>Build</span><time datetime="2000">2000</time></span><strong>MPFrequency.com</strong><small>New MP3 players were hard to compare, so I built a place for independent reviews.</small></a>
+              </li>
+              <li id="entry-mpfrequency-startup" data-entry-id="startups/mpfrequency-com" data-entry-type="startup" data-themes="discovery product-making" data-prominence="supporting">
+                  <a href="../startups/mpfrequency-com/"><span class="journey-entry-meta"><span>Startup</span><time datetime="2000">2000</time></span><strong>MPFrequency.com</strong><small>The review site became my first attempt to turn useful content into a business.</small></a>
+              </li>
+              <li id="entry-cool-oak" data-entry-id="startups/cool-oak-technologies" data-entry-type="startup" data-themes="workflow product-making" data-prominence="supporting">
+                  <a href="../startups/cool-oak-technologies/"><span class="journey-entry-meta"><span>Startup</span><time datetime="2000">2000</time></span><strong>Cool Oak Technologies</strong><small>A small company built around practical web, server and bespoke software work.</small></a>
+              </li>
+              <li id="entry-liquipak" data-entry-id="ideas/liquipak" data-entry-type="idea" data-themes="workflow" data-prominence="supporting">
+                  <a href="../ideas/liquipak/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2001">2001</time></span><strong>LiquiPak</strong><small>Could you serve drinks to a crowd without making everyone queue?</small></a>
+              </li>
+            </ol>
           </details>
-            <p class="journey-chapter__transition">Then the setting changed completely: from personal and consumer products to the dense operational world of hedge-fund trading.</p>
+
         </section>
 
         <section class="journey-chapter" id="chapter-workflow" data-journey-chapter data-side="right" aria-labelledby="chapter-workflow-title">
@@ -97,34 +85,30 @@
           </svg>
           <span class="journey-chapter__stop" aria-hidden="true">02</span>
           <header class="journey-chapter__header">
-            <p class="journey-chapter__number">Chapter 02 <span><time datetime="2001">2001</time>-<time datetime="2004">2004</time></span></p>
-            <h2 id="chapter-workflow-title">Learning the trading workflow</h2>
-            <p>I entered financial technology through the practical end of the problem: first capture a trade, then bring many trades together, then understand the whole lifecycle around them.</p>
-            <p class="journey-chapter__bridge">At Beauchamp Financial Technology, browser interfaces, Oracle data and C++ systems turned my product curiosity into real financial-market craft.</p>
+            <p class="journey-chapter__number">Chapter 02 <span><time datetime="2001">2001</time>–<time datetime="2004">2004</time></span></p>
+            <h2 id="chapter-workflow-title">What happens to a trade?</h2>
+            <p>At Beauchamp Financial Technology I started with the screens people used to enter trades. Buying shares was one thing. A stock loan or a credit default swap needed a rather different set of boxes.</p>
           </header>
 
           <article class="journey-anchor" id="entry-trademanager" data-entry-id="builds/trademanager" data-entry-type="build" data-themes="workflow markets automation" data-prominence="anchor">
             <span class="journey-anchor__marker journey-anchor__marker--build" aria-hidden="true"><svg><use href="#journey-icon-build"></use></svg></span>
             <div class="journey-entry-meta"><span>Build</span><time datetime="2004">2004</time></div>
             <h3><a href="../builds/trademanager/">TradeManager</a></h3>
-                <p>TradeManager brought everything I had been learning into one enterprise product, from rapid trade capture and electronic execution to the workflow surrounding both.</p>
+            <p>By 2004 I was writing C++ and working on what happened to the trade once you'd filled in the boxes, including sending the order off for execution.</p>
             <figure class="journey-anchor__media"><img src="../assets/img/journey/trademanager.webp" alt="Monochrome illustration of the TradeManager workflow" width="800" height="450" loading="lazy" decoding="async"></figure>
-            <a class="journey-anchor__link" href="../builds/trademanager/">Explore the build <span aria-hidden="true">&nearr;</span></a>
+            <a class="journey-anchor__link" href="../builds/trademanager/">Explore the build <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <ol class="journey-trail" aria-label="Supporting entries in chapter two">
-              <li id="entry-web-trade-capture" data-entry-id="builds/web-based-trade-capture-for-hedge-funds" data-entry-type="build" data-themes="workflow markets" data-prominence="supporting"><a href="../builds/web-based-trade-capture-for-hedge-funds/"><span class="journey-entry-meta"><span>Build</span><time datetime="2001">2001</time></span><strong>Web-Based Trade Capture for Hedge Funds</strong><small>My first step into trading software replaced fragmented processes with a clearer browser workflow.</small></a></li>
-              <li id="entry-betsweeper" data-entry-id="builds/betsweeper" data-entry-type="build" data-themes="markets automation" data-prominence="supporting"><a href="../builds/betsweeper/"><span class="journey-entry-meta"><span>Build</span><time datetime="2002">2002</time></span><strong>BetSweeper</strong><small>A side experiment in making sense of fragmented exchange data and acting on what it revealed.</small></a></li>
-              <li id="entry-pos-betting" data-entry-id="ideas/point-of-sale-betting-terminals" data-entry-type="idea" data-themes="markets workflow" data-prominence="supporting"><a href="../ideas/point-of-sale-betting-terminals/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2003">2003</time></span><strong>Point-of-Sale Betting Terminals</strong><small>I explored a venue-based route into exchange-style markets, then decided not to pursue it.</small></a></li>
-              <li id="entry-web-trade-blotter" data-entry-id="builds/web-based-trade-blotter-for-hedge-funds" data-entry-type="build" data-themes="workflow markets" data-prominence="supporting"><a href="../builds/web-based-trade-blotter-for-hedge-funds/"><span class="journey-entry-meta"><span>Build</span><time datetime="2003">2003</time></span><strong>Web-Based Trade Blotter for Hedge Funds</strong><small>The capture screen grew into ordering, execution, allocation and the rules around them.</small></a></li>
-          </ol>
+          <details class="journey-more">
+            <summary>More from my first few years in finance (4)</summary>
+            <ol class="journey-trail" aria-label="Supporting entries in chapter two">
+                <li id="entry-web-trade-capture" data-entry-id="builds/web-based-trade-capture-for-hedge-funds" data-entry-type="build" data-themes="workflow markets" data-prominence="supporting"><a href="../builds/web-based-trade-capture-for-hedge-funds/"><span class="journey-entry-meta"><span>Build</span><time datetime="2001">2001</time></span><strong>Web-Based Trade Capture for Hedge Funds</strong><small>My first trade capture screens ran in a browser. This was 2001.</small></a></li>
+                <li id="entry-betsweeper" data-entry-id="builds/betsweeper" data-entry-type="build" data-themes="markets automation" data-prominence="supporting"><a href="../builds/betsweeper/"><span class="journey-entry-meta"><span>Build</span><time datetime="2002">2002</time></span><strong>BetSweeper</strong><small>Which exchange was offering the best price, and could I place the bet there?</small></a></li>
+                <li id="entry-pos-betting" data-entry-id="ideas/point-of-sale-betting-terminals" data-entry-type="idea" data-themes="markets workflow" data-prominence="supporting"><a href="../ideas/point-of-sale-betting-terminals/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2003">2003</time></span><strong>Point-of-Sale Betting Terminals</strong><small>Before everyone had a smartphone, I wondered about putting a betting terminal in the pub.</small></a></li>
+                <li id="entry-web-trade-blotter" data-entry-id="builds/web-based-trade-blotter-for-hedge-funds" data-entry-type="build" data-themes="workflow markets" data-prominence="supporting"><a href="../builds/web-based-trade-blotter-for-hedge-funds/"><span class="journey-entry-meta"><span>Build</span><time datetime="2003">2003</time></span><strong>Web-Based Trade Blotter for Hedge Funds</strong><small>One screen to see what had been ordered, executed and allocated.</small></a></li>
+            </ol>
+          </details>
 
-          <aside class="journey-connection" data-evidence="editorial" aria-label="Editorial connection">
-            <span>Editorial connection</span>
-              <p><a href="#entry-betsweeper">BetSweeper</a> and the <a href="#entry-pos-betting">terminal idea</a> both asked how people could reach a market more easily. I see the family resemblance now, although one was not documented as the cause of the other.</p>
-          </aside>
-            <details class="journey-chapter__notes"><summary>Why these projects belong together</summary><p>With each build I understood a little more of the job around the screen. What began as recording a trade became a consolidated view, then a product responsible for the wider workflow. I would return to that pattern years later.</p></details>
-            <p class="journey-chapter__transition">Once I could see the workflow as a whole, the next question felt natural: could software also improve the decisions moving through it?</p>
         </section>
 
         <section class="journey-chapter" id="chapter-edge" data-journey-chapter data-side="left" aria-labelledby="chapter-edge-title">
@@ -135,35 +119,31 @@
           </svg>
           <span class="journey-chapter__stop" aria-hidden="true">03</span>
           <header class="journey-chapter__header">
-            <p class="journey-chapter__number">Chapter 03 <span><time datetime="2005">2005</time>-<time datetime="2007">2007</time></span></p>
-            <h2 id="chapter-edge-title">Information becomes trading edge</h2>
-            <p>Inside a hedge fund, I saw how much better the work became when research, communication, market data, portfolios and analytics stopped living in separate tools.</p>
-            <p class="journey-chapter__bridge">The software was no longer simply supporting the front office. Built closely with the people using it, it became part of the fund&rsquo;s recognised advantage.</p>
+            <p class="journey-chapter__number">Chapter 03 <span><time datetime="2005">2005</time>–<time datetime="2007">2007</time></span></p>
+            <h2 id="chapter-edge-title">A bit of screen space</h2>
+            <p>At Marble Bar I wrote a little <a href="../builds/ticker-notification/">ticker</a> that sat on a portfolio manager's desktop. When a stock hit a stop loss, up it came. You could click through to Bloomberg or get rid of it. Getting a bit of space on that screen was quite an achievement. Keeping it was a better one.</p>
           </header>
 
           <article class="journey-anchor" id="entry-equity-research" data-entry-id="builds/equity-research-platform-for-hedge-funds" data-entry-type="build" data-themes="research workflow markets" data-prominence="anchor">
             <span class="journey-anchor__marker journey-anchor__marker--build" aria-hidden="true"><svg><use href="#journey-icon-build"></use></svg></span>
             <div class="journey-entry-meta"><span>Build</span><time datetime="2005">2005</time></div>
             <h3><a href="../builds/equity-research-platform-for-hedge-funds/">Equity Research Platform for Hedge Fund</a></h3>
-                <p>This platform connected the full decision: the research behind an idea, the people responsible for it, its place in the portfolio and risk, and the trading that followed.</p>
+            <p>The rather larger job was getting the analysts, fund managers, traders and back office working with the same information, from the original idea through to the trade.</p>
             <figure class="journey-anchor__media"><img src="../assets/img/journey/equity-research.webp" alt="Monochrome illustration of an integrated equity research platform" width="800" height="450" loading="lazy" decoding="async"></figure>
-            <a class="journey-anchor__link" href="../builds/equity-research-platform-for-hedge-funds/">Explore the build <span aria-hidden="true">&nearr;</span></a>
+            <a class="journey-anchor__link" href="../builds/equity-research-platform-for-hedge-funds/">Explore the build <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <ol class="journey-trail" aria-label="Supporting entries in chapter three">
-              <li id="entry-icq-trade-chat" data-entry-id="builds/icq-trade-chat" data-entry-type="build" data-themes="communication research markets" data-prominence="supporting"><a href="../builds/icq-trade-chat/"><span class="journey-entry-meta"><span>Build</span><time datetime="2006">2006</time></span><strong>ICQ Trade Chat</strong><small>I used ticker rooms and keyword broadcasts to get relevant research to the right people sooner.</small></a></li>
-              <li id="entry-ticker-notification" data-entry-id="builds/ticker-notification" data-entry-type="build" data-themes="communication workflow markets" data-prominence="supporting"><a href="../builds/ticker-notification/"><span class="journey-entry-meta"><span>Build</span><time datetime="2006">2006</time></span><strong>Ticker Notification</strong><small>Recommendations, alerts and confirmations reached people through channels they could shape themselves.</small></a></li>
-              <li id="entry-option-chain" data-entry-id="builds/option-price-chain-lookup-tool" data-entry-type="build" data-themes="markets research" data-prominence="supporting"><a href="../builds/option-price-chain-lookup-tool/"><span class="journey-entry-meta"><span>Build</span><time datetime="2007">2007</time></span><strong>Option Price Chain Lookup Tool</strong><small>A dense Reuters data set became a view that people could actually use to think.</small></a></li>
-              <li id="entry-portfolio-rebalancing" data-entry-id="builds/portfolio-rebalancing-tool" data-entry-type="build" data-themes="workflow markets automation" data-prominence="supporting"><a href="../builds/portfolio-rebalancing-tool/"><span class="journey-entry-meta"><span>Build</span><time datetime="2007">2007</time></span><strong>Portfolio Rebalancing Tool</strong><small>I turned the knock-on work from subscriptions and redemptions into clear, structured rebalance orders.</small></a></li>
-              <li id="entry-traderanalytics" data-entry-id="builds/traderanalytics-com" data-entry-type="build" data-themes="research markets product-making" data-prominence="supporting"><a href="../builds/traderanalytics-com/"><span class="journey-entry-meta"><span>Build</span><time datetime="2007">2007</time></span><strong>TraderAnalytics.com</strong><small>Trading behaviour and profitability became useful feedback for coaching, not just another report.</small></a></li>
-          </ol>
+          <details class="journey-more">
+            <summary>More from these years (5)</summary>
+            <ol class="journey-trail" aria-label="Supporting entries in chapter three">
+                <li id="entry-icq-trade-chat" data-entry-id="builds/icq-trade-chat" data-entry-type="build" data-themes="communication research markets" data-prominence="supporting"><a href="../builds/icq-trade-chat/"><span class="journey-entry-meta"><span>Build</span><time datetime="2006">2006</time></span><strong>ICQ Trade Chat</strong><small>A chat room for each stock, so you could follow the ones you were interested in.</small></a></li>
+                <li id="entry-ticker-notification" data-entry-id="builds/ticker-notification" data-entry-type="build" data-themes="communication workflow markets" data-prominence="supporting"><a href="../builds/ticker-notification/"><span class="journey-entry-meta"><span>Build</span><time datetime="2006">2006</time></span><strong>Ticker Notification</strong><small>Stop losses, profit targets and broker recommendations. You could replay anything you'd missed.</small></a></li>
+                <li id="entry-option-chain" data-entry-id="builds/option-price-chain-lookup-tool" data-entry-type="build" data-themes="markets research" data-prominence="supporting"><a href="../builds/option-price-chain-lookup-tool/"><span class="journey-entry-meta"><span>Build</span><time datetime="2007">2007</time></span><strong>Option Price Chain Lookup Tool</strong><small>I wanted to see the options and their prices together. The data came from Reuters.</small></a></li>
+                <li id="entry-portfolio-rebalancing" data-entry-id="builds/portfolio-rebalancing-tool" data-entry-type="build" data-themes="workflow markets automation" data-prominence="supporting"><a href="../builds/portfolio-rebalancing-tool/"><span class="journey-entry-meta"><span>Build</span><time datetime="2007">2007</time></span><strong>Portfolio Rebalancing Tool</strong><small>Money comes into the fund. How much of each stock do you need to buy?</small></a></li>
+                <li id="entry-traderanalytics" data-entry-id="builds/traderanalytics-com" data-entry-type="build" data-themes="research markets product-making" data-prominence="supporting"><a href="../builds/traderanalytics-com/"><span class="journey-entry-meta"><span>Build</span><time datetime="2007">2007</time></span><strong>TraderAnalytics.com</strong><small>Which trades made you money? Which ones would you rather forget?</small></a></li>
+            </ol>
+          </details>
 
-          <aside class="journey-connection" data-evidence="editorial" aria-label="Editorial connections">
-            <span>Patterns that return later</span>
-              <p>Looking back, I can see <a href="#entry-icq-trade-chat">ICQ Trade Chat</a> in <a href="#entry-order-chat">Order Chat</a>, and <a href="#entry-ticker-notification">Ticker Notification</a> in <a href="#entry-fintiq">FinTiq</a>. They were not direct sequels, but the instinct behind them clearly stayed with me.</p>
-          </aside>
-            <details class="journey-chapter__notes"><summary>Why these projects belong together</summary><p>They all try to shorten the distance between knowing something and doing something useful with it. Research reaches the right person, data becomes understandable, portfolio changes become orders and performance becomes a chance to learn.</p></details>
-            <p class="journey-chapter__transition">By then, the tools were starting to feel like products in their own right. TraderAnalytics became the starting point for Capital Coders.</p>
         </section>
 
         <section class="journey-chapter journey-chapter--with-map" id="chapter-scale" data-journey-chapter data-side="right" aria-labelledby="chapter-scale-title">
@@ -174,44 +154,40 @@
           </svg>
           <span class="journey-chapter__stop" aria-hidden="true">04</span>
           <header class="journey-chapter__header">
-            <p class="journey-chapter__number">Chapter 04 <span><time datetime="2007">2007</time>-<time datetime="2010">2010</time></span></p>
-            <h2 id="chapter-scale-title">Founder tools and operational scale</h2>
-            <p>This chapter taught me two different kinds of scale: how to turn specialist software into a company, and how to make complex financial operations dependable across countries and teams.</p>
-            <p class="journey-chapter__bridge">Capital Coders opened the founder path. BTG Pactual widened my responsibility from individual applications to international development capability.</p>
+            <p class="journey-chapter__number">Chapter 04 <span><time datetime="2007">2007</time>–<time datetime="2010">2010</time></span></p>
+            <h2 id="chapter-scale-title">Selling my own software</h2>
+            <p>I built <a href="../builds/traderanalytics-com/">TraderAnalytics</a> to help people look at their trading performance. I set up Capital Coders to sell it. As it turned out, hedge funds had quite a few other things they wanted somebody to write for them.</p>
           </header>
 
           <article class="journey-anchor" id="entry-capital-coders" data-entry-id="startups/capital-coders" data-entry-type="startup" data-themes="markets product-making workflow" data-prominence="anchor">
             <span class="journey-anchor__marker journey-anchor__marker--startup" aria-hidden="true"><svg><use href="#journey-icon-startup"></use></svg></span>
-            <div class="journey-entry-meta"><span>Startup</span><span><time datetime="2007">2007</time>-<time datetime="2009">2009</time></span></div>
+            <div class="journey-entry-meta"><span>Startup</span><span><time datetime="2007">2007</time>–<time datetime="2009">2009</time></span></div>
             <h3><a href="../startups/capital-coders/">Capital Coders Limited</a></h3>
-                <p>TraderAnalytics grew into a London hedge-fund software consultancy. Suddenly I was balancing product ideas, client delivery, financial-domain engineering and the day-to-day reality of running a company.</p>
+            <p>We ended up doing consultancy work in London. At BTG Pactual I went on to build software teams in several countries.</p>
             <figure class="journey-anchor__media"><img src="../assets/img/journey/capital-coders.webp" alt="Monochrome illustration of trading analytics workflows" width="800" height="450" loading="lazy" decoding="async"></figure>
-            <a class="journey-anchor__link" href="../startups/capital-coders/">Explore the startup <span aria-hidden="true">&nearr;</span></a>
+            <a class="journey-anchor__link" href="../startups/capital-coders/">Explore the startup <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <ol class="journey-trail" aria-label="Supporting entries in chapter four">
-              <li id="entry-fund-risk" data-entry-id="builds/fund-risk-management-and-hedging-calculator" data-entry-type="build" data-themes="markets automation" data-prominence="supporting"><a href="../builds/fund-risk-management-and-hedging-calculator/"><span class="journey-entry-meta"><span>Build</span><time datetime="2008">2008</time></span><strong>Fund Risk Management and Hedging Calculator</strong><small>A practical way to turn portfolio exposure into the trades needed to offset it.</small></a></li>
-              <li id="entry-click-now-pay-later" data-entry-id="ideas/clicknowpaylater-com" data-entry-type="idea" data-themes="workflow product-making" data-prominence="supporting"><a href="../ideas/clicknowpaylater-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2008">2008</time></span><strong>ClickNowPayLater.com</strong><small>I wondered whether people could spread a cost without being pulled out of the purchase.</small></a></li>
-              <li id="entry-postbox" data-entry-id="ideas/postbox" data-entry-type="idea" data-themes="communication discovery" data-prominence="supporting"><a href="../ideas/postbox/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2008">2008</time></span><strong>Postbox</strong><small>A deliberately calm idea: turn chosen digital updates into a small physical morning briefing.</small></a></li>
-              <li id="entry-db2email" data-entry-id="builds/db2email" data-entry-type="build" data-themes="communication automation workflow" data-prominence="supporting"><a href="../builds/db2email/"><span class="journey-entry-meta"><span>Build</span><time datetime="2009">2009</time></span><strong>DB2Email</strong><small>More than 50 reports stopped being a manual chore and arrived automatically.</small></a></li>
-              <li id="entry-trade-reconciliation" data-entry-id="builds/trade-reconciliation" data-entry-type="build" data-themes="workflow markets" data-prominence="supporting"><a href="../builds/trade-reconciliation/"><span class="journey-entry-meta"><span>Build</span><time datetime="2009">2009</time></span><strong>Trade Reconciliation</strong><small>Broker and internal records were brought together so breaks and missing trades could not hide.</small></a></li>
-              <li id="entry-code-art" data-entry-id="ideas/code-art" data-entry-type="idea" data-themes="product-making" data-prominence="supporting"><a href="../ideas/code-art/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2009">2009</time></span><strong>&ldquo;Code Art&rdquo;</strong><small>A playful thought: source code can be a visual object as well as something functional.</small></a></li>
-              <li id="entry-hft-monitor" data-entry-id="builds/high-frequency-trading-monitor-toolkit" data-entry-type="build" data-themes="markets automation workflow" data-prominence="supporting"><a href="../builds/high-frequency-trading-monitor-toolkit/"><span class="journey-entry-meta"><span>Build</span><time datetime="2010">2010</time></span><strong>High-Frequency Trading Monitor Toolkit</strong><small>When software moves at market speed, people need clear oversight, health controls and a reliable off switch.</small></a></li>
-          </ol>
+          <details class="journey-more">
+            <summary>More from this period (7)</summary>
+            <ol class="journey-trail" aria-label="Supporting entries in chapter four">
+                <li id="entry-fund-risk" data-entry-id="builds/fund-risk-management-and-hedging-calculator" data-entry-type="build" data-themes="markets automation" data-prominence="supporting"><a href="../builds/fund-risk-management-and-hedging-calculator/"><span class="journey-entry-meta"><span>Build</span><time datetime="2008">2008</time></span><strong>Fund Risk Management and Hedging Calculator</strong><small>How much do we need to buy or sell to hedge the fund? I built the calculator in Excel.</small></a></li>
+                <li id="entry-click-now-pay-later" data-entry-id="ideas/clicknowpaylater-com" data-entry-type="idea" data-themes="workflow product-making" data-prominence="supporting"><a href="../ideas/clicknowpaylater-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2008">2008</time></span><strong>ClickNowPayLater.com</strong><small>Could you spread the cost of a purchase without leaving the checkout?</small></a></li>
+                <li id="entry-postbox" data-entry-id="ideas/postbox" data-entry-type="idea" data-themes="communication discovery" data-prominence="supporting"><a href="../ideas/postbox/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2008">2008</time></span><strong>Postbox</strong><small>Some of the things I wanted to read on the internet I'd rather have read on paper.</small></a></li>
+                <li id="entry-db2email" data-entry-id="builds/db2email" data-entry-type="build" data-themes="communication automation workflow" data-prominence="supporting"><a href="../builds/db2email/"><span class="journey-entry-meta"><span>Build</span><time datetime="2009">2009</time></span><strong>DB2Email</strong><small>Run a query, turn the results into a report and email it to the people who need it.</small></a></li>
+                <li id="entry-trade-reconciliation" data-entry-id="builds/trade-reconciliation" data-entry-type="build" data-themes="workflow markets" data-prominence="supporting"><a href="../builds/trade-reconciliation/"><span class="journey-entry-meta"><span>Build</span><time datetime="2009">2009</time></span><strong>Trade Reconciliation</strong><small>The broker says we've done a trade. We can't find it. Or vice versa.</small></a></li>
+                <li id="entry-code-art" data-entry-id="ideas/code-art" data-entry-type="idea" data-themes="product-making" data-prominence="supporting"><a href="../ideas/code-art/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2009">2009</time></span><strong>&ldquo;Code Art&rdquo;</strong><small>Could you make a picture out of the source code and still run the program?</small></a></li>
+                <li id="entry-hft-monitor" data-entry-id="builds/high-frequency-trading-monitor-toolkit" data-entry-type="build" data-themes="markets automation workflow" data-prominence="supporting"><a href="../builds/high-frequency-trading-monitor-toolkit/"><span class="journey-entry-meta"><span>Build</span><time datetime="2010">2010</time></span><strong>High-Frequency Trading Monitor Toolkit</strong><small>How do you know it's working and, rather more importantly, how do you stop it?</small></a></li>
+            </ol>
+          </details>
 
-          <aside class="journey-connection" data-evidence="explicit" aria-label="Explicit relationship">
-            <span>Explicit connection</span>
-              <p>Capital Coders began with <a href="#entry-traderanalytics">TraderAnalytics</a>, then grew around the needs I kept seeing in risk, options and bespoke hedge-fund software.</p>
-          </aside>
-            <details class="journey-chapter__notes"><summary>Why these projects belong together</summary><p>Running a company and supporting global operations taught me the same lesson from different directions: important work cannot depend on one person remembering everything. These tools made specialist knowledge repeatable and visible.</p></details>
             <details class="journey-map">
-              <summary>Career-wide operational footprint</summary>
-              <p class="journey-map__context">A broader view of places where I worked across roles and years, beyond the date range of this chapter.</p>
+              <summary>Where I worked over the years</summary>
+              <p class="journey-map__context">A broader view of places where I worked across roles and years, including the years after Capital Coders.</p>
       <section class="global-footprint" aria-labelledby="global-footprint-title">
         <header class="global-footprint__intro">
-          <p class="global-footprint__kicker">Global footprint</p>
-          <h3 id="global-footprint-title">Built across markets and time zones.</h3>
-          <p>Hands-on delivery and technology leadership across Europe, the Americas and Asia.</p>
+          <h3 id="global-footprint-title">31 offices in 18 countries</h3>
+          <p>Over the course of my career I've run technology teams across Europe, the Americas and Asia and managed budgets of over $25 million.</p>
         </header>
 
         <figure class="global-footprint__figure">
@@ -325,7 +301,6 @@
         </figure>
       </section>
             </details>
-            <p class="journey-chapter__transition">Automation was no longer just helping people trade. Soon, the software and the trading strategy would become the same system.</p>
         </section>
 
         <section class="journey-chapter" id="chapter-market" data-journey-chapter data-side="left" aria-labelledby="chapter-market-title">
@@ -336,37 +311,33 @@
           </svg>
           <span class="journey-chapter__stop" aria-hidden="true">05</span>
           <header class="journey-chapter__header">
-            <p class="journey-chapter__number">Chapter 05 <span><time datetime="2011">2011</time>-<time datetime="2015">2015</time></span></p>
-            <h2 id="chapter-market-title">Code enters the market</h2>
-            <p>This was a turning point. The code was no longer beside the investment process; it was making portfolio decisions. At the same time, my ideas began reaching beyond markets into personal data, trust, place and organisational life.</p>
-            <p class="journey-chapter__bridge">My role moved from builder to systematic trader, then into international delivery and global technology leadership.</p>
+            <p class="journey-chapter__number">Chapter 05 <span><time datetime="2011">2011</time>–<time datetime="2015">2015</time></span></p>
+            <h2 id="chapter-market-title">Would I put money on it?</h2>
+            <p>It's relatively easy to find something that would have made money last year. Would I have had the information I used in the backtest at the point I wanted to trade? Getting the dates right took a surprising amount of work.</p>
           </header>
 
           <article class="journey-anchor" id="entry-systematic-strategy" data-entry-id="builds/systematic-trading-strategy" data-entry-type="build" data-themes="markets automation research" data-prominence="anchor">
             <span class="journey-anchor__marker journey-anchor__marker--build" aria-hidden="true"><svg><use href="#journey-icon-build"></use></svg></span>
             <div class="journey-entry-meta"><span>Build</span><time datetime="2011">2011</time></div>
             <h3><a href="../builds/systematic-trading-strategy/">Systematic Trading Strategy</a></h3>
-                <p>I co-designed and back-tested a multi-portfolio, multi-asset model, then automated the journey from signal to execution. It returned 10% before being discontinued in 2012.</p>
+            <p>I helped design and backtest the strategy, then wrote the software to trade it. We ran it from April 2011 to May 2012. It returned 10%. We stopped when a key portfolio manager left.</p>
             <figure class="journey-anchor__media"><img src="../assets/img/journey/systematic-strategy.webp" alt="Monochrome illustration of an automated systematic trading strategy" width="800" height="450" loading="lazy" decoding="async"></figure>
-            <a class="journey-anchor__link" href="../builds/systematic-trading-strategy/">Explore the build <span aria-hidden="true">&nearr;</span></a>
+            <a class="journey-anchor__link" href="../builds/systematic-trading-strategy/">Explore the build <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <ol class="journey-trail" aria-label="Supporting entries in chapter five">
-              <li id="entry-syscretionary" data-entry-id="ideas/syscretionary-com" data-entry-type="idea" data-themes="markets automation" data-prominence="supporting"><a href="../ideas/syscretionary-com/"><span class="journey-entry-meta"><span>Idea</span><span>Date not recorded</span></span><strong>Syscretionary.com</strong><small>A question I kept returning to: where should human judgement end and rules begin?</small></a></li>
-              <li id="entry-api-of-you" data-entry-id="ideas/api-of-you" data-entry-type="idea" data-themes="personal-data trust" data-prominence="supporting"><a href="../ideas/api-of-you/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2012">2012</time></span><strong>API of You</strong><small>What would it look like if people truly controlled their identity, content, consent and value?</small></a></li>
-              <li id="entry-skiverts" data-entry-id="ideas/skiverts-com" data-entry-type="idea" data-themes="product-making" data-prominence="supporting"><a href="../ideas/skiverts-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2012">2012</time></span><strong>Skiverts.com</strong><small>A playful attempt to see an overlooked physical surface as a new resort media channel.</small></a></li>
-              <li id="entry-estatebox" data-entry-id="ideas/estatebox-com" data-entry-type="idea" data-themes="personal-data trust workflow" data-prominence="supporting"><a href="../ideas/estatebox-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2013">2013</time></span><strong>EstateBox.com</strong><small>A trusted home for the records, wishes and instructions that families should not have to hunt for.</small></a></li>
-              <li id="entry-orbitthis" data-entry-id="ideas/orbitthis-com" data-entry-type="idea" data-themes="personal-data discovery" data-prominence="supporting"><a href="../ideas/orbitthis-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2014">2014</time></span><strong>OrbitThis.com</strong><small>An idea for leaving personal memories and local knowledge in the places where they mean something.</small></a></li>
-              <li id="entry-capability-matrix" data-entry-id="builds/capability-matrix" data-entry-type="build" data-themes="workflow automation" data-prominence="supporting"><a href="../builds/capability-matrix/"><span class="journey-entry-meta"><span>Build</span><time datetime="2015">2015</time></span><strong>Capability Matrix</strong><small>I needed a clearer way to see, compare and govern a complicated delivery programme.</small></a></li>
-              <li id="entry-technology-manager" data-entry-id="ideas/technologymanager-com" data-entry-type="idea" data-themes="workflow automation" data-prominence="supporting"><a href="../ideas/technologymanager-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2015">2015</time></span><strong>TechnologyManager.com</strong><small>The same instinct applied to an IT estate: make ownership, suppliers, assets and spend easier to see.</small></a></li>
-          </ol>
+          <details class="journey-more">
+            <summary>Other things I was working on (7)</summary>
+            <ol class="journey-trail" aria-label="Supporting entries in chapter five">
+                <li id="entry-syscretionary" data-entry-id="ideas/syscretionary-com" data-entry-type="idea" data-themes="markets automation" data-prominence="supporting"><a href="../ideas/syscretionary-com/"><span class="journey-entry-meta"><span>Idea</span><span>Date not recorded</span></span><strong>Syscretionary.com</strong><small>When do you overrule the model?</small></a></li>
+                <li id="entry-api-of-you" data-entry-id="ideas/api-of-you" data-entry-type="idea" data-themes="personal-data trust" data-prominence="supporting"><a href="../ideas/api-of-you/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2012">2012</time></span><strong>API of You</strong><small>Who gets to use my personal information, and on whose terms?</small></a></li>
+                <li id="entry-skiverts" data-entry-id="ideas/skiverts-com" data-entry-type="idea" data-themes="product-making" data-prominence="supporting"><a href="../ideas/skiverts-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2012">2012</time></span><strong>Skiverts.com</strong><small>All those pairs of hire skis going up and down the mountain. Could you advertise on them?</small></a></li>
+                <li id="entry-estatebox" data-entry-id="ideas/estatebox-com" data-entry-type="idea" data-themes="personal-data trust workflow" data-prominence="supporting"><a href="../ideas/estatebox-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2013">2013</time></span><strong>EstateBox.com</strong><small>If something happened to you, would your family know where to find everything?</small></a></li>
+                <li id="entry-orbitthis" data-entry-id="ideas/orbitthis-com" data-entry-type="idea" data-themes="personal-data discovery" data-prominence="supporting"><a href="../ideas/orbitthis-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2014">2014</time></span><strong>OrbitThis.com</strong><small>What if you could leave a memory for somebody in the place it happened?</small></a></li>
+                <li id="entry-capability-matrix" data-entry-id="builds/capability-matrix" data-entry-type="build" data-themes="workflow automation" data-prominence="supporting"><a href="../builds/capability-matrix/"><span class="journey-entry-meta"><span>Build</span><time datetime="2015">2015</time></span><strong>Capability Matrix</strong><small>I wanted to see which parts of a programme each team could deliver.</small></a></li>
+                <li id="entry-technology-manager" data-entry-id="ideas/technologymanager-com" data-entry-type="idea" data-themes="workflow automation" data-prominence="supporting"><a href="../ideas/technologymanager-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2015">2015</time></span><strong>TechnologyManager.com</strong><small>What software are we paying for, who supplies it and who looks after it?</small></a></li>
+            </ol>
+          </details>
 
-          <aside class="journey-connection" data-evidence="editorial" aria-label="Editorial connections">
-            <span>Editorial connections</span>
-              <p><a href="#entry-syscretionary">Syscretionary</a> returned to the tension I had felt between judgement and rules. <a href="#entry-capability-matrix">Capability Matrix</a> and <a href="#entry-technology-manager">TechnologyManager</a> came from a different world, but shared the urge to make complexity easier to see.</p>
-          </aside>
-            <details class="journey-chapter__notes"><summary>Why these projects belong together</summary><p>This is where my field of view widened. I was still building systems, but the questions now included who owns personal data, how context survives and how people make sense of complicated organisations.</p></details>
-            <p class="journey-chapter__transition">By then, architecture, markets and product thinking no longer felt like separate parts of my experience. They were ready to come together in a modern SaaS company.</p>
         </section>
 
         <section class="journey-chapter" id="chapter-saas" data-journey-chapter data-side="right" aria-labelledby="chapter-saas-title">
@@ -377,35 +348,31 @@
           </svg>
           <span class="journey-chapter__stop" aria-hidden="true">06</span>
           <header class="journey-chapter__header">
-            <p class="journey-chapter__number">Chapter 06 <span><time datetime="2016">2016</time>-<time datetime="2020">2020</time></span></p>
-            <h2 id="chapter-saas-title">Trading systems become SaaS products</h2>
-            <p>Years of building one-off institutional systems came together as a connected product family: order management, communication, notifications and knowledge sharing designed side by side.</p>
-            <p class="journey-chapter__bridge">With HEDGD, I was writing code while also carrying responsibility for the company, the product and the architecture behind a multi-asset workflow platform.</p>
+            <p class="journey-chapter__number">Chapter 06 <span><time datetime="2016">2016</time>–<time datetime="2020">2020</time></span></p>
+            <h2 id="chapter-saas-title">Back to writing code</h2>
+            <p>I'd spent much of the previous eight years in management. When we started HEDGD I was back writing code again. It reminded me how much I enjoyed it.</p>
           </header>
 
           <article class="journey-anchor" id="entry-hedgd" data-entry-id="startups/hedgd-limited" data-entry-type="startup" data-themes="workflow markets communication product-making" data-prominence="anchor">
             <span class="journey-anchor__marker journey-anchor__marker--startup" aria-hidden="true"><svg><use href="#journey-icon-startup"></use></svg></span>
-            <div class="journey-entry-meta"><span>Startup</span><span><time datetime="2016">2016</time>-<time datetime="2023">2023</time></span></div>
+            <div class="journey-entry-meta"><span>Startup</span><span><time datetime="2016">2016</time>–<time datetime="2023">2023</time></span></div>
             <h3><a href="../startups/hedgd-limited/">HEDGD Limited</a></h3>
-                <p>HEDGD was my attempt to bring the parts together as a company: multi-asset order management, structured execution, useful notifications and better ways to share knowledge inside a firm.</p>
+            <p>We thought a small hedge fund ought to be able to run a decent order management system without having to employ a team to look after it. There were three of us to build it.</p>
             <figure class="journey-anchor__media"><img src="../assets/img/journey/hedgd.webp" alt="Monochrome illustration of the HEDGD order-management platform" width="800" height="450" loading="lazy" decoding="async"></figure>
-            <a class="journey-anchor__link" href="../startups/hedgd-limited/">Explore the startup <span aria-hidden="true">&nearr;</span></a>
+            <a class="journey-anchor__link" href="../startups/hedgd-limited/">Explore the startup <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <ol class="journey-trail" aria-label="Supporting entries in chapter six">
-              <li id="entry-web-oms" data-entry-id="builds/web-based-order-management-system" data-entry-type="build" data-themes="workflow markets automation" data-prominence="supporting"><a href="../builds/web-based-order-management-system/"><span class="journey-entry-meta"><span>Build</span><time datetime="2016">2016</time></span><strong>Web-Based Order Management System</strong><small>A modern multi-asset SaaS platform built around the real detail of allocation, charges and execution.</small></a></li>
-              <li id="entry-knowledge-matching" data-entry-id="ideas/knowledge-matching-app" data-entry-type="idea" data-themes="trust discovery communication" data-prominence="supporting"><a href="../ideas/knowledge-matching-app/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2016">2016</time></span><strong>Knowledge Matching App</strong><small>I wondered how much useful knowledge was already sitting quietly inside trusted contact networks.</small></a></li>
-              <li id="entry-order-chat" data-entry-id="builds/order-chat" data-entry-type="build" data-themes="workflow communication markets" data-prominence="supporting"><a href="../builds/order-chat/"><span class="journey-entry-meta"><span>Build</span><time datetime="2019">2019</time></span><strong>Order Chat</strong><small>Trading instructions could begin as a conversation without disappearing inside one.</small></a></li>
-              <li id="entry-fintiq" data-entry-id="builds/fintiq" data-entry-type="build" data-themes="communication workflow" data-prominence="supporting"><a href="../builds/fintiq/"><span class="journey-entry-meta"><span>Build</span><time datetime="2019">2019</time></span><strong>FinTiq</strong><small>A calmer way to search, pause and organise updates that otherwise move too quickly.</small></a></li>
-              <li id="entry-microreports" data-entry-id="builds/microreports" data-entry-type="build" data-themes="research communication discovery" data-prominence="supporting"><a href="../builds/microreports/"><span class="journey-entry-meta"><span>Build</span><time datetime="2020">2020</time></span><strong>MicroReports</strong><small>Short, focused reports made useful knowledge easier to publish, follow and discover.</small></a></li>
-          </ol>
+          <details class="journey-more">
+            <summary>The other ideas and products (5)</summary>
+            <ol class="journey-trail" aria-label="Supporting entries in chapter six">
+                <li id="entry-web-oms" data-entry-id="builds/web-based-order-management-system" data-entry-type="build" data-themes="workflow markets automation" data-prominence="supporting"><a href="../builds/web-based-order-management-system/"><span class="journey-entry-meta"><span>Build</span><time datetime="2016">2016</time></span><strong>Web-Based Order Management System</strong><small>From entering an order to allocating the trade and working out the charges.</small></a></li>
+                <li id="entry-knowledge-matching" data-entry-id="ideas/knowledge-matching-app" data-entry-type="idea" data-themes="trust discovery communication" data-prominence="supporting"><a href="../ideas/knowledge-matching-app/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2016">2016</time></span><strong>Knowledge Matching App</strong><small>How do you find out which of the people you know can answer your question?</small></a></li>
+                <li id="entry-order-chat" data-entry-id="builds/order-chat" data-entry-type="build" data-themes="workflow communication markets" data-prominence="supporting"><a href="../builds/order-chat/"><span class="journey-entry-meta"><span>Build</span><time datetime="2019">2019</time></span><strong>Order Chat</strong><small>A portfolio manager tells a trader to buy something in a chat. Where's the order?</small></a></li>
+                <li id="entry-fintiq" data-entry-id="builds/fintiq" data-entry-type="build" data-themes="communication workflow" data-prominence="supporting"><a href="../builds/fintiq/"><span class="journey-entry-meta"><span>Build</span><time datetime="2019">2019</time></span><strong>FinTiq</strong><small>I wanted to be able to pause the flow of updates, search it and pick up where I'd left off.</small></a></li>
+                <li id="entry-microreports" data-entry-id="builds/microreports" data-entry-type="build" data-themes="research communication discovery" data-prominence="supporting"><a href="../builds/microreports/"><span class="journey-entry-meta"><span>Build</span><time datetime="2020">2020</time></span><strong>MicroReports</strong><small>A way to publish a short report and follow the people writing them.</small></a></li>
+            </ol>
+          </details>
 
-          <aside class="journey-connection" data-evidence="explicit" aria-label="Explicit relationships">
-            <span>Explicit relationships</span>
-              <p>Inside HEDGD, the <a href="#entry-web-oms">OMS</a>, <a href="#entry-order-chat">Order Chat</a>, <a href="#entry-fintiq">FinTiq</a> and <a href="#entry-microreports">MicroReports</a> each tackled a different part of the same working day. MicroReports became the clearest bridge towards Harkster and a more research-led future.</p>
-          </aside>
-            <details class="journey-chapter__notes"><summary>Why these projects belong together</summary><p>I kept running into the same human problem: important things arrive mixed in with everything else. These products gave instructions a workflow, updates a controllable channel and short reports a place where others could find them.</p></details>
-            <p class="journey-chapter__transition">Harkster found a customer with a clearer macro-research problem, and the work moved toward the flow of institutional information.</p>
         </section>
 
         <section class="journey-chapter" id="chapter-ai" data-journey-chapter data-side="left" aria-labelledby="chapter-ai-title">
@@ -416,36 +383,34 @@
           </svg>
           <span class="journey-chapter__stop" aria-hidden="true">07</span>
           <header class="journey-chapter__header">
-            <p class="journey-chapter__number">Chapter 07 <span><time datetime="2022">2022</time>-present</span></p>
-            <h2 id="chapter-ai-title">Research becomes AI-assisted</h2>
-            <p>By now, several old questions had met in one place. How do you keep useful information? How do you discover what matters? And how do you give busy people enough context to act with confidence?</p>
-            <p class="journey-chapter__bridge">My current work brings financial research, architecture, product judgement and hands-on engineering together. It does not replace the earlier chapters; it depends on them.</p>
+            <p class="journey-chapter__number">Chapter 07 <span><time datetime="2022">2022</time>–present</span></p>
+            <h2 id="chapter-ai-title">What's in all those emails?</h2>
+            <p>A piece of research might arrive in the body of an email, in a PDF or behind a link. We wanted to be able to ask a question of the lot and get back to the paragraph somebody had actually written.</p>
           </header>
 
           <article class="journey-anchor" id="entry-harkster-build" data-entry-id="builds/harkster" data-entry-type="build" data-themes="research discovery markets automation" data-prominence="anchor">
             <span class="journey-anchor__marker journey-anchor__marker--build" aria-hidden="true"><svg><use href="#journey-icon-build"></use></svg></span>
             <div class="journey-entry-meta"><span>Build</span><time datetime="2023">2023</time></div>
             <h3><a href="../builds/harkster/">Harkster</a></h3>
-                <p>Harkster uses AI to help institutional researchers get more from the information they already receive: finding consensus, overlooked trade ideas and market-moving events through tailored assistants and integrations.</p>
-            <figure class="journey-anchor__media"><img src="../assets/img/journey/harkster.webp" alt="Monochrome illustration of AI-assisted institutional research" width="800" height="450" loading="lazy" decoding="async"></figure>
-            <a class="journey-anchor__link" href="../builds/harkster/">Explore the build <span aria-hidden="true">&nearr;</span></a>
+            <p>Take the Event Risk Calendar. Pick an event, say the UK GDP release, and you could see what the people you followed had written about it.</p>
+            <figure class="journey-anchor__media">
+              <a href="../assets/img/builds/harkster-event-risk-calendar.png"><img src="../assets/img/builds/harkster-event-risk-calendar.png" alt="Open the full Harkster Event Risk Calendar screenshot" width="843" height="891" loading="lazy" decoding="async"></a>
+            </figure>
+            <a class="journey-anchor__link" href="../builds/harkster/">Explore the build <span aria-hidden="true">&rarr;</span></a>
           </article>
 
-          <ol class="journey-trail" aria-label="Supporting entries in chapter seven">
-              <li id="entry-linkbox" data-entry-id="ideas/linkbox" data-entry-type="idea" data-themes="discovery trust personal-data" data-prominence="supporting"><a href="../ideas/linkbox/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2022">2022</time></span><strong>LinkBox</strong><small>I was tired of useful links disappearing into conversations, so I imagined a private, searchable home for them.</small></a></li>
-              <li id="entry-harkster-startup" data-entry-id="startups/harkster-limited" data-entry-type="startup" data-themes="research discovery markets product-making" data-prominence="supporting"><a href="../startups/harkster-limited/"><span class="journey-entry-meta"><span>Startup</span><span><time datetime="2023">2023</time>-present</span></span><strong>Harkster Limited</strong><small>The company brings my institutional research and market-intelligence products under one roof.</small></a></li>
-              <li id="entry-tweet-deck" data-entry-id="builds/tweet-deck-for-macro-research" data-entry-type="build" data-themes="research communication discovery" data-prominence="supporting"><a href="../builds/tweet-deck-for-macro-research/"><span class="journey-entry-meta"><span>Build</span><time datetime="2023">2023</time></span><strong>&lsquo;Tweet Deck&rsquo; for Macro Research</strong><small>Scattered publications, podcasts and news became one research workspace that people could shape for themselves.</small></a></li>
-              <li id="entry-jotjar" data-entry-id="builds/jotjar" data-entry-type="build" data-themes="workflow communication" data-prominence="supporting"><a href="../builds/jotjar/"><span class="journey-entry-meta"><span>Build</span><time datetime="2023">2023</time></span><strong>JotJar</strong><small>A nearby branch of the journey: collect feedback simply, then make sure someone responds.</small></a></li>
-              <li id="entry-non-slip-buns" data-entry-id="ideas/non-slip-burger-buns" data-entry-type="idea" data-themes="workflow product-making" data-prominence="supporting"><a href="../ideas/non-slip-burger-buns/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2023">2023</time></span><strong>Non-Slip Burger Buns</strong><small>Not everything has to become software. Sometimes a small physical redesign is enough.</small></a></li>
-              <li id="entry-discoverthis" data-entry-id="ideas/discoverthis-com" data-entry-type="idea" data-themes="discovery trust" data-prominence="supporting"><a href="../ideas/discoverthis-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2024">2024</time></span><strong>DiscoverThis.com</strong><small>A simple belief that still matters to me: recommendations feel better when they come from people we trust.</small></a></li>
-          </ol>
+          <details class="journey-more">
+            <summary>More from this period (6)</summary>
+            <ol class="journey-trail" aria-label="Supporting entries in chapter seven">
+                <li id="entry-linkbox" data-entry-id="ideas/linkbox" data-entry-type="idea" data-themes="discovery trust personal-data" data-prominence="supporting"><a href="../ideas/linkbox/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2022">2022</time></span><strong>LinkBox</strong><small>I know somebody sent me the link. Which conversation was it in?</small></a></li>
+                <li id="entry-harkster-startup" data-entry-id="startups/harkster-limited" data-entry-type="startup" data-themes="research discovery markets product-making" data-prominence="supporting"><a href="../startups/harkster-limited/"><span class="journey-entry-meta"><span>Startup</span><span><time datetime="2023">2023</time>–present</span></span><strong>Harkster Limited</strong><small>The company behind Harkster and AlphaCapture.</small></a></li>
+                <li id="entry-tweet-deck" data-entry-id="builds/tweet-deck-for-macro-research" data-entry-type="build" data-themes="research communication discovery" data-prominence="supporting"><a href="../builds/tweet-deck-for-macro-research/"><span class="journey-entry-meta"><span>Build</span><time datetime="2023">2023</time></span><strong>&lsquo;Tweet Deck&rsquo; for Macro Research</strong><small>A place to put the publications, podcasts and news you follow side by side.</small></a></li>
+                <li id="entry-jotjar" data-entry-id="builds/jotjar" data-entry-type="build" data-themes="workflow communication" data-prominence="supporting"><a href="../builds/jotjar/"><span class="journey-entry-meta"><span>Build</span><time datetime="2023">2023</time></span><strong>JotJar</strong><small>What happens to your feedback once you send it?</small></a></li>
+                <li id="entry-non-slip-buns" data-entry-id="ideas/non-slip-burger-buns" data-entry-type="idea" data-themes="workflow product-making" data-prominence="supporting"><a href="../ideas/non-slip-burger-buns/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2023">2023</time></span><strong>Non-Slip Burger Buns</strong><small>How do you stop the contents of your burger sliding out the other side?</small></a></li>
+                <li id="entry-discoverthis" data-entry-id="ideas/discoverthis-com" data-entry-type="idea" data-themes="discovery trust" data-prominence="supporting"><a href="../ideas/discoverthis-com/"><span class="journey-entry-meta"><span>Idea</span><time datetime="2024">2024</time></span><strong>DiscoverThis.com</strong><small>What are the people whose judgement I trust reading, watching and listening to?</small></a></li>
+            </ol>
+          </details>
 
-          <aside class="journey-connection" data-evidence="explicit" aria-label="Explicit relationships">
-            <span>Explicit relationships</span>
-              <p><a href="#entry-harkster-startup">Harkster Limited</a> is the company behind <a href="#entry-harkster-build">Harkster</a> and the <a href="#entry-tweet-deck">macro research workspace</a>. I see LinkBox and DiscoverThis as related questions about discovery, although neither is presented as the cause of those products.</p>
-          </aside>
-            <details class="journey-chapter__notes"><summary>Why these projects belong together</summary><p>The technology is new, but the frustration is familiar. Valuable information still arrives fragmented, quickly and without enough context. AI now helps, but it sits inside a workflow shaped by years of building research and market systems.</p></details>
-            <p class="journey-chapter__transition">The questions underneath this work are still moving, even as the tools begin to change again.</p>
         </section>
 
         <section class="journey-chapter journey-chapter--current journey-chapter--open" id="chapter-open" data-journey-chapter data-side="right" aria-labelledby="chapter-open-title">
@@ -459,46 +424,41 @@
           <span class="journey-route-end" aria-hidden="true">?</span>
           <header class="journey-chapter__header">
             <p class="journey-chapter__number">Chapter 08 — ? <span><time datetime="2025">2025</time>–present</span></p>
-            <h2 id="chapter-open-title">The tools are changing again</h2>
-            <p>Software is becoming easier and cheaper to make. Interfaces may become conversations, agents or something else. That changes the questions around a product without settling what is worth building.</p>
-            <p class="journey-chapter__bridge">I know something important is changing. I don't yet know where this chapter ends.</p>
+            <h2 id="chapter-open-title">A trade idea and a wishing well</h2>
+            <p>I can now get an AI assistant to help me write a fair amount of the software. I still have to work out whether anybody wants it. So I gave myself a small challenge. Could I build something that would earn me a pound?</p>
           </header>
           <ol class="journey-trail" aria-label="Builds in chapter eight">
-            <li id="entry-my-dream-my-wish" data-entry-id="builds/my-dream-my-wish" data-entry-type="build" data-themes="trust product-making" data-prominence="supporting"><a href="../builds/my-dream-my-wish/"><span class="journey-entry-meta"><span>Build</span><time datetime="2026">2026</time></span><strong>My Dream, My Wish</strong><small>The £1 Experiment became a private wishing well: a small ritual with the payments, trust and recovery of a complete product behind it.</small></a></li>
+            <li id="entry-my-dream-my-wish" data-entry-id="builds/my-dream-my-wish" data-entry-type="build" data-themes="trust product-making" data-prominence="supporting"><a href="../builds/my-dream-my-wish/"><span class="journey-entry-meta"><span>Build</span><time datetime="2026">2026</time></span><strong>My Dream, My Wish</strong><small>I built a wishing well. £55.61 from 39 sales, with one refund.</small></a></li>
+            <li id="entry-alphacapture" data-entry-id="builds/alphacapture" data-entry-type="build" data-themes="research markets discovery" data-prominence="supporting">
+              <a href="../builds/alphacapture/">
+                <span class="journey-entry-meta"><span>Build</span><time datetime="2026">2026</time></span>
+                <strong>AlphaCapture</strong>
+                <small>Back to the day job. If I'd traded every idea in the research I'd received over the last year, how would I have got on?</small>
+              </a>
+            </li>
           </ol>
-          <div class="journey-open-questions" aria-label="Open questions">
-            <p>Questions this chapter leaves open:</p>
-            <ul>
-              <li>When code becomes cheaper to produce, which problems still deserve a product?</li>
-              <li>Will interfaces become conversations or agents, and how might that change the form of software?</li>
-              <li>How should knowledge be structured when people and agents both need to use it?</li>
-              <li>Where does deep knowledge of a domain or process matter most?</li>
-            </ul>
-          </div>
-          <p class="journey-chapter__transition">For now, the question mark stays.</p>
+          <a class="journey-result" href="../notes/did-i-earn-the-pound/">
+            <img src="../assets/img/builds/my-dream-my-wish-launch.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">
+            Did I earn the pound? <span aria-hidden="true">→</span>
+          </a>
         </section>
       </div>
 
-      <section class="journey-threads" id="recurring-threads" aria-labelledby="journey-threads-title">
-        <header class="journey-threads__header">
-          <p class="journey-essay-kicker">What kept returning</p>
-        <h2 id="journey-threads-title">Six threads I kept following</h2>
-        <p>I did not name these themes at the time. They are simply the patterns I can see now when I step back and look at the work as a whole.</p>
-        </header>
+      <details class="journey-threads" id="recurring-threads">
+        <summary id="journey-threads-title">A few questions I keep coming back to</summary>
         <div class="journey-threads__list">
-          <article id="thread-workflow"><span>01</span><h3>Workflow</h3><p>I keep wanting to understand the work around the screen, then remove the friction that gets in people&rsquo;s way.</p></article>
-          <article id="thread-research"><span>02</span><h3>Research &amp; discovery</h3><p>From independent reviews to AI-assisted market intelligence, I have always been drawn to helping people find what matters.</p></article>
-          <article id="thread-communication"><span>03</span><h3>Communication &amp; attention</h3><p>The right information only helps when it reaches the right person, in time, without adding more noise.</p></article>
-          <article id="thread-markets"><span>04</span><h3>Markets, risk &amp; automation</h3><p>Markets taught me to respect speed, uncertainty and the importance of keeping people in control of complex systems.</p></article>
-          <article id="thread-trust"><span>05</span><h3>Trusted personal information</h3><p>Many of the ideas ask the same human question: who should own our information, memories, context and recommendations?</p></article>
-          <article id="thread-companies"><span>06</span><h3>Turning tools into companies</h3><p>MPFrequency, Capital Coders, HEDGD and Harkster each began with the hope that a useful specialist tool could become something durable.</p></article>
+          <article id="thread-workflow"><span>01</span><h3>Who's doing this by hand?</h3><p>From <a href="../builds/trade-reconciliation/">reconciling trades</a> to <a href="../workbench/#workbench-exploring">sorting out a payment</a>.</p></article>
+          <article id="thread-research"><span>02</span><h3>Where did I read that?</h3><p>From <a href="../ideas/linkbox/">a link in a conversation</a> to <a href="../builds/harkster/">a paragraph in a PDF</a>.</p></article>
+          <article id="thread-communication"><span>03</span><h3>Who needs to know?</h3><p>A <a href="../builds/ticker-notification/">ticker on a desk</a> and, years later, <a href="../builds/fintiq/">FinTiq</a>.</p></article>
+          <article id="thread-markets"><span>04</span><h3>Would it have made money?</h3><p>I asked that of <a href="../builds/systematic-trading-strategy/">a model</a>. Now I'm asking it of <a href="../builds/alphacapture/">my reading</a>.</p></article>
+          <article id="thread-trust"><span>05</span><h3>Whose information is it?</h3><p><a href="../ideas/api-of-you/">While you're here</a> and <a href="../ideas/estatebox-com/">when you're gone</a>.</p></article>
+          <article id="thread-companies"><span>06</span><h3>Is there a business in it?</h3><p>From <a href="../startups/mpfrequency-com/">reviewing MP3 players</a> to <a href="../startups/hedgd-limited/">selling software to hedge funds</a>.</p></article>
         </div>
-      </section>
+      </details>
 
       <section class="journey-conclusion" aria-labelledby="journey-conclusion-title">
-        <p class="journey-essay-kicker">The unfinished present</p>
         <h2 id="journey-conclusion-title">This chapter isn't finished.</h2>
-        <p>Harkster remains part of the story. Chapter 07 and this newer chapter overlap; the questions about what comes next are still open.</p>
+        <p>I'm still working on Harkster and AlphaCapture. In the process of putting all this together I realised I'd been building software for <a href="../notes/30-years-of-building-software/">thirty years</a>.</p>
         <div class="journey-conclusion__links">
           <a class="button" href="../workbench/">See what's on the Workbench <span aria-hidden="true">&rarr;</span></a>
         </div>

@@ -9,6 +9,42 @@ if (journeyChapters.length) {
   let progressFrame = 0;
   let activeChapter = -1;
 
+  const picker = document.querySelector(".journey-picker");
+  const chapterMenu = picker.parentElement;
+  const pickerLabel = picker.querySelector(".journey-picker__current");
+  picker.hidden = false;
+
+  function closeMenu() {
+    picker.setAttribute("aria-expanded", "false");
+  }
+
+  picker.addEventListener("click", () => {
+    picker.setAttribute("aria-expanded", picker.getAttribute("aria-expanded") === "false" ? "true" : "false");
+  });
+  for (const link of chapterLinks) link.addEventListener("click", closeMenu);
+  chapterMenu.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
+      picker.focus();
+    }
+  });
+  for (const name of ["click", "focusin"]) {
+    document.addEventListener(name, event => {
+      if (!chapterMenu.contains(event.target)) closeMenu();
+    });
+  }
+
+  function revealEntry() {
+    const target = document.getElementById(location.hash.slice(1));
+    const disclosure = target?.parentElement.closest("details");
+    if (disclosure && !disclosure.open) {
+      disclosure.open = true;
+      target.scrollIntoView({ behavior: "instant" });
+    }
+  }
+  window.addEventListener("hashchange", revealEntry);
+  revealEntry();
+
   function svgElement(tag, attributes) {
     const element = document.createElementNS(svgNamespace, tag);
     for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
@@ -45,6 +81,7 @@ if (journeyChapters.length) {
 
     if (nextActive === activeChapter) return;
     activeChapter = nextActive;
+    pickerLabel.textContent = chapterLinks[activeChapter].textContent;
     journeyChapters.forEach((chapter, index) => chapter.classList.toggle("is-active-chapter", index === activeChapter));
     chapterLinks.forEach((link, index) => {
       link.classList.toggle("is-active", index === activeChapter);
@@ -70,7 +107,7 @@ if (journeyChapters.length) {
       const centre = bounds.width / 2;
       const stopY = numberBounds.top + numberBounds.height / 2 - bounds.top;
       const anchor = chapter.querySelector(".journey-anchor");
-      const trail = chapter.querySelector(".journey-trail");
+      const trail = chapter.querySelector(".journey-more, .journey-trail");
       const lead = anchor ?? trail;
       const leadBounds = lead.getBoundingClientRect();
       const leadY = leadBounds.top - bounds.top + (anchor ? 64 : 40);
@@ -103,7 +140,7 @@ if (journeyChapters.length) {
 
       for (const target of [anchor, trail].filter(Boolean)) {
         const targetBounds = target.getBoundingClientRect();
-        const y = targetBounds.top - bounds.top + (target === anchor ? 64 : 40);
+        const y = targetBounds.top - bounds.top + (target === anchor ? 64 : 26);
         const junction = pointAtHeight(line, y, length);
         const left = targetBounds.left < bounds.left;
         const endX = (left ? targetBounds.right : targetBounds.left) - bounds.left;
@@ -128,6 +165,7 @@ if (journeyChapters.length) {
 
   window.addEventListener("scroll", scheduleProgress, { passive: true });
   window.addEventListener("resize", scheduleMeasure, { passive: true });
+  document.addEventListener("toggle", scheduleMeasure, true);
   window.addEventListener("load", scheduleMeasure, { once: true });
   reducedMotion.addEventListener?.("change", scheduleProgress);
   if ("ResizeObserver" in window) {

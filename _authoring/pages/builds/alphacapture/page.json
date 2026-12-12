@@ -1,0 +1,40 @@
+{
+  "id": "builds/alphacapture",
+  "path": "/builds/alphacapture/",
+  "output": "builds/alphacapture/index.html",
+  "kind": "build",
+  "root": "../../",
+  "rendering": "editorial",
+  "title": "AlphaCapture",
+  "listing": {
+    "title": "AlphaCapture",
+    "summary": "A public directory of macro research and a product in development for tracking investment ideas.",
+    "dateLabel": "2026"
+  },
+  "head": {
+    "description": "How the Harkster Kernel led me to AlphaCapture, a free macro research directory and the work I'm doing to track investment ideas back to their sources.",
+    "canonical": "https://mttcnnng.com/builds/alphacapture/",
+    "ogTitle": "AlphaCapture | Matt",
+    "ogDescription": "How the Harkster Kernel led me to AlphaCapture, a free macro research directory and the work I'm doing to track investment ideas back to their sources.",
+    "ogUrl": "https://mttcnnng.com/builds/alphacapture/",
+    "ogImage": "https://mttcnnng.com/assets/img/social-matt-canning.jpg",
+    "ogImageAlt": "Matt Canning — MTTCNNNG",
+    "twitterCard": "summary_large_image",
+    "twitterTitle": "AlphaCapture | Matt",
+    "twitterDescription": "How the Harkster Kernel led me to AlphaCapture, a free macro research directory and the work I'm doing to track investment ideas back to their sources.",
+    "twitterImage": "https://mttcnnng.com/assets/img/social-matt-canning.jpg",
+    "title": "AlphaCapture | Matt"
+  },
+  "newline": "crlf",
+  "layout": {
+    "prefix": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>",
+    "beforeHeader": "  </head>\r\n  <body>\r\n    <a class=\"skip-link\" href=\"#main-content\">Skip to content</a>\r\n",
+    "betweenHeaderAndMain": "\r\n",
+    "betweenMainAndFooter": "\r\n",
+    "suffix": "\r\n  </body>\r\n</html>\r\n"
+  },
+  "archive": {
+    "dateLabel": "2026",
+    "sortYear": 2026
+  }
+}

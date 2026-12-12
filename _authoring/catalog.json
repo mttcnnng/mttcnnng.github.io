@@ -1,6 +1,7 @@
 {
   "version": 1,
   "pages": [
+    "builds/alphacapture",
     "builds/betsweeper",
     "builds/capability-matrix",
     "builds/car-motorcycle-manager",

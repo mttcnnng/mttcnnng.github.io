@@ -38,58 +38,79 @@
           <a class="site-nav__link" href="../../journey/">Journey</a>
           <a class="site-nav__link" href="../../workbench/">Workbench</a>
           <a class="site-nav__link is-active" href="../../archive/" aria-current="location">Archive</a>
+          <a class="site-nav__link" href="../../notes/">Notes</a>
           <a class="site-nav__link" href="../../contact/">Contact</a>
         </nav>
       </div>
     </header>
     <main id="main-content" class="page-shell editorial-page">
       <div class="editorial-intro">
-        <p class="eyebrow">Historical record</p>
         <h1>Startups</h1>
-        <p>The startups in the historical archive.</p>
       </div>
-      <nav class="archive-filters" aria-label="Archive categories">
-      <a href="../../archive/">All</a>
-      <a href="../../archive/builds/">Builds</a>
-      <a href="../../archive/startups/" aria-current="page">Startups</a>
-      <a href="../../archive/ideas/">Ideas</a>
-      </nav>
-      <section class="archive-group" aria-label="Chronology">
-        <h2>Chronology</h2>
+      <div class="archive-tools">
+        <nav class="archive-filters" aria-label="Archive categories">
+          <a href="../../archive/">All</a>
+          <a href="../../archive/builds/">Builds</a>
+          <a href="../../archive/startups/" aria-current="page">Startups</a>
+          <a href="../../archive/ideas/">Ideas</a>
+        </nav>
+        <search class="archive-search" hidden>
+          <label for="archive-query">Search startups</label>
+          <input type="search" id="archive-query" placeholder="Title, topic or year" autocomplete="off">
+        </search>
+      </div>
+      <p class="archive-results" role="status"></p>
+      <section class="archive-group" aria-label="2023">
+        <h2>2023</h2>
         <ol class="archive-list">
         <li class="archive-row">
           <a href="../../startups/harkster-limited/">
             <span class="archive-row__meta"><span>2023–Present</span><span>startup</span></span>
-            <span class="archive-row__copy"><strong>Harkster Limited</strong><span>AI-assisted institutional research products.</span></span>
-            <span class="archive-row__arrow" aria-hidden="true">↗</span>
+            <span class="archive-row__copy"><strong>Harkster Limited</strong><span>Research technology and consulting for investment firms. The company behind Harkster and AlphaCapture.</span></span>
+            <span class="archive-row__arrow" aria-hidden="true">→</span>
           </a>
         </li>
+        </ol>
+      </section>
+      <section class="archive-group" aria-label="2016">
+        <h2>2016</h2>
+        <ol class="archive-list">
         <li class="archive-row">
           <a href="../../startups/hedgd-limited/">
             <span class="archive-row__meta"><span>2016–2023</span><span>startup</span></span>
             <span class="archive-row__copy"><strong>HEDGD Limited</strong><span>Trading workflow and order management software.</span></span>
-            <span class="archive-row__arrow" aria-hidden="true">↗</span>
+            <span class="archive-row__arrow" aria-hidden="true">→</span>
           </a>
         </li>
+        </ol>
+      </section>
+      <section class="archive-group" aria-label="2007">
+        <h2>2007</h2>
+        <ol class="archive-list">
         <li class="archive-row">
           <a href="../../startups/capital-coders/">
             <span class="archive-row__meta"><span>2007–2009</span><span>startup</span></span>
             <span class="archive-row__copy"><strong>Capital Coders Limited</strong><span>Hedge fund software products and consultancy.</span></span>
-            <span class="archive-row__arrow" aria-hidden="true">↗</span>
+            <span class="archive-row__arrow" aria-hidden="true">→</span>
           </a>
         </li>
+        </ol>
+      </section>
+      <section class="archive-group" aria-label="2000">
+        <h2>2000</h2>
+        <ol class="archive-list">
         <li class="archive-row">
           <a href="../../startups/cool-oak-technologies/">
-            <span class="archive-row__meta"><span>2000</span><span>startup</span></span>
+            <span class="archive-row__meta"><span hidden>2000</span><span>startup</span></span>
             <span class="archive-row__copy"><strong>Cool Oak Technologies</strong><span>Practical web, server and software services.</span></span>
-            <span class="archive-row__arrow" aria-hidden="true">↗</span>
+            <span class="archive-row__arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li class="archive-row">
           <a href="../../startups/mpfrequency-com/">
-            <span class="archive-row__meta"><span>2000</span><span>startup</span></span>
-            <span class="archive-row__copy"><strong>MPFrequency.com</strong><span>Independent MP3 hardware reviews and buying guidance.</span></span>
-            <span class="archive-row__arrow" aria-hidden="true">↗</span>
+            <span class="archive-row__meta"><span hidden>2000</span><span>startup</span></span>
+            <span class="archive-row__copy"><strong>MPFrequency.com</strong><span>An independent MP3 review site with an Amazon affiliate partnership.</span></span>
+            <span class="archive-row__arrow" aria-hidden="true">→</span>
           </a>
         </li>
         </ol>
