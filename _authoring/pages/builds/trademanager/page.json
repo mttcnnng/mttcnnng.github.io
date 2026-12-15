@@ -8,22 +8,22 @@
   "title": "TradeManager",
   "listing": {
     "title": "TradeManager",
-    "summary": "Enterprise trade capture, electronic trading and workflow solution.",
+    "summary": "Capturing trades and sending orders for electronic execution using C++ and FIX.",
     "dateLabel": "2004"
   },
   "head": {
-    "description": "TradeManager build: enterprise trade capture, electronic trading and workflow solution for hedge fund and financial technology teams.",
+    "description": "Once a trade had been entered, where did the order go? I worked on trade capture and electronic execution using C++ and FIX.",
     "canonical": "https://mttcnnng.com/builds/trademanager/",
-    "ogTitle": "TradeManager | Matt",
-    "ogDescription": "TradeManager build: enterprise trade capture, electronic trading and workflow solution for hedge fund and financial technology teams.",
+    "ogTitle": "Electronic trading with TradeManager and FIX | Matt",
+    "ogDescription": "Once a trade had been entered, where did the order go? I worked on trade capture and electronic execution using C++ and FIX.",
     "ogUrl": "https://mttcnnng.com/builds/trademanager/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/trademanager-playful.png",
     "ogImageAlt": "TradeManager preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "TradeManager | Matt",
-    "twitterDescription": "TradeManager build: enterprise trade capture, electronic trading and workflow solution for hedge fund and financial technology teams.",
+    "twitterTitle": "Electronic trading with TradeManager and FIX | Matt",
+    "twitterDescription": "Once a trade had been entered, where did the order go? I worked on trade capture and electronic execution using C++ and FIX.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/trademanager-playful.png",
-    "title": "TradeManager | Matt"
+    "title": "Electronic trading with TradeManager and FIX | Matt"
   },
   "newline": "crlf",
   "layout": {

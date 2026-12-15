@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="High-Frequency Trading Monitor Toolkit build: monitoring and control tools for HFT operations, diagnostics and production support.">
+    <meta name="description" content="When software places the trades, how do you know it's working? I built tools to monitor execution, allocations and the health of the trading system.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/high-frequency-trading-monitor-toolkit/">
-    <meta property="og:title" content="High-Frequency Trading Monitor Toolkit">
-    <meta property="og:description" content="High-Frequency Trading Monitor Toolkit build: monitoring and control tools for HFT operations, diagnostics and production support.">
+    <meta property="og:title" content="Monitoring high-frequency trading systems | Matt Canning">
+    <meta property="og:description" content="When software places the trades, how do you know it's working? I built tools to monitor execution, allocations and the health of the trading system.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/high-frequency-trading-monitor-toolkit/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--high-frequency-trading-monitor-toolkit.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="High-Frequency Trading Monitor Toolkit">
-    <meta name="twitter:description" content="High-Frequency Trading Monitor Toolkit build: monitoring and control tools for HFT operations, diagnostics and production support.">
+    <meta name="twitter:title" content="Monitoring high-frequency trading systems | Matt Canning">
+    <meta name="twitter:description" content="When software places the trades, how do you know it's working? I built tools to monitor execution, allocations and the health of the trading system.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--high-frequency-trading-monitor-toolkit.png">
     <meta name="twitter:image:alt" content="High-Frequency Trading Monitor Toolkit — Matt Canning / Build · 2010">
-    <title>High-Frequency Trading Monitor Toolkit</title>
+    <title>Monitoring high-frequency trading systems | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"High-Frequency Trading Monitor Toolkit","url":"https://mttcnnng.com/builds/high-frequency-trading-monitor-toolkit/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"High-Frequency Trading Monitor Toolkit","item":"https://mttcnnng.com/builds/high-frequency-trading-monitor-toolkit/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">BTG Pactual</span>
           </div>
           <h1 id="page-title">High-Frequency Trading Monitor Toolkit</h1>
-          <p>A suite of C# .NET Windows Forms applications for monitoring and controlling a high-frequency trading platform.</p>
+          <p>When the software is placing the trades, somebody still needs to know what it's doing and whether it should be allowed to carry on.</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A toolkit for real-time trade oversight, performance statistics, graphical analytics, circuit breakers, system health and trade-allocation controls.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the Windows Forms applications used to monitor automated trading activity and operate safety controls.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Enabled teams to manage automated trading activity safely and efficiently.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; SQLite &middot; ADO.NET</p></article>
+          <article class="content-block"><h2>What I built</h2><p>I wrote a set of Windows applications at BTG Pactual for the people looking after a high-frequency trading platform. They could follow the trades as they happened, check the health of the system and look at the performance figures.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I used C# and Windows Forms to display the activity and plot the statistics. The applications also gave the team access to the circuit breakers and the controls for allocating trades.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>The team could see what the trading system was doing and intervene when necessary. There's a considerable difference between being able to explain what happened yesterday and being able to do something about it while it's happening.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; SQLite &middot; ADO.NET</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -83,6 +90,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

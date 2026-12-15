@@ -8,22 +8,22 @@
   "title": "LinkBox",
   "listing": {
     "title": "LinkBox",
-    "summary": "A private home for saved links and recommendations.",
+    "summary": "A private, searchable inbox for links and the conversations that went with them.",
     "dateLabel": "2022"
   },
   "head": {
-    "description": "LinkBox idea: private inbox concept for saving, organising and sharing links before they disappear in conversations.",
+    "description": "I can remember who sent me the link, what it was about and roughly when they sent it. Which of the applications on my phone am I going to have to search?",
     "canonical": "https://mttcnnng.com/ideas/linkbox/",
-    "ogTitle": "LinkBox | Matt",
-    "ogDescription": "LinkBox idea: private inbox concept for saving, organising and sharing links before they disappear in conversations.",
+    "ogTitle": "LinkBox, a private inbox for shared links | Matt",
+    "ogDescription": "I can remember who sent me the link, what it was about and roughly when they sent it. Which of the applications on my phone am I going to have to search?",
     "ogUrl": "https://mttcnnng.com/ideas/linkbox/",
     "ogImage": "https://mttcnnng.com/assets/img/ideas/linkbox-poster.jpg",
     "ogImageAlt": "LinkBox preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "LinkBox | Matt",
-    "twitterDescription": "LinkBox idea: private inbox concept for saving, organising and sharing links before they disappear in conversations.",
+    "twitterTitle": "LinkBox, a private inbox for shared links | Matt",
+    "twitterDescription": "I can remember who sent me the link, what it was about and roughly when they sent it. Which of the applications on my phone am I going to have to search?",
     "twitterImage": "https://mttcnnng.com/assets/img/ideas/linkbox-poster.jpg",
-    "title": "LinkBox | Matt"
+    "title": "LinkBox, a private inbox for shared links | Matt"
   },
   "newline": "crlf",
   "layout": {

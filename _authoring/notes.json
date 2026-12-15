@@ -1,9 +1,19 @@
 {
   "notes": [
     {
+      "id": "what-happens-when-you-stop-writing-the-software",
+      "cover": "notes/trading-hours.svg",
+      "status": "published",
+      "title": "What happens when you stop writing the software?",
+      "searchDescription": "Running trading technology across 31 offices meant working out who'd answer the phone when the first desk opened on Monday. Here's what else changed.",
+      "description": "One of the consequences of being given more responsibility for technology is that you can find yourself spending considerably less time working with it.",
+      "publishedAt": "2026-12-15"
+    },
+    {
       "id": "did-i-earn-the-pound",
       "status": "published",
       "title": "Did I earn the pound?",
+      "searchDescription": "I built an online wishing well to see if I could earn £1. It took £55.61 from 39 sales. I also had to work out how to refund a wish.",
       "cover": "my-dream-my-wish-launch.webp",
       "description": "I set myself the task of building something stupidly simple that would earn me £1. I ended up supporting eleven languages and six currencies.",
       "publishedAt": "2026-12-12"
@@ -12,6 +22,7 @@
       "id": "30-years-of-building-software",
       "status": "published",
       "title": "30 years of building software",
+      "searchDescription": "From a Visual Basic application in 1996 to trading systems, investment research and AI. I still think there might have been a business in that MP3 player.",
       "cover": "mp3-home-player-photo.jpg",
       "description": "A few people asked me to build them an MP3 player. I went and got a proper job instead.",
       "publishedAt": "2026-12-12"

@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
+    <meta name="description" content="I built the Harkster Kernel to make research in emails and PDFs available to AI assistants. Here's why we run it inside each firm's own environment.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/harkster/">
-    <meta property="og:title" content="Harkster | Matt Canning">
-    <meta property="og:description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
+    <meta property="og:title" content="Harkster, AI tools for investment research | Matt Canning">
+    <meta property="og:description" content="I built the Harkster Kernel to make research in emails and PDFs available to AI assistants. Here's why we run it inside each firm's own environment.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/harkster/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--harkster.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Harkster | Matt Canning">
-    <meta name="twitter:description" content="How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.">
+    <meta name="twitter:title" content="Harkster, AI tools for investment research | Matt Canning">
+    <meta name="twitter:description" content="I built the Harkster Kernel to make research in emails and PDFs available to AI assistants. Here's why we run it inside each firm's own environment.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--harkster.png">
     <meta name="twitter:image:alt" content="Harkster — Matt Canning / Build · 2023">
-    <title>Harkster | Matt Canning</title>
+    <title>Harkster, AI tools for investment research | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Harkster","url":"https://mttcnnng.com/builds/harkster/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"Harkster","item":"https://mttcnnng.com/builds/harkster/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -82,19 +87,20 @@
       <div class="editorial-detail__body">
         <section class="editorial-detail__section" aria-labelledby="harkster-origin">
           <h2 id="harkster-origin">Where it came from</h2>
-          <p>I'd long been fascinated by the idea of a stock ticker. Earlier in my career I built a desktop ticker for stop losses, profit targets, broker recommendations and other trading notifications. It was clean, concise and well received. What stayed with me was that it earned a little space on a portfolio manager's screen. That space was valuable.</p>
-          <p>Harkster grew from the same interest in surfacing something useful without asking people to adopt a large new workflow. It didn't begin as an AI research summarisation platform. We found a customer in macro research with a clearer immediate problem and changed direction around that opportunity.</p>
+          <p>One of the smaller applications I wrote at Marble Bar was a <a href="../ticker-notification/">ticker</a>. A stock reached a stop loss, a broker changed a recommendation or an order was confirmed and a message ran across the portfolio manager's screen.</p>
+          <p>I liked the idea of somebody being able to keep an eye on what was happening while they got on with their work. We started Harkster with much the same thing in mind. A customer in macro research gave us a very specific problem to look at.</p>
         </section>
         <section class="editorial-detail__section" aria-labelledby="harkster-purpose">
           <h2 id="harkster-purpose">What the problem became</h2>
-          <p>Macro research arrives as email, PDFs, podcasts, RSS and links to other sites and portals. The first version of Harkster was closer to a research directory: follow a provider, see new work when it arrived, then go to the source. I thought of it as closer to TweetDeck than a conventional research-management platform.</p>
-          <p>As more of the practical problem centred on research received by email, AI gave us a way to do more than signal its arrival. We built a proof of concept that could receive an email, parse it, summarise it and break it into useful chunks. We tested it in several environments. Corporate research email could not always be forwarded to a new external address, so we built direct corporate-email integration to process research where it already arrived, within the organisation's existing email and compliance environment.</p>
+          <p>The first version was a <a href="../tweet-deck-for-macro-research/">directory of research</a>. You followed a provider and we let you know when they'd written something. You could read it on their site or follow a link to a PDF or a podcast. We also picked up publications via RSS.</p>
+          <p>Quite a lot of what our customer wanted to read was already sitting in their inbox. We built a proof of concept that took an email apart, summarised it and made the individual pieces of research available to an AI assistant.</p>
+          <p>It worked well enough to try it elsewhere. We then came up against a fairly obvious difficulty. Some firms wouldn't allow their research to be forwarded to an external email address. We changed the software so we could process the mail inside the firm.</p>
         </section>
         <section class="editorial-detail__section" aria-labelledby="harkster-contribution">
           <h2 id="harkster-contribution">What I built</h2>
-          <p>The real-time Harkster Kernel processed existing research feeds and powered proprietary AI assistants for alpha discovery, either in the product or through integrations with internal systems.</p>
-          <p>I developed the platform using C#, Vue, ASP.NET and .NET Orleans, including support for bespoke AI assistants and agents tailored to client workflows.</p>
-          <p>It helped users turn existing research into timely consensus signals, hidden trade ideas and awareness of market-moving events.</p>
+          <p>Take a release of UK GDP. I'd like to know what the economists I follow are expecting, where they disagree and which of them has suggested a trade. I'd also like to read the paragraph each answer came from.</p>
+          <p>I built the real-time Harkster Kernel to process the firm's existing research feeds. I used C#, ASP.NET and .NET Orleans for the services and Vue for the application. That gave us a way to take somebody from an answer in Harkster back to the original email or attachment.</p>
+          <p>You might find that half a dozen people agree on the GDP figure. It doesn't follow that any two of them agree on what to do about it. I'd quite like to see the trades they've suggested alongside their forecasts.</p>
         </section>
         <figure class="editorial-detail__figure editorial-detail__figure--supporting">
           <a class="plate-link" href="../../assets/img/builds/harkster-event-risk-calendar.png">
@@ -102,17 +108,17 @@
               alt="Harkster's Event Risk Calendar showing the week's earnings, economic releases and central bank events. Open the full-size screenshot."
               width="843" height="891" loading="lazy" decoding="async">
           </a>
-          <figcaption>The Event Risk Calendar. Pick an event, say UK GDP, and you can see what the people you follow have written about it.</figcaption>
+          <figcaption>The Event Risk Calendar brought each week's releases and the research about them together.</figcaption>
         </figure>
         <section class="editorial-detail__section" aria-labelledby="harkster-constraint">
           <h2 id="harkster-constraint">The hard part</h2>
-          <p>The biggest constraint now isn't summarisation. It's access to the research itself. Most of the research we work with flows through email or attachments and can be processed. Some arrives as a link to a publisher portal behind authentication or a paywall. Harkster can summarise and structure content it can reach; it cannot create access to content locked in another system.</p>
+          <p>If somebody emails me a PDF I can work with the contents. If the email tells me there's a new report on a publisher's website, I may have very little to work with. I still need access to the report. Some of it sits behind a login or a paywall.</p>
         </section>
         <section class="editorial-detail__section" aria-labelledby="harkster-kernel">
           <h2 id="harkster-kernel">The bit behind the screen</h2>
           <p class="feature-line">If you've already got a research platform and a team of developers, why would you want another research platform?</p>
           <p>You might, however, be quite interested in the work we'd done to get the research out of thousands of emails and attachments, remove the duplicates and make the contents searchable, right down to the relevant paragraph in the original document.</p>
-          <p>That's where the consulting work comes in. We install the <a href="https://harkster.ai/kernel">Harkster Kernel</a> in the firm's own environment. Their developers can use the same data we used to build the calendar, for example, and do something entirely different with it.</p>
+          <p>We install the <a href="https://harkster.ai/kernel">Harkster Kernel</a> in the firm's own environment and help their developers use it. They might decide to do something entirely different with the information we used to build the calendar.</p>
           <ol class="kernel-flow" aria-label="How research moves through the Harkster Kernel">
             <li><strong>Research</strong>Emails, files and data feeds</li>
             <li><strong>Harkster Kernel</strong>Extract, deduplicate and index the contents</li>
@@ -124,6 +130,8 @@
           <dl>
             <div><dt>Architecture</dt><dd>Clean Architecture, distributed systems, actor-based architecture, RESTful APIs</dd></div>
             <div><dt>Deliverables</dt><dd>Marketing website · single-page application · REST API server · Model Context Protocol (MCP) server · .NET Orleans silo</dd></div>
+            <div><dt>Research</dt><dd>Proprietary AI assistants for alpha discovery, including consensus signals, hidden trade ideas and research on market-moving events</dd></div>
+            <div><dt>Integrations</dt><dd>Bespoke AI assistants and agents for client workflows · Integrations with internal systems</dd></div>
             <div><dt>Deployment</dt><dd>Microsoft Azure</dd></div>
             <div><dt>Technologies</dt><dd>C# · ASP.NET Core Web API · Razor Pages · Vue.js · Tailwind CSS · Azure Cosmos DB · Azure SQL Database · Azure SignalR Service · Azure Storage · Microsoft Entra ID · Microsoft Graph · .NET Orleans · Azure Front Door · T-SQL</dd></div>
           </dl>
@@ -144,6 +152,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

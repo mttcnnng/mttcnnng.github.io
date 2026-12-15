@@ -8,18 +8,18 @@
   "title": "How I got here.",
   "listing": null,
   "head": {
-    "description": "From writing a car servicing application in Visual Basic to building trading systems for hedge funds. Eight chapters from Matt Canning's 30 years of writing software.",
+    "description": "I started by keeping track of car repairs in Visual Basic. Eight chapters on the software I've built, the firms I've started and how I use AI today.",
     "canonical": "https://mttcnnng.com/journey/",
-    "ogTitle": "Journey | Matt",
-    "ogDescription": "From writing a car servicing application in Visual Basic to building trading systems for hedge funds. Eight chapters from Matt Canning's 30 years of writing software.",
+    "ogTitle": "From Visual Basic to trading systems and AI | Matt",
+    "ogDescription": "I started by keeping track of car repairs in Visual Basic. Eight chapters on the software I've built, the firms I've started and how I use AI today.",
     "ogUrl": "https://mttcnnng.com/journey/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/harkster-playful.png",
     "ogImageAlt": "Journey through Matt's builds, startups and ideas",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Journey | Matt",
-    "twitterDescription": "From writing a car servicing application in Visual Basic to building trading systems for hedge funds. Eight chapters from Matt Canning's 30 years of writing software.",
+    "twitterTitle": "From Visual Basic to trading systems and AI | Matt",
+    "twitterDescription": "I started by keeping track of car repairs in Visual Basic. Eight chapters on the software I've built, the firms I've started and how I use AI today.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/harkster-playful.png",
-    "title": "Journey | Matt"
+    "title": "From Visual Basic to trading systems and AI | Matt"
   },
   "newline": "crlf",
   "layout": {

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  renderArchive, renderContact, renderNewPage, renderNotFound, renderNote,
+  renderAboutSite, renderArchive, renderContact, renderNewPage, renderNotFound, renderNote,
   renderNotesIndex, renderWorkbench,
 } from "../_authoring/templates/new-pages.mjs";
 
@@ -54,9 +54,12 @@ function validateNotes(model) {
       fail(`${note.id}: keep draft content only in .local-editorial/notes`);
     }
     if (note.status === "published") {
+      if (note.searchDescription !== undefined && (typeof note.searchDescription !== "string" || !note.searchDescription.trim())) {
+        fail(`${note.id}: searchDescription must be a nonempty string`);
+      }
       if (typeof note.title !== "string" || !note.title.trim() || typeof note.description !== "string" || !note.description.trim() || !validDate(note.publishedAt)) fail(`${note.id}: published Note requires title, description and publishedAt`);
-      if (note.cover !== undefined && (!/^[a-z0-9-]+\.(webp|jpg|png)$/.test(note.cover)
-        || !existsSync(join(authoring, "..", "assets", "img", "builds", note.cover)))) fail(`${note.id}: invalid Note cover`);
+      if (note.cover !== undefined && (!/^(?:notes\/[a-z0-9-]+\.svg|[a-z0-9-]+\.(?:webp|jpg|png))$/.test(note.cover)
+        || !existsSync(join(authoring, "..", "assets", "img", note.cover.startsWith("notes/") ? "" : "builds", note.cover)))) fail(`${note.id}: invalid Note cover`);
       if (!existsSync(join(authoring, "notes", `${note.id}.html`))) fail(`${note.id}: published Note body is missing`);
     }
   }
@@ -70,12 +73,24 @@ function page(id, kind, title, description) {
   return { id, kind, title, description, output, path, root: rootPath, rendering: "generated" };
 }
 
-export function loadGateB(legacyPages) {
+// Index the public project prose at build time. Keep navigation, adjacent
+// projects and markup out of the matches. Preserve C#, C++ and .NET.
+function searchTerms(html) {
+  const body = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
+  const text = body.replace(/<(nav|aside)\b[^>]*>[\s\S]*?<\/\1>/g, " ")
+    .replace(/<[^>]*>/g, " ").replace(/&(?:#\d+|\w+);/g, " ").toLowerCase();
+  const words = text.match(/[\p{L}\p{N}#+.]+/gu) ?? [];
+  return [...new Set(words.map(word => word.replace(/\.+$/, "")).filter(word => word.length > 1))].join(" ");
+}
+
+export function loadGateB(legacyPages, locations) {
   const originalEvidence = readJson("legacy-evidence-baseline.json");
   const baseline = readJson("baseline.json");
-  const records = legacyPages.map(({ page: legacy }) => legacy)
-    .filter((legacy) => Object.hasOwn(historicalKinds, legacy.kind))
-    .map((legacy) => ({ page: legacy, archive: legacy.archive }));
+  const records = legacyPages
+    .filter(({ page }) => Object.hasOwn(historicalKinds, page.kind))
+    .map(({ page, html }) => ({
+      page, archive: page.archive, terms: searchTerms(html), topics: locations.get(page.id).topics,
+    }));
   const historical = records.filter(({ page }) => Object.hasOwn(baseline.pages, page.output));
   if (historical.length !== 46) fail(`Expected 46 historical records, found ${historical.length}`);
   for (const [kind, expected] of Object.entries(historicalKinds)) {
@@ -111,20 +126,23 @@ export function loadGateB(legacyPages) {
   const pages = [];
   const add = (spec, main) => pages.push({ page: spec, html: renderNewPage(spec, main, hasPublishedNotes) });
   for (const [id, filter, title, description] of [
-    ["archive", "all", "Archive | Matt", "A complete historical archive of builds, startups and ideas by Matt Canning."],
-    ["archive/builds", "build", "Builds archive | Matt", "Browse Matt Canning's historical software builds, with dates and summaries."],
-    ["archive/startups", "startup", "Startups archive | Matt", "Browse Matt Canning's historical startup projects, with dates and summaries."],
-    ["archive/ideas", "idea", "Ideas archive | Matt", "Browse Matt Canning's historical ideas and concepts, with dates and summaries."],
+    ["archive", "all", "Software projects, startups and ideas | Matt", "Search my archive by year or subject, from my first Visual Basic application to hedge fund trading systems and AI tools for investment research."],
+    ["archive/builds", "build", "Software projects and trading systems | Matt", "I've built an MP3 player, order management systems for hedge funds and tools for reading investment research. Here's how they worked."],
+    ["archive/startups", "startup", "Startups and software companies | Matt", "What we built at HEDGD, Harkster and the other companies I helped start, who we built it for and what happened next."],
+    ["archive/ideas", "idea", "Product ideas and experiments | Matt", "What if you could leave a story in the place it happened? Some of my ideas for software, online services and the occasional improvement to a burger bun."],
   ]) {
     const spec = page(id, "archive", title, description);
     add(spec, renderArchive(spec, records, filter));
   }
-  add(page("workbench", "workbench", "Workbench | Matt", "Current work and ideas by Matt Canning."), renderWorkbench(workbench, records));
-  add(page("notes", "notes", "Notes | Matt", hasPublishedNotes ? "Matt Canning on writing software, starting companies and finding out whether anyone wants what he’s built." : "Notes by Matt Canning will appear here when published."), renderNotesIndex(notes.notes));
+  add(page("workbench", "workbench", "AlphaCapture and TILL on the workbench | Matt", "I'm building AlphaCapture to trace trades back to the research behind them. With TILL, I'm looking at what happens after somebody pays online."), renderWorkbench(workbench, records));
+  add(page("notes", "notes", "Notes on software and trading technology | Matt", hasPublishedNotes ? "What I've learnt building software, running trading technology across 18 countries and asking people to pay a pound to make a wish." : "Notes by Matt Canning will appear here when published."), renderNotesIndex(notes.notes));
   add(page("contact", "contact", "Contact | Matt", "Get in touch with Matt Canning on LinkedIn or email the team behind Harkster and AlphaCapture."), renderContact());
+  add(page("about-this-site", "about", "How I built this website with Codex | Matt", "How I worked with Codex to write and build this website, where the project stories came from and how the site works."), renderAboutSite());
   add(page("404", "not-found", "Page not found | Matt", "The requested page could not be found."), renderNotFound());
   for (const note of published) {
-    const spec = page(`notes/${note.id}`, "notes", `${note.title} | Matt`, note.description);
+    const spec = page(`notes/${note.id}`, "notes", `${note.title} | Matt`, note.searchDescription ?? note.description);
+    spec.headline = note.title;
+    spec.publishedAt = note.publishedAt;
     const body = readFileSync(join(authoring, "notes", `${note.id}.html`), "utf8");
     add(spec, renderNote(note, body));
   }

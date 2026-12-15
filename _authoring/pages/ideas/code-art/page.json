@@ -8,20 +8,20 @@
   "title": "“Code Art”",
   "listing": {
     "title": "“Code Art”",
-    "summary": "Working code arranged as visual art.",
+    "summary": "Arranging the source code of a working program into a picture of what it does.",
     "dateLabel": "2009"
   },
   "head": {
-    "description": "Code Art idea: creative programming concept where working source code is arranged as visual and typographic art.",
+    "description": "Could you write a flight simulator so that, when you printed out the source code, it looked like an aeroplane?",
     "canonical": "https://mttcnnng.com/ideas/code-art/",
     "ogTitle": "Code Art | Matt",
-    "ogDescription": "Code Art idea: creative programming concept where working source code is arranged as visual and typographic art.",
+    "ogDescription": "Could you write a flight simulator so that, when you printed out the source code, it looked like an aeroplane?",
     "ogUrl": "https://mttcnnng.com/ideas/code-art/",
     "ogImage": "https://mttcnnng.com/assets/img/ideas/code-art-playful.png",
     "ogImageAlt": "Code Art preview image",
     "twitterCard": "summary_large_image",
     "twitterTitle": "Code Art | Matt",
-    "twitterDescription": "Code Art idea: creative programming concept where working source code is arranged as visual and typographic art.",
+    "twitterDescription": "Could you write a flight simulator so that, when you printed out the source code, it looked like an aeroplane?",
     "twitterImage": "https://mttcnnng.com/assets/img/ideas/code-art-playful.png",
     "title": "Code Art | Matt"
   },

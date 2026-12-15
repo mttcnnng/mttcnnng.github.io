@@ -22,14 +22,18 @@ publishes the repository root; it does not run the generator.
 - `archive/` contains the complete historical catalogue and its three category
   views, grouped by year. `workbench/` is the current-work page.
 - `notes/` lists published writing. `contact/` links public profiles and the
-  Harkster project inbox. Root `404.html` handles missing routes.
+  Harkster project inbox. The footer links to `about-this-site/` for the story
+  of the site’s authorship and `domains-for-sale/` for the domain list.
+  Root `404.html` handles missing routes.
 - `assets/css/styles.css` contains design tokens, shared components, page
   layouts, and responsive rules.
 - `assets/css/journey.css` contains the Journey page's path, waypoint, chapter,
   and responsive layout rules.
-- `assets/js/main.js` updates the current year and filters the Archive by title,
-  summary, category and year. The search term carries across categories in
-  the `q` query parameter. The full catalogue is available without scripts.
+- `assets/js/main.js` filters the Archive by subject and search terms. The
+  generator indexes visible project copy including employer names and
+  technologies. Subject filters use the themes recorded in Journey. Links
+  between categories preserve `q` and `topic`. Without JavaScript the entire
+  catalogue remains available.
 - `assets/js/journey.js` fits the Journey route and its project branches to the
   page layout, marks the active chapter and controls the eight-picture gallery.
   Readers can click the arrows, use arrow keys or swipe. Supporting entries
@@ -70,7 +74,9 @@ publishes the repository root; it does not run the generator.
   plus the original headings, anchors, links, and image references.
 - `_authoring/legacy-prose-baseline.json` records text digests for the 40 legacy
   introductions and narratives. Gate B validates them after generation.
-  The Syscretionary.com digest includes the author’s approximate date.
+  The digests cover the revised first-person accounts and technical fields.
+  After an intentional edit, verify its facts and update just that entry with
+  `legacyProseDigest` from `tools/legacy-prose.mjs`.
 - `_authoring/legacy-evidence-baseline.json` holds only media references, image
   descriptions, links, anchors, and the original startup date needed to check
   the six editorial pilots. Superseded full-page copies stay out of the public
@@ -125,6 +131,12 @@ and footer live in `_authoring/templates/site.mjs`. The `head` values in page
 metadata are stored in their HTML-encoded form to preserve the existing
 published bytes (for example, `&#39;` in an attribute).
 
+The generator adds the full author name to titles ending in ` | Matt`.
+`_authoring/templates/metadata.mjs` also supplies shared social metadata
+and JSON-LD. The homepage identifies the site and Matt's public profiles.
+Project breadcrumbs follow the Archive categories. Only published Notes
+carry article publication dates. Project years describe the work itself.
+
 Six historical detail pages use editorial rendering: Harkster, MP3 Home Player,
 Systematic Trading Strategy, HEDGD Limited, API of You, and Point-of-Sale
 Betting Terminals. The other 40 remain in legacy mode. The six pilots' original
@@ -164,8 +176,8 @@ Each detail page's
 `sortYear` (the starting year for a range). `null` for both means the date was
 not recorded. The Archive reads these entries directly from the catalogue and
 does not scrape the homepage. Keep historical dates at their recorded
-precision. For an approximate year, use a label such as `Around 2011` and
-a numeric sort year of `2011`, as on Syscretionary.com.
+precision. For an approximate year, prefix the label with `Around` and
+use the year alone as the numeric sort year.
 
 The Gate C homepage selection and copy live in
 `_authoring/pages/home/content.html`; its title and description live in the
@@ -231,9 +243,13 @@ When ready to publish, add publication-safe `id`, `status: "published"`,
 `status: "draft"` reservation may contain only an ID and status; its content
 stays local and generates no detail page. While no Note is published, the
 restrained `/notes/` index exists but Notes is absent from primary navigation
-and the sitemap. The first two Notes cover the MP3 player and the wishing well experiment.
-An optional `cover` filename under `assets/img/builds/` supplies the index
-thumbnail. Each Note uses its corresponding project image for social sharing.
+and the sitemap. An optional plain-text `searchDescription` on a published
+Note sets its search and sharing summary independently of the opening
+paragraph. It defaults to `description`.
+An optional `cover` filename under `assets/img/builds/` or a path of the form
+`notes/<name>.svg` under `assets/img/` supplies the index thumbnail. The MP3
+and wishing well stories use project images for sharing. Other Notes get a
+typeset card via the same process as other new pages.
 
 Generate the checked-in HTML after editing authoring content:
 
@@ -286,7 +302,8 @@ The site validator checks all generated pages, including `404.html`. The Journey
 validator requires all catalogue detail records to appear exactly once as Journey
 entries, with valid local targets and matching type totals. The Gate B
 validator checks all Archive views and preservation of historical detail
-anchors, headings, media and routes for the 40 unchanged legacy pages. The
+anchors, headings, documentary media and routes for the 40 rewritten legacy pages.
+The build pages group technical fields together after the outcome. The
 Gate C validator checks the selective Home composition and Journey changes.
 The Gate D validator preserves the historical six editorial / 40 legacy split
 while allowing new editorial details, compares the pilots' evidence baseline with public media, links and

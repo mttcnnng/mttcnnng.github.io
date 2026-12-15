@@ -8,22 +8,22 @@
   "title": "Option Price Chain Lookup Tool",
   "listing": {
     "title": "Option Price Chain Lookup Tool",
-    "summary": "Reuters-backed option chain analytics.",
+    "summary": "Comparing option prices, liquidity and volatility across strikes and expiries using Reuters data.",
     "dateLabel": "2007"
   },
   "head": {
-    "description": "Option Price Chain Lookup Tool build: Reuters-backed option chain analytics for pricing, lookup and trading workflow support.",
+    "description": "I built a desktop application at Linedata to compare prices, liquidity and volatility across strike prices and expiry dates on one screen.",
     "canonical": "https://mttcnnng.com/builds/option-price-chain-lookup-tool/",
-    "ogTitle": "Option Price Chain Lookup Tool | Matt",
-    "ogDescription": "Option Price Chain Lookup Tool build: Reuters-backed option chain analytics for pricing, lookup and trading workflow support.",
+    "ogTitle": "Comparing option prices with Reuters data | Matt",
+    "ogDescription": "I built a desktop application at Linedata to compare prices, liquidity and volatility across strike prices and expiry dates on one screen.",
     "ogUrl": "https://mttcnnng.com/builds/option-price-chain-lookup-tool/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/option-price-chain-lookup-tool-playful.png",
     "ogImageAlt": "Option Price Chain Lookup Tool preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Option Price Chain Lookup Tool | Matt",
-    "twitterDescription": "Option Price Chain Lookup Tool build: Reuters-backed option chain analytics for pricing, lookup and trading workflow support.",
+    "twitterTitle": "Comparing option prices with Reuters data | Matt",
+    "twitterDescription": "I built a desktop application at Linedata to compare prices, liquidity and volatility across strike prices and expiry dates on one screen.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/option-price-chain-lookup-tool-playful.png",
-    "title": "Option Price Chain Lookup Tool | Matt"
+    "title": "Comparing option prices with Reuters data | Matt"
   },
   "newline": "crlf",
   "layout": {

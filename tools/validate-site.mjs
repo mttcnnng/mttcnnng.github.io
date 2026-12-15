@@ -41,6 +41,9 @@ function localTarget(file, reference) {
 const pages = [...collectPages(root), join(root, "404.html")].sort();
 const titles = new Map();
 const descriptions = new Map();
+const home = "https://mttcnnng.com/";
+const linksByPage = new Map();
+const trails = new Map();
 
 function meta(html, name, attribute = "name") {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -49,6 +52,67 @@ function meta(html, name, attribute = "name") {
 
 function normalizeEntities(value) {
   return value?.replace(/&lsquo;|&#8216;/g, "‘").replace(/&rsquo;|&#8217;/g, "’");
+}
+
+function checkSearchData(html, label, url, noindex) {
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (scripts.length !== (noindex ? 0 : 1)) {
+    failures.push(`${label}: unexpected number of structured data blocks`);
+    return;
+  }
+  if (noindex) return;
+  const links = new Set();
+  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+    const target = new URL(href, url);
+    if (target.origin + "/" === home) links.add(target.origin + target.pathname);
+  }
+  linksByPage.set(url, links);
+  let data;
+  try {
+    data = JSON.parse(scripts[0][1]);
+  } catch {
+    failures.push(`${label}: invalid JSON-LD`);
+    return;
+  }
+  const graph = data?.["@graph"];
+  const page = Array.isArray(graph) && graph.find(item => item.url === url && item["@type"] !== "WebSite");
+  if (data?.["@context"] !== "https://schema.org" || !page?.name || page.isPartOf?.["@id"] !== home + "#website") {
+    failures.push(`${label}: structured page data must identify its canonical URL and site`);
+    return;
+  }
+  const isAuthor = person => person?.["@type"] === "Person" && person.name === "Matt Canning"
+    && person.url === home && person["@id"] === home + "#person";
+  if (meta(html, "author") !== "Matt Canning" || meta(html, "og:site_name", "property") !== "Matt Canning"
+    || meta(html, "twitter:creator") !== "@mttcnnng") failures.push(`${label}: missing site or author attribution`);
+  if (url === home) {
+    const site = graph.find(item => item["@type"] === "WebSite");
+    const person = page.mainEntity;
+    if (site?.url !== home || site["@id"] !== home + "#website" || site.name !== "Matt Canning"
+      || page["@type"] !== "ProfilePage" || !isAuthor(person)
+      || !person.sameAs?.length || person.sameAs.some(link => !html.includes(`href="${link}"`))) {
+      failures.push("Homepage identity or public profile links are inconsistent");
+    }
+    return;
+  }
+  if (!isAuthor(page.author)) failures.push(`${label}: incorrect author`);
+  const trail = page.breadcrumb?.itemListElement;
+  if (page.breadcrumb?.["@type"] !== "BreadcrumbList" || !Array.isArray(trail)
+    || trail[0]?.item !== home || trail.at(-1)?.item !== url
+    || trail.some((item, i) => item.position !== i + 1 || !item.name || item["@type"] !== "ListItem")) {
+    failures.push(`${label}: incorrect breadcrumb trail`);
+  } else trails.set(url, trail);
+
+  const post = page.mainEntity;
+  const published = meta(html, "article:published_time", "property");
+  if (/^notes\/[^/]+\/index\.html$/.test(label)) {
+    if (post?.["@type"] !== "BlogPosting" || post.headline !== page.name || post.mainEntityOfPage !== url
+      || !isAuthor(post.author) || post.image !== meta(html, "og:image", "property")
+      || !published || post.datePublished !== published || !html.includes(`<time datetime="${published}">`)) {
+      failures.push(`${label}: Note metadata differs from the published article`);
+    }
+  } else if (published || post?.datePublished || page.datePublished) {
+    failures.push(`${label}: unexpected publication date`);
+  }
 }
 
 function jpegSize(file) {
@@ -116,6 +180,7 @@ for (const file of pages) {
   const noindex = meta(html, "robots")?.split(",").some((part) => part.trim() === "noindex") ?? false;
   const shouldNoindex = label === "404.html" || label === "notes/index.html" && /Notes will appear here when published\./.test(html);
   if (noindex !== shouldNoindex) failures.push(`${label} has incorrect indexability.`);
+  checkSearchData(html, label, expectedCanonical, noindex);
 
   const requiredPatterns = [
     [/<html\s+lang="en">/, "an English document language"],
@@ -222,6 +287,23 @@ for (const excluded of ["_authoring", "tools", ".local-editorial"]) {
   if (!config.includes(`  - ${excluded}`)) failures.push(`Publishing config does not exclude ${excluded}.`);
 }
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+// Follow ordinary HTML links, independently of the sitemap or any client-side scripts.
+const reachable = new Set([home]);
+for (const url of reachable) {
+  for (const next of linksByPage.get(url) ?? []) {
+    if (linksByPage.has(next)) reachable.add(next);
+  }
+}
+for (const url of sitemapUrls) {
+  if (!reachable.has(url)) failures.push(`${url} has no crawlable path from the homepage`);
+}
+for (const [url, trail] of trails) {
+  for (let index = 1; index < trail.length; index++) {
+    if (!linksByPage.get(trail[index - 1].item)?.has(trail[index].item)) {
+      failures.push(`${url}: missing breadcrumb link to ${trail[index].item}`);
+    }
+  }
+}
 const emptyNotes = readFileSync(join(root, "notes/index.html"), "utf8").includes("Notes will appear here when published.");
 if (emptyNotes && sitemap.includes("https://mttcnnng.com/notes/")) failures.push("Empty Notes appears in the sitemap.");
 const expectedUrls = pages.filter((file) => {
@@ -243,5 +325,6 @@ if (failures.length) {
   process.exitCode = 1;
 } else {
   console.log(`Site validation passed for ${pages.length} pages.`);
+  console.log(`Verified structured data and crawlable links for ${linksByPage.size} indexable pages.`);
   console.log("Metadata, headings, social images, indexability, publishing files, local references and external-link safety are consistent.");
 }

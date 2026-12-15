@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio Rebalancing Tool build: portfolio flow rebalancing and order generation tool for investment workflow automation.">
+    <meta name="description" content="When money came into a fund, what did we need to buy? I wrote a rebalancing tool to calculate the orders across funds, books and strategies.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/portfolio-rebalancing-tool/">
     <meta property="og:title" content="Portfolio Rebalancing Tool | Matt Canning">
-    <meta property="og:description" content="Portfolio Rebalancing Tool build: portfolio flow rebalancing and order generation tool for investment workflow automation.">
+    <meta property="og:description" content="When money came into a fund, what did we need to buy? I wrote a rebalancing tool to calculate the orders across funds, books and strategies.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/portfolio-rebalancing-tool/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--portfolio-rebalancing-tool.png">
@@ -17,10 +17,15 @@
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Portfolio Rebalancing Tool | Matt Canning">
-    <meta name="twitter:description" content="Portfolio Rebalancing Tool build: portfolio flow rebalancing and order generation tool for investment workflow automation.">
+    <meta name="twitter:description" content="When money came into a fund, what did we need to buy? I wrote a rebalancing tool to calculate the orders across funds, books and strategies.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--portfolio-rebalancing-tool.png">
     <meta name="twitter:image:alt" content="Portfolio Rebalancing Tool — Matt Canning / Build · 2007">
     <title>Portfolio Rebalancing Tool | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Portfolio Rebalancing Tool","url":"https://mttcnnng.com/builds/portfolio-rebalancing-tool/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"Portfolio Rebalancing Tool","item":"https://mttcnnng.com/builds/portfolio-rebalancing-tool/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">Linedata Services</span>
           </div>
           <h1 id="page-title">Portfolio Rebalancing Tool</h1>
-          <p>A C# .NET Windows Forms application for rebalancing portfolios after investor subscriptions and redemptions.</p>
+          <p>Somebody invests in your fund. Do you buy more of everything you already own, in the same proportions? What if you'd been meaning to reduce one of those positions?</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A rebalancing tool supporting proportional, target-weight, cash-neutral, threshold-based drift correction and priority-based adjustment methods.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the application logic that calculated rebalance actions and generated required buy and sell orders across funds, books and strategies.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Helped portfolio managers translate subscriptions and redemptions into structured rebalance orders.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; Oracle Database &middot; SQLite &middot; ADO.NET</p></article>
+          <article class="content-block"><h2>What I built</h2><p>I wrote a rebalancing application at Linedata for portfolio managers dealing with subscriptions and redemptions. It calculated the purchases and sales required across their funds, books and strategies.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I used C# to model the different ways they wanted to rebalance. They could keep the existing proportions, work towards target weights or make cash-neutral adjustments. They could also set priorities and decide how far a position should drift from its target before it warranted a trade.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>Once the manager had decided how to treat the money coming in or going out, the application generated the individual buy and sell orders to do it.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; Oracle Database &middot; SQLite &middot; ADO.NET</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -83,6 +90,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

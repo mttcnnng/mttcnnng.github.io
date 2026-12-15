@@ -8,22 +8,22 @@
   "title": "High-Frequency Trading Monitor Toolkit",
   "listing": {
     "title": "High-Frequency Trading Monitor Toolkit",
-    "summary": "Monitoring and control toolkit for HFT operations.",
+    "summary": "Monitoring automated trading, system health, performance and allocations.",
     "dateLabel": "2010"
   },
   "head": {
-    "description": "High-Frequency Trading Monitor Toolkit build: monitoring and control tools for HFT operations, diagnostics and production support.",
+    "description": "When software places the trades, how do you know it's working? I built tools to monitor execution, allocations and the health of the trading system.",
     "canonical": "https://mttcnnng.com/builds/high-frequency-trading-monitor-toolkit/",
-    "ogTitle": "High-Frequency Trading Monitor Toolkit | Matt",
-    "ogDescription": "High-Frequency Trading Monitor Toolkit build: monitoring and control tools for HFT operations, diagnostics and production support.",
+    "ogTitle": "Monitoring high-frequency trading systems | Matt",
+    "ogDescription": "When software places the trades, how do you know it's working? I built tools to monitor execution, allocations and the health of the trading system.",
     "ogUrl": "https://mttcnnng.com/builds/high-frequency-trading-monitor-toolkit/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/high-frequency-trading-monitor-toolkit-playful.png",
     "ogImageAlt": "High-Frequency Trading Monitor Toolkit preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "High-Frequency Trading Monitor Toolkit | Matt",
-    "twitterDescription": "High-Frequency Trading Monitor Toolkit build: monitoring and control tools for HFT operations, diagnostics and production support.",
+    "twitterTitle": "Monitoring high-frequency trading systems | Matt",
+    "twitterDescription": "When software places the trades, how do you know it's working? I built tools to monitor execution, allocations and the health of the trading system.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/high-frequency-trading-monitor-toolkit-playful.png",
-    "title": "High-Frequency Trading Monitor Toolkit | Matt"
+    "title": "Monitoring high-frequency trading systems | Matt"
   },
   "newline": "crlf",
   "layout": {

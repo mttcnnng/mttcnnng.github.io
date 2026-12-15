@@ -12,18 +12,18 @@
     "dateLabel": "2001"
   },
   "head": {
-    "description": "MP3 Home Player build: standalone home audio hardware and server solution with companion network application for music playback.",
+    "description": "In 2001 I built an MP3 player for my stereo. I wrote the player in C on FreeBSD and controlled it from a Windows application I built in Visual Basic.",
     "canonical": "https://mttcnnng.com/builds/mp3-home-player/",
-    "ogTitle": "MP3 Home Player | Matt",
-    "ogDescription": "MP3 Home Player build: standalone home audio hardware and server solution with companion network application for music playback.",
+    "ogTitle": "Building an MP3 home player with FreeBSD | Matt",
+    "ogDescription": "In 2001 I built an MP3 player for my stereo. I wrote the player in C on FreeBSD and controlled it from a Windows application I built in Visual Basic.",
     "ogUrl": "https://mttcnnng.com/builds/mp3-home-player/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/mp3-home-player-photo.jpg",
     "ogImageAlt": "MP3 Home Player preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "MP3 Home Player | Matt",
-    "twitterDescription": "MP3 Home Player build: standalone home audio hardware and server solution with companion network application for music playback.",
+    "twitterTitle": "Building an MP3 home player with FreeBSD | Matt",
+    "twitterDescription": "In 2001 I built an MP3 player for my stereo. I wrote the player in C on FreeBSD and controlled it from a Windows application I built in Visual Basic.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/mp3-home-player-photo.jpg",
-    "title": "MP3 Home Player | Matt"
+    "title": "Building an MP3 home player with FreeBSD | Matt"
   },
   "newline": "crlf",
   "layout": {

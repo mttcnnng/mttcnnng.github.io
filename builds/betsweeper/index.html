@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="BetSweeper build: betting exchange aggregation and automated bet placement platform for comparing markets and executing strategies.">
+    <meta name="description" content="I built BetSweeper to compare prices across betting exchanges. First I had to work out whether two exchanges were offering the same bet.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/betsweeper/">
-    <meta property="og:title" content="BetSweeper | Matt Canning">
-    <meta property="og:description" content="BetSweeper build: betting exchange aggregation and automated bet placement platform for comparing markets and executing strategies.">
+    <meta property="og:title" content="Comparing odds with BetSweeper | Matt Canning">
+    <meta property="og:description" content="I built BetSweeper to compare prices across betting exchanges. First I had to work out whether two exchanges were offering the same bet.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/betsweeper/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--betsweeper.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BetSweeper | Matt Canning">
-    <meta name="twitter:description" content="BetSweeper build: betting exchange aggregation and automated bet placement platform for comparing markets and executing strategies.">
+    <meta name="twitter:title" content="Comparing odds with BetSweeper | Matt Canning">
+    <meta name="twitter:description" content="I built BetSweeper to compare prices across betting exchanges. First I had to work out whether two exchanges were offering the same bet.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--betsweeper.png">
     <meta name="twitter:image:alt" content="BetSweeper — Matt Canning / Build · 2002">
-    <title>BetSweeper | Matt Canning</title>
+    <title>Comparing odds with BetSweeper | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"BetSweeper","url":"https://mttcnnng.com/builds/betsweeper/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"BetSweeper","item":"https://mttcnnng.com/builds/betsweeper/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">Side Project</span>
           </div>
           <h1 id="page-title">BetSweeper</h1>
-          <p>A .NET application that aggregated data from multiple online betting exchanges into a unified model.</p>
+          <p>Two betting exchanges could offer different prices on the same event. Before I could compare them I had to establish that I was looking at the same bet.</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A .NET application that aggregated data from multiple online betting exchanges into a unified model.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Designed and developed the aggregation model, opportunity detection flow and automated bet placement across supported platforms.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Made betting opportunities easier to identify and act on across fragmented exchange platforms.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; SQLite &middot; ADO.NET &middot; HTTP &middot; web scraping</p></article>
+          <article class="content-block"><h2>What I built</h2><p>I wrote BetSweeper to bring the prices from several exchanges together. Say two people are playing a tennis match. It matters which player the price refers to and whether you're backing them or laying them.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I used C# to collect the information each exchange made available and put it into a common format. I could then write the rules for comparing prices once and apply them across the exchanges. I also wrote the software to place the bets automatically where the exchange allowed it.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>I could see an opportunity across two exchanges in one place and act on it. Looking from one website to the other was a fairly poor way of doing either.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; SQLite &middot; ADO.NET &middot; HTTP &middot; web scraping</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -83,6 +90,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

@@ -1,5 +1,5 @@
 // Shared public shell for legacy and editorial pages.
-import { publicTitle, socialImage } from "./metadata.mjs";
+import { publicTitle, renderSearchMetadata, socialImage } from "./metadata.mjs";
 
 function lineEnding(page) {
   return page.newline === "crlf" ? "\r\n" : "\n";
@@ -12,6 +12,7 @@ function joinLines(page, lines) {
 export function renderHead(page, headTemplate) {
   const social = socialImage(page);
   const overrides = {
+    searchMetadata: renderSearchMetadata(page, social),
     ogImage: social.url,
     ogImageAlt: social.alt,
     ogImageWidth: social.width,
@@ -70,6 +71,8 @@ export function renderFooter(page) {
     '          <a href="https://x.com/mttcnnng" rel="me">X</a>',
     '          <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>',
     '          <a href="https://github.com/mttcnnng" rel="me">GitHub</a>',
+    `          <a href="${page.root}about-this-site/">About this site</a>`,
+    `          <a href="${page.root}domains-for-sale/">Domains for sale</a>`,
     '          <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>',
     '        </nav>',
     '      </div>',

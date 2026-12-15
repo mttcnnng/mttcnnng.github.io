@@ -47,12 +47,12 @@ const facts = {
   ],
   "startups/hedgd-limited": [
     "2016–2023", "Co-founded", "London", "multi-asset order management", "trading workflow",
-    "notifications", "internal knowledge sharing", "operational friction", "trading instructions",
-    "execution workflow", "notification overload", "team communication", "allocation, charge and FIX engines",
+    "notifications", "publishing short reports for their colleagues", "either side of an order", "trading instructions",
+    "execution workflow", "which notifications they received", "people on the desk communicated", "allocation, charge and FIX engines",
     "Order Chat", "FinTiq", "MicroReports", "led product and technology direction",
     "2016 to 2023", "Azure-hosted web applications", "supporting backend services", "ASP.NET Core",
-    "Razor Pages", "Vue", "SQL", "SignalR", "storage", "service bus patterns",
-    "native iOS capability",
+    "Razor Pages", "Vue", "SQL", "SignalR", "storage", "service bus",
+    "native iOS app",
   ],
   "ideas/api-of-you": [
     "2012", "ownership, control and value", "identity, content and digital records",
@@ -61,7 +61,7 @@ const facts = {
   ],
   "ideas/point-of-sale-betting-terminals": [
     "2003", "self-service betting exchange", "public venues", "pubs and social spaces",
-    "venue experience", "review available markets", "venue-based transaction",
+    "touchscreen", "review available markets", "venue-based transaction",
     "Department for Culture, Media and Sport", "their strong advice",
   ],
 };

@@ -1,5 +1,5 @@
 import { renderFooter, renderHeader } from "./site.mjs";
-import { publicTitle, socialImage } from "./metadata.mjs";
+import { publicTitle, renderSearchMetadata, socialImage } from "./metadata.mjs";
 
 export function escapeHtml(value) {
   return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -12,6 +12,7 @@ export function renderNewPage(page, main, hasPublishedNotes = false) {
   const canonical = `https://mttcnnng.com${page.path}`;
   const social = socialImage(page);
   const root = page.root;
+  const noindex = page.kind === "not-found" || (page.kind === "notes" && !hasPublishedNotes);
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -20,7 +21,7 @@ export function renderNewPage(page, main, hasPublishedNotes = false) {
     <meta name="description" content="${description}">
     <meta name="generator" content="mttcnnng static authoring">
     <meta name="theme-color" content="#f8f6ef">
-    ${page.kind === "not-found" || page.kind === "notes" && !hasPublishedNotes ? '<meta name="robots" content="noindex">\n    ' : ""}<link rel="canonical" href="${canonical}">
+    <link rel="canonical" href="${canonical}">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
     <meta property="og:type" content="${page.id.startsWith("notes/") ? "article" : "website"}">
@@ -36,6 +37,7 @@ export function renderNewPage(page, main, hasPublishedNotes = false) {
     <meta name="twitter:image" content="${social.url}">
     <meta name="twitter:image:alt" content="${social.alt}">
     <title>${title}</title>
+    ${noindex ? '<meta name="robots" content="noindex">' : renderSearchMetadata(page, social)}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -69,7 +71,7 @@ function archiveRow(record, root) {
   return `        <li class="archive-row">
           <a href="${root}${page.path.slice(1)}">
             <span class="archive-row__meta"><span${showDate ? "" : " hidden"}>${escapeHtml(label)}</span><span>${escapeHtml(page.kind)}</span></span>
-            <span class="archive-row__copy"><strong>${escapeHtml(page.listing.title)}</strong><span>${escapeHtml(page.listing.summary)}</span></span>
+            <span class="archive-row__copy" data-search="${escapeHtml(record.terms)}" data-topics="${escapeHtml(record.topics)}"><strong>${escapeHtml(page.listing.title)}</strong><span>${escapeHtml(page.listing.summary)}</span></span>
             <span class="archive-row__arrow" aria-hidden="true">→</span>
           </a>
         </li>`;
@@ -103,11 +105,27 @@ ${items.map((record) => archiveRow(record, page.root)).join("\n")}
 ${filters}
         </nav>
         <search class="archive-search" hidden>
+          <label for="archive-topic">Subject</label>
+          <select id="archive-topic">
+            <option value="">All subjects</option>
+            <option value="markets">Markets</option>
+            <option value="research">Research</option>
+            <option value="automation">Automation</option>
+            <option value="communication">Communication</option>
+            <option value="personal-data">Personal data</option>
+            <option value="discovery">Discovery</option>
+            <option value="product-making">Building products</option>
+            <option value="trust">Trust</option>
+            <option value="workflow">Workflow</option>
+          </select>
           <label for="archive-query">Search ${filter === "all" ? "all work" : label.toLowerCase()}</label>
-          <input type="search" id="archive-query" placeholder="Title, topic or year" autocomplete="off">
+          <input type="search" id="archive-query" placeholder="Firm, tech or year" autocomplete="off">
         </search>
       </div>
-      <p class="archive-results" role="status"></p>
+      <div class="archive-feedback">
+        <p class="archive-results" role="status"></p>
+        <button class="archive-clear" type="button" hidden>Clear filters</button>
+      </div>
 ${[...years].map(([year, items]) => group(year, items)).join("\n")}
 ${group("Date not recorded", undated)}
 `;
@@ -155,10 +173,10 @@ ${entries.map((entry) => {
         </div>
       </section>`;
   }).filter(Boolean);
-  return `      <div class="editorial-intro">
+  return `      <div class="editorial-intro workbench-intro">
         <p class="eyebrow">Current work</p>
         <h1>Workbench</h1>
-        <p>What I'm working on and a couple of things I've put to one side.</p>
+        <p>I'm trying to trace a trade back to the research that prompted it. I'm also trying to work out what a shopkeeper does when the money arrives and the order doesn't.</p>
         ${model.reviewedAt ? `<p class="editorial-intro__reviewed">Last reviewed <time datetime="${escapeHtml(model.reviewedAt)}">${formatDate(model.reviewedAt)}</time></p>` : ""}
       </div>
       ${sections.length ? sections.join("\n") : '<p class="editorial-empty">Current work will live here.</p>'}
@@ -167,14 +185,14 @@ ${entries.map((entry) => {
 
 export function renderNotesIndex(notes) {
   const published = notes.filter((note) => note.status === "published");
-  const items = published.map((note) => `        <li>${note.cover ? `\n          <img src="../assets/img/builds/${note.cover}" alt="" width="480" height="270" loading="lazy" decoding="async">` : ""}
+  const items = published.map((note) => `        <li>${note.cover ? `\n          <img src="../assets/img/${note.cover.startsWith("notes/") ? "" : "builds/"}${note.cover}" alt="" width="480" height="270" loading="lazy" decoding="async">` : ""}
           <time datetime="${note.publishedAt}">${formatDate(note.publishedAt)}</time>
           <h2><a href="${escapeHtml(note.id)}/">${escapeHtml(note.title)} <span aria-hidden="true">→</span></a></h2>
           <p>${escapeHtml(note.description)}</p>
         </li>`);
   return `      <div class="editorial-intro">
         <h1>Notes</h1>
-        <p>A few things I've learnt, usually after I'd finished building something.</p>
+        <p>Things I've learnt designing software, running trading technology and trying to sell some of what I've built.</p>
       </div>
       ${items.length ? `<ol class="notes-list">
 ${items.join("\n")}
@@ -195,17 +213,35 @@ ${body}
 }
 
 export function renderContact() {
-  return `      <div class="editorial-intro">
+  return `      <div class="editorial-intro contact-intro">
         <p class="eyebrow">Contact</p>
         <h1>Get in <em>touch</em></h1>
-        <p>If you've got a problem you think I'd enjoy getting my teeth into, drop me a line. And if you've used something I've built, I'd love to know what you made of it.</p>
+        <p>I'd be interested to hear what you're building, particularly if it's for people making investment decisions.</p>
       </div>
+      <p class="contact-prompt">Who’s it for and how do they do it at the moment? That’s usually where I start.</p>
       <ul class="contact-list">
         <li><a href="https://www.linkedin.com/in/mttcnnng" rel="me">Message me on LinkedIn <span aria-hidden="true">↗</span></a></li>
         <li><small>For Harkster or AlphaCapture</small><a href="mailto:hello@harkster.com">hello@harkster.com</a></li>
       </ul>
-      <p class="contact-domains"><a href="../domains-for-sale/">Domains for sale <span aria-hidden="true">→</span></a></p>
 `;
+}
+
+export function renderAboutSite() {
+  return `      <article class="note-detail">
+        <p class="eyebrow">About this website</p>
+        <h1>Who wrote this?</h1>
+        <p class="note-detail__lede">I asked Codex to help me put together a website about the software I've built. It wrote the code for the website and most of the copy you're reading.</p>
+        <div class="note-detail__body">
+          <p>At one point the introduction included the line “I still like writing the code.”</p>
+          <p>I thought that was quite funny, given who'd written it.</p>
+          <p>I went through the projects with Codex, supplied the material and tried to explain what I'd been doing at the time. There’s a <a href="../builds/mp3-home-player/">photograph of me at my desk</a> in 2001. I came up with <a href="../ideas/syscretionary-com/">Syscretionary.com</a> in 2011. I can even tell you exactly how much the <a href="../notes/did-i-earn-the-pound/">wishing well</a> took.</p>
+          <p>I also asked it to read things I'd written. It's quite an interesting exercise asking a computer to write something that sounds like you and then trying to explain why you wouldn't have said it.</p>
+          <h2>How it works</h2>
+          <p>The <a href="../archive/">archive</a> holds the builds, companies and ideas. The <a href="../journey/">journey</a> puts them in context. An idea appearing here doesn't mean I built it.</p>
+          <p>A small program written in JavaScript generates the pages. GitHub Pages serves the HTML, CSS, scripts and images. You can <a href="https://github.com/mttcnnng/mttcnnng.github.io">look through the source on GitHub</a>.</p>
+          <p>If you worked on any of these projects with me and remember things differently, <a href="../contact/">I'd be interested to hear from you</a>.</p>
+        </div>
+      </article>`;
 }
 
 export function renderNotFound() {

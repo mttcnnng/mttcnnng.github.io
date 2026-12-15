@@ -14,13 +14,12 @@ const sitemap = read("sitemap.xml");
 const failures = [];
 
 const selectedWork = [
-  "builds/harkster", "builds/systematic-trading-strategy",
-  "builds/equity-research-platform-for-hedge-funds", "startups/hedgd-limited",
-  "builds/mp3-home-player", "builds/car-motorcycle-manager",
+  "builds/harkster", "startups/hedgd-limited", "builds/systematic-trading-strategy",
+  "builds/equity-research-platform-for-hedge-funds", "builds/order-chat", "builds/mp3-home-player",
 ];
 const selectedWorkNames = [
-  "Harkster", "Systematic Trading Strategy", "Equity Research Platform",
-  "HEDGD", "MP3 Home Player", "Car &amp; Motorcycle Manager",
+  "Harkster", "HEDGD", "Systematic Trading Strategy", "Equity Research Platform",
+  "Order Chat", "MP3 Home Player",
 ];
 const selectedIdeas = ["ideas/api-of-you", "ideas/postbox", "ideas/non-slip-burger-buns"];
 const section = (html, id) => html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?<\\/section>`))?.[0] ?? "";
@@ -58,14 +57,14 @@ if (!home.includes('id="startups" data-content-id="startups/hedgd-limited"')) fa
 if (home.includes("world-map.svg") || home.includes('class="global-footprint"')) failures.push("Home still contains the global map");
 const headline = home.match(/<h1 id="page-title">([\s\S]+?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "").trim();
 if (headline !== "I've been building things with software since 1996." || home.includes('class="hero-signals"')) failures.push("Home hero positioning has regressed");
-if (!home.includes("I still like writing the code.") || !home.includes("31 offices in 18 countries") || home.includes("Career evidence")) failures.push("Home lost its first-person introduction");
+if (home.includes("I still like writing the code.") || !home.includes("run trading technology across 31 offices in 18 countries.") || home.includes("Career evidence")) failures.push("Home lost its first-person introduction");
 const story = home.indexOf('class="home-v2-section home-v2-story"');
-if (story < home.indexOf('id="latest-build"') || story > home.indexOf('id="builds"')
+if (home.indexOf('id="latest-build"') > home.indexOf('id="builds"') || story < home.indexOf('id="builds"') || story > home.indexOf('id="ideas"')
   || !home.includes('src="assets/img/builds/mp3-home-player-photo.jpg"') || !home.includes('href="notes/30-years-of-building-software/"')) {
-  failures.push("Home must feature the original university project and the 30-year Note before selected work");
+  failures.push("Home must feature the original university project and the 30-year Note between selected work and ideas");
 }
 if (!section(home, "ideas").includes('class="home-v2-ideas"') || section(home, "ideas").includes('class="home-v2-list"')) failures.push("Selected ideas lost their editorial text-block treatment");
-if (!journey.includes("31 offices in 18 countries") || !journey.includes("budgets of over $25 million")) failures.push("Journey lost career-wide leadership figures");
+if (!journey.includes("run trading technology across 31 offices in 18 countries") || !journey.includes("budgets of over $25 million")) failures.push("Journey lost career-wide leadership figures");
 if (!home.includes('href="workbench/"') || !home.includes('href="archive/"') || !home.includes('href="contact/"')) failures.push("Home editorial routes are missing");
 
 const journeyIds = new Set([...journey.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));

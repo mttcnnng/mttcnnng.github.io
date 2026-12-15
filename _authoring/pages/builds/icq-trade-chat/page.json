@@ -8,20 +8,20 @@
   "title": "ICQ Trade Chat",
   "listing": {
     "title": "ICQ Trade Chat",
-    "summary": "Ticker-specific research chat and broadcast alerts.",
+    "summary": "Stock-specific chat rooms for research and trade ideas at Marble Bar.",
     "dateLabel": "2006"
   },
   "head": {
-    "description": "ICQ Trade Chat build: ticker-specific research chat and broadcast alert tool for trading desk communication.",
+    "description": "At Marble Bar I used an ICQ server to give each stock its own chat room. Traders and analysts could follow the research and discuss the trade.",
     "canonical": "https://mttcnnng.com/builds/icq-trade-chat/",
     "ogTitle": "ICQ Trade Chat | Matt",
-    "ogDescription": "ICQ Trade Chat build: ticker-specific research chat and broadcast alert tool for trading desk communication.",
+    "ogDescription": "At Marble Bar I used an ICQ server to give each stock its own chat room. Traders and analysts could follow the research and discuss the trade.",
     "ogUrl": "https://mttcnnng.com/builds/icq-trade-chat/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/icq-trade-chat-playful.png",
     "ogImageAlt": "ICQ Trade Chat preview image",
     "twitterCard": "summary_large_image",
     "twitterTitle": "ICQ Trade Chat | Matt",
-    "twitterDescription": "ICQ Trade Chat build: ticker-specific research chat and broadcast alert tool for trading desk communication.",
+    "twitterDescription": "At Marble Bar I used an ICQ server to give each stock its own chat room. Traders and analysts could follow the research and discuss the trade.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/icq-trade-chat-playful.png",
     "title": "ICQ Trade Chat | Matt"
   },

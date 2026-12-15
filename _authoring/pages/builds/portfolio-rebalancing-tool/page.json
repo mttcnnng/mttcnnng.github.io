@@ -8,20 +8,20 @@
   "title": "Portfolio Rebalancing Tool",
   "listing": {
     "title": "Portfolio Rebalancing Tool",
-    "summary": "Portfolio flow rebalancing and order generation.",
+    "summary": "Calculating orders across funds, books and strategies when investors put money in or took it out.",
     "dateLabel": "2007"
   },
   "head": {
-    "description": "Portfolio Rebalancing Tool build: portfolio flow rebalancing and order generation tool for investment workflow automation.",
+    "description": "When money came into a fund, what did we need to buy? I wrote a rebalancing tool to calculate the orders across funds, books and strategies.",
     "canonical": "https://mttcnnng.com/builds/portfolio-rebalancing-tool/",
     "ogTitle": "Portfolio Rebalancing Tool | Matt",
-    "ogDescription": "Portfolio Rebalancing Tool build: portfolio flow rebalancing and order generation tool for investment workflow automation.",
+    "ogDescription": "When money came into a fund, what did we need to buy? I wrote a rebalancing tool to calculate the orders across funds, books and strategies.",
     "ogUrl": "https://mttcnnng.com/builds/portfolio-rebalancing-tool/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/portfolio-rebalancing-tool-playful.png",
     "ogImageAlt": "Portfolio Rebalancing Tool preview image",
     "twitterCard": "summary_large_image",
     "twitterTitle": "Portfolio Rebalancing Tool | Matt",
-    "twitterDescription": "Portfolio Rebalancing Tool build: portfolio flow rebalancing and order generation tool for investment workflow automation.",
+    "twitterDescription": "When money came into a fund, what did we need to buy? I wrote a rebalancing tool to calculate the orders across funds, books and strategies.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/portfolio-rebalancing-tool-playful.png",
     "title": "Portfolio Rebalancing Tool | Matt"
   },

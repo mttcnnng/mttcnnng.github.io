@@ -8,22 +8,22 @@
   "title": "BetSweeper",
   "listing": {
     "title": "BetSweeper",
-    "summary": "Betting exchange aggregation and automated bet placement.",
+    "summary": "Comparing prices for the same event across betting exchanges.",
     "dateLabel": "2002"
   },
   "head": {
-    "description": "BetSweeper build: betting exchange aggregation and automated bet placement platform for comparing markets and executing strategies.",
+    "description": "I built BetSweeper to compare prices across betting exchanges. First I had to work out whether two exchanges were offering the same bet.",
     "canonical": "https://mttcnnng.com/builds/betsweeper/",
-    "ogTitle": "BetSweeper | Matt",
-    "ogDescription": "BetSweeper build: betting exchange aggregation and automated bet placement platform for comparing markets and executing strategies.",
+    "ogTitle": "Comparing odds with BetSweeper | Matt",
+    "ogDescription": "I built BetSweeper to compare prices across betting exchanges. First I had to work out whether two exchanges were offering the same bet.",
     "ogUrl": "https://mttcnnng.com/builds/betsweeper/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/betsweeper-playful.png",
     "ogImageAlt": "BetSweeper preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "BetSweeper | Matt",
-    "twitterDescription": "BetSweeper build: betting exchange aggregation and automated bet placement platform for comparing markets and executing strategies.",
+    "twitterTitle": "Comparing odds with BetSweeper | Matt",
+    "twitterDescription": "I built BetSweeper to compare prices across betting exchanges. First I had to work out whether two exchanges were offering the same bet.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/betsweeper-playful.png",
-    "title": "BetSweeper | Matt"
+    "title": "Comparing odds with BetSweeper | Matt"
   },
   "newline": "crlf",
   "layout": {

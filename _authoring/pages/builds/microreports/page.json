@@ -8,22 +8,22 @@
   "title": "MicroReports",
   "listing": {
     "title": "MicroReports",
-    "summary": "Bite-sized report publishing and knowledge-sharing platform.",
+    "summary": "Short reports published to channels that colleagues could follow and discuss.",
     "dateLabel": "2020"
   },
   "head": {
-    "description": "MicroReports build: bite-sized report publishing and knowledge-sharing platform with channels, templates, notifications and discovery workflows.",
+    "description": "We built MicroReports at HEDGD so colleagues could publish and follow short reports. If you joined on Wednesday, how would you find Monday's?",
     "canonical": "https://mttcnnng.com/builds/microreports/",
-    "ogTitle": "MicroReports | Matt",
-    "ogDescription": "MicroReports build: bite-sized report publishing and knowledge-sharing platform with channels, templates, notifications and discovery workflows.",
+    "ogTitle": "MicroReports for short research updates | Matt",
+    "ogDescription": "We built MicroReports at HEDGD so colleagues could publish and follow short reports. If you joined on Wednesday, how would you find Monday's?",
     "ogUrl": "https://mttcnnng.com/builds/microreports/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/microreports-playful.png",
     "ogImageAlt": "MicroReports preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "MicroReports | Matt",
-    "twitterDescription": "MicroReports build: bite-sized report publishing and knowledge-sharing platform with channels, templates, notifications and discovery workflows.",
+    "twitterTitle": "MicroReports for short research updates | Matt",
+    "twitterDescription": "We built MicroReports at HEDGD so colleagues could publish and follow short reports. If you joined on Wednesday, how would you find Monday's?",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/microreports-playful.png",
-    "title": "MicroReports | Matt"
+    "title": "MicroReports for short research updates | Matt"
   },
   "newline": "crlf",
   "layout": {

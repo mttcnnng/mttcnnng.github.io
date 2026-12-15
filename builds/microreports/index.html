@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="MicroReports build: bite-sized report publishing and knowledge-sharing platform with channels, templates, notifications and discovery workflows.">
+    <meta name="description" content="We built MicroReports at HEDGD so colleagues could publish and follow short reports. If you joined on Wednesday, how would you find Monday's?">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/microreports/">
-    <meta property="og:title" content="MicroReports | Matt Canning">
-    <meta property="og:description" content="MicroReports build: bite-sized report publishing and knowledge-sharing platform with channels, templates, notifications and discovery workflows.">
+    <meta property="og:title" content="MicroReports for short research updates | Matt Canning">
+    <meta property="og:description" content="We built MicroReports at HEDGD so colleagues could publish and follow short reports. If you joined on Wednesday, how would you find Monday's?">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/microreports/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--microreports.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MicroReports | Matt Canning">
-    <meta name="twitter:description" content="MicroReports build: bite-sized report publishing and knowledge-sharing platform with channels, templates, notifications and discovery workflows.">
+    <meta name="twitter:title" content="MicroReports for short research updates | Matt Canning">
+    <meta name="twitter:description" content="We built MicroReports at HEDGD so colleagues could publish and follow short reports. If you joined on Wednesday, how would you find Monday's?">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--microreports.png">
     <meta name="twitter:image:alt" content="MicroReports — Matt Canning / Build · 2020">
-    <title>MicroReports | Matt Canning</title>
+    <title>MicroReports for short research updates | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"MicroReports","url":"https://mttcnnng.com/builds/microreports/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"MicroReports","item":"https://mttcnnng.com/builds/microreports/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">HEDGD Limited</span>
           </div>
           <h1 id="page-title">MicroReports</h1>
-          <p>A knowledge-sharing platform for concise reports, team updates and faster decision-making.</p>
+          <p>If I write a short report every morning, how does a colleague who joins the firm on Wednesday find out about it? And where do they get hold of Monday's?</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A publishing platform with access-controlled channels, reusable templates, follower notifications, timelines, comments and discovery across public and internal channels.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the product experience for publishers and readers, including channel organisation, template-based publishing and user engagement workflows.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture, microservices, RESTful APIs</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Marketing website &middot; single-page application &middot; REST API server</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Kept teams informed with concise reports and made useful knowledge easier to publish, follow, discuss and discover.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Vue.js &middot; Azure Cosmos DB &middot; ASP.NET Core Identity &middot; Azure SignalR Service &middot; Azure Storage &middot; Azure Functions &middot; Azure Front Door &middot; Stripe API &middot; MediatR &middot; ADO.NET</p></article>
+          <article class="content-block"><h2>What I built</h2><p>At HEDGD we built a publishing application for short, regular reports. You could set up a channel, decide who could read it and give the people writing the reports a template to work from.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I built the publishing and reading screens in Vue and the services behind them in C# on Azure. People could find a channel, follow it, receive updates and comment on a report. We supported both internal and public channels.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>Each channel had its own history. A new reader could go back through earlier reports and pick up the discussion, and the author could publish the next one without having to maintain a distribution list.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture, microservices, RESTful APIs</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Marketing website &middot; single-page application &middot; REST API server</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Vue.js &middot; Azure Cosmos DB &middot; ASP.NET Core Identity &middot; Azure SignalR Service &middot; Azure Storage &middot; Azure Functions &middot; Azure Front Door &middot; Stripe API &middot; MediatR &middot; ADO.NET</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -83,6 +90,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

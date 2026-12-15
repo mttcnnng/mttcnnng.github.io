@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Web-Based Order Management System build: multi-asset SaaS OMS with allocation, charge and FIX engines for trading workflows.">
+    <meta name="description" content="I led development of HEDGD's order management system. We used event sourcing to keep track of every change to an order, from entry to execution.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/web-based-order-management-system/">
-    <meta property="og:title" content="Web-Based Order Management System | Matt Canning">
-    <meta property="og:description" content="Web-Based Order Management System build: multi-asset SaaS OMS with allocation, charge and FIX engines for trading workflows.">
+    <meta property="og:title" content="HEDGD order management system for hedge funds | Matt Canning">
+    <meta property="og:description" content="I led development of HEDGD's order management system. We used event sourcing to keep track of every change to an order, from entry to execution.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/web-based-order-management-system/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--web-based-order-management-system.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Web-Based Order Management System | Matt Canning">
-    <meta name="twitter:description" content="Web-Based Order Management System build: multi-asset SaaS OMS with allocation, charge and FIX engines for trading workflows.">
+    <meta name="twitter:title" content="HEDGD order management system for hedge funds | Matt Canning">
+    <meta name="twitter:description" content="I led development of HEDGD's order management system. We used event sourcing to keep track of every change to an order, from entry to execution.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--web-based-order-management-system.png">
     <meta name="twitter:image:alt" content="Web-Based Order Management System — Matt Canning / Build · 2016">
-    <title>Web-Based Order Management System | Matt Canning</title>
+    <title>HEDGD order management system for hedge funds | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Web-Based Order Management System","url":"https://mttcnnng.com/builds/web-based-order-management-system/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"Web-Based Order Management System","item":"https://mttcnnng.com/builds/web-based-order-management-system/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">HEDGD Limited</span>
           </div>
           <h1 id="page-title">Web-Based Order Management System</h1>
-          <p>A multi-asset, SaaS-based order management system delivered through a web platform, first with a Xamarin app for Android and iOS and later with a native iOS app.</p>
+          <p>A portfolio manager might change an order several times before it's filled. Six months later, how do you establish what the trader had been asked to do at a particular point in the day?</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>An OMS with allocation, charge and FIX engines, plus workflow and trading features for multi-asset order management.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Led development of the web platform, native iOS companion experience and backend architecture using C#, ASP.NET and SQL Server with event sourcing and CQRS.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture, CQRS, microservices, distributed systems, RESTful APIs</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Marketing website &middot; single-page application &middot; REST API server &middot; Xamarin app for Android and iOS &middot; later native iOS app</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Supported scalability, resilience and complete audit history for complex order-management workflows.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Azure SQL Database &middot; ASP.NET Core Identity &middot; Azure Storage &middot; Xamarin &middot; T-SQL &middot; ADO.NET &middot; MediatR</p></article>
+          <article class="content-block"><h2>What I built</h2><p>I led development of HEDGD's multi-asset order management system. We built the parts that handled allocations and charges, the FIX connections for electronic trading and the applications people used to enter and manage orders.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>We used event sourcing to record each change to an order and CQRS to separate the code making the changes from the code reading the results. The web application and services ran on Azure, using C#, ASP.NET and SQL Server. Our first mobile app used Xamarin on Android and iOS. We later built a native iOS app.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>We could show somebody the current state of an order and account for how it had got there. We ran the service, including the infrastructure, for the firms using it.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture, CQRS, microservices, distributed systems, RESTful APIs</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Marketing website &middot; single-page application &middot; REST API server &middot; Xamarin app for Android and iOS &middot; later native iOS app</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Azure SQL Database &middot; ASP.NET Core Identity &middot; Azure Storage &middot; Xamarin &middot; T-SQL &middot; ADO.NET &middot; MediatR</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -84,6 +91,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

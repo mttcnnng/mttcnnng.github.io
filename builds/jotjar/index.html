@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="JotJar build: customer feedback and response platform designed for collecting user insight, managing requests and closing product loops.">
+    <meta name="description" content="It's easy to put a feedback form on a website. I built JotJar to help the person at the other end keep track of what happened next.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/jotjar/">
-    <meta property="og:title" content="JotJar | Matt Canning">
-    <meta property="og:description" content="JotJar build: customer feedback and response platform designed for collecting user insight, managing requests and closing product loops.">
+    <meta property="og:title" content="Managing customer feedback with JotJar | Matt Canning">
+    <meta property="og:description" content="It's easy to put a feedback form on a website. I built JotJar to help the person at the other end keep track of what happened next.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/jotjar/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--jotjar.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="JotJar | Matt Canning">
-    <meta name="twitter:description" content="JotJar build: customer feedback and response platform designed for collecting user insight, managing requests and closing product loops.">
+    <meta name="twitter:title" content="Managing customer feedback with JotJar | Matt Canning">
+    <meta name="twitter:description" content="It's easy to put a feedback form on a website. I built JotJar to help the person at the other end keep track of what happened next.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--jotjar.png">
     <meta name="twitter:image:alt" content="JotJar — Matt Canning / Build · 2023">
-    <title>JotJar | Matt Canning</title>
+    <title>Managing customer feedback with JotJar | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"JotJar","url":"https://mttcnnng.com/builds/jotjar/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"JotJar","item":"https://mttcnnng.com/builds/jotjar/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,22 +60,24 @@
             <span class="project-company">JotJar Inc</span>
           </div>
           <h1 id="page-title">JotJar</h1>
-          <p>A .NET and Vue application for collecting, managing and responding to customer feedback through configurable public-facing forms.</p>
+          <p>There's usually a box on a website where I can tell somebody what I think of their product. I'm quite interested in what happens at the other end of it.</p>
           <div class="button-row" aria-label="Project links">
-            <a class="button" href="https://github.com/mttcnnng/jotjar" rel="noopener noreferrer">View GitHub</a>
+            <a class="button" href="https://github.com/mttcnnng/jotjar" rel="noopener noreferrer">View on GitHub</a>
           </div>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A feedback platform that centralised public-form submissions, organised customer comments and supported response workflows from one place.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the .NET and Vue application, including configurable forms and follow-up workflows for managing submitted feedback.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture, RESTful APIs</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Marketing website &middot; single-page application &middot; REST API server</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Helped organisations streamline follow-up and turn customer comments into actionable insights.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Vue.js &middot; Tailwind CSS &middot; Azure Cosmos DB &middot; ASP.NET Core Identity &middot; Azure SignalR Service &middot; Azure Storage &middot; Stripe API &middot; Azure Front Door &middot; MediatR</p></article>
+          <article class="content-block"><h2>What I built</h2><p>I built JotJar so a business could set up its own forms, collect the replies in one place and respond to the people who'd taken the trouble to write.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I wrote the forms and the screens for handling feedback in Vue, with an ASP.NET Core API behind them. The questions could change from one form to the next. The team dealing with the answers could use the same application throughout.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>The team could see what people had said across all the forms and follow up individual comments. If I fill in one of those forms, the reply is probably the best indication I get that anybody has read it.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture, RESTful APIs</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Marketing website &middot; single-page application &middot; REST API server</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Vue.js &middot; Tailwind CSS &middot; Azure Cosmos DB &middot; ASP.NET Core Identity &middot; Azure SignalR Service &middot; Azure Storage &middot; Stripe API &middot; Azure Front Door &middot; MediatR</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -86,6 +93,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

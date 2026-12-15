@@ -8,22 +8,22 @@
   "title": "DB2Email",
   "listing": {
     "title": "DB2Email",
-    "summary": "Scheduled SQL-to-HTML-email reporting service.",
+    "summary": "Scheduling SQL queries and sending the results of more than 50 reports by email.",
     "dateLabel": "2009"
   },
   "head": {
-    "description": "DB2Email build: scheduled SQL-to-HTML email reporting service for database-driven operational updates and automated distribution.",
+    "description": "At BTG Pactual I wrote a Windows service to run SQL queries against Oracle, format the results and send more than 50 reports by email.",
     "canonical": "https://mttcnnng.com/builds/db2email/",
-    "ogTitle": "DB2Email | Matt",
-    "ogDescription": "DB2Email build: scheduled SQL-to-HTML email reporting service for database-driven operational updates and automated distribution.",
+    "ogTitle": "Scheduling SQL reports with DB2Email | Matt",
+    "ogDescription": "At BTG Pactual I wrote a Windows service to run SQL queries against Oracle, format the results and send more than 50 reports by email.",
     "ogUrl": "https://mttcnnng.com/builds/db2email/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/db2email-playful.png",
     "ogImageAlt": "DB2Email preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "DB2Email | Matt",
-    "twitterDescription": "DB2Email build: scheduled SQL-to-HTML email reporting service for database-driven operational updates and automated distribution.",
+    "twitterTitle": "Scheduling SQL reports with DB2Email | Matt",
+    "twitterDescription": "At BTG Pactual I wrote a Windows service to run SQL queries against Oracle, format the results and send more than 50 reports by email.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/db2email-playful.png",
-    "title": "DB2Email | Matt"
+    "title": "Scheduling SQL reports with DB2Email | Matt"
   },
   "newline": "crlf",
   "layout": {

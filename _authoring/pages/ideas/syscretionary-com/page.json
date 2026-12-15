@@ -8,22 +8,22 @@
   "title": "Syscretionary.com",
   "listing": {
     "title": "Syscretionary.com",
-    "summary": "Trading judgement blended with rules-based discipline.",
-    "dateLabel": "Around 2011"
+    "summary": "Choosing when to apply a rules-based trading strategy to an opportunity spotted on a chart.",
+    "dateLabel": "2011"
   },
   "head": {
-    "description": "Around 2011 I wondered whether you could spot an opportunity on a chart and choose when to let a trading model take over. I called the idea Syscretionary.com.",
+    "description": "In 2011 I was trying to work out how much discretion to give a trader who'd spotted an opportunity on a chart. When do the rules take over?",
     "canonical": "https://mttcnnng.com/ideas/syscretionary-com/",
-    "ogTitle": "Syscretionary.com | Matt",
-    "ogDescription": "Around 2011 I wondered whether you could spot an opportunity on a chart and choose when to let a trading model take over. I called the idea Syscretionary.com.",
+    "ogTitle": "Syscretionary.com and trading rules | Matt",
+    "ogDescription": "In 2011 I was trying to work out how much discretion to give a trader who'd spotted an opportunity on a chart. When do the rules take over?",
     "ogUrl": "https://mttcnnng.com/ideas/syscretionary-com/",
     "ogImage": "https://mttcnnng.com/assets/img/ideas/syscretionary-com-playful.png",
     "ogImageAlt": "Syscretionary.com preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Syscretionary.com | Matt",
-    "twitterDescription": "Around 2011 I wondered whether you could spot an opportunity on a chart and choose when to let a trading model take over. I called the idea Syscretionary.com.",
+    "twitterTitle": "Syscretionary.com and trading rules | Matt",
+    "twitterDescription": "In 2011 I was trying to work out how much discretion to give a trader who'd spotted an opportunity on a chart. When do the rules take over?",
     "twitterImage": "https://mttcnnng.com/assets/img/ideas/syscretionary-com-playful.png",
-    "title": "Syscretionary.com | Matt"
+    "title": "Syscretionary.com and trading rules | Matt"
   },
   "newline": "crlf",
   "layout": {
@@ -34,7 +34,7 @@
     "suffix": "\r\n  </body>\r\n</html>\r\n"
   },
   "archive": {
-    "dateLabel": "Around 2011",
+    "dateLabel": "2011",
     "sortYear": 2011
   }
 }

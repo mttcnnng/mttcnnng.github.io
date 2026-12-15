@@ -8,20 +8,20 @@
   "title": "Car & Motorcycle Manager",
   "listing": {
     "title": "Car & Motorcycle Manager",
-    "summary": "Vehicle maintenance records for personal collections.",
+    "summary": "My first Visual Basic application kept track of servicing, repairs and receipts.",
     "dateLabel": "1996"
   },
   "head": {
-    "description": "Car &amp; Motorcycle Manager build: desktop application for personal vehicle maintenance records, history and collection management.",
+    "description": "My first Visual Basic application kept track of car and motorbike servicing, repairs and receipts. I wrote it in 1996.",
     "canonical": "https://mttcnnng.com/builds/car-motorcycle-manager/",
     "ogTitle": "Car &amp; Motorcycle Manager | Matt",
-    "ogDescription": "Car &amp; Motorcycle Manager build: desktop application for personal vehicle maintenance records, history and collection management.",
+    "ogDescription": "My first Visual Basic application kept track of car and motorbike servicing, repairs and receipts. I wrote it in 1996.",
     "ogUrl": "https://mttcnnng.com/builds/car-motorcycle-manager/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/car-motorcycle-manager-playful.png",
     "ogImageAlt": "Car &amp; Motorcycle Manager preview image",
     "twitterCard": "summary_large_image",
     "twitterTitle": "Car &amp; Motorcycle Manager | Matt",
-    "twitterDescription": "Car &amp; Motorcycle Manager build: desktop application for personal vehicle maintenance records, history and collection management.",
+    "twitterDescription": "My first Visual Basic application kept track of car and motorbike servicing, repairs and receipts. I wrote it in 1996.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/car-motorcycle-manager-playful.png",
     "title": "Car &amp; Motorcycle Manager | Matt"
   },

@@ -8,22 +8,22 @@
   "title": "JotJar",
   "listing": {
     "title": "JotJar",
-    "summary": "Customer feedback and response platform.",
+    "summary": "Collecting customer feedback through web forms and following up on it.",
     "dateLabel": "2023"
   },
   "head": {
-    "description": "JotJar build: customer feedback and response platform designed for collecting user insight, managing requests and closing product loops.",
+    "description": "It's easy to put a feedback form on a website. I built JotJar to help the person at the other end keep track of what happened next.",
     "canonical": "https://mttcnnng.com/builds/jotjar/",
-    "ogTitle": "JotJar | Matt",
-    "ogDescription": "JotJar build: customer feedback and response platform designed for collecting user insight, managing requests and closing product loops.",
+    "ogTitle": "Managing customer feedback with JotJar | Matt",
+    "ogDescription": "It's easy to put a feedback form on a website. I built JotJar to help the person at the other end keep track of what happened next.",
     "ogUrl": "https://mttcnnng.com/builds/jotjar/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/jotjar-playful.png",
     "ogImageAlt": "JotJar preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "JotJar | Matt",
-    "twitterDescription": "JotJar build: customer feedback and response platform designed for collecting user insight, managing requests and closing product loops.",
+    "twitterTitle": "Managing customer feedback with JotJar | Matt",
+    "twitterDescription": "It's easy to put a feedback form on a website. I built JotJar to help the person at the other end keep track of what happened next.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/jotjar-playful.png",
-    "title": "JotJar | Matt"
+    "title": "Managing customer feedback with JotJar | Matt"
   },
   "newline": "crlf",
   "layout": {

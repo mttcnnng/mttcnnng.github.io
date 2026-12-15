@@ -12,18 +12,18 @@
     "dateLabel": "2023"
   },
   "head": {
-    "description": "How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.",
+    "description": "I built the Harkster Kernel to make research in emails and PDFs available to AI assistants. Here's why we run it inside each firm's own environment.",
     "canonical": "https://mttcnnng.com/builds/harkster/",
-    "ogTitle": "Harkster | Matt",
-    "ogDescription": "How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.",
+    "ogTitle": "Harkster, AI tools for investment research | Matt",
+    "ogDescription": "I built the Harkster Kernel to make research in emails and PDFs available to AI assistants. Here's why we run it inside each firm's own environment.",
     "ogUrl": "https://mttcnnng.com/builds/harkster/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/harkster-playful.png",
     "ogImageAlt": "Harkster preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Harkster | Matt",
-    "twitterDescription": "How we built Harkster, the research platform, and why we now help investment firms run the Harkster Kernel in their own environment.",
+    "twitterTitle": "Harkster, AI tools for investment research | Matt",
+    "twitterDescription": "I built the Harkster Kernel to make research in emails and PDFs available to AI assistants. Here's why we run it inside each firm's own environment.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/harkster-playful.png",
-    "title": "Harkster | Matt"
+    "title": "Harkster, AI tools for investment research | Matt"
   },
   "newline": "crlf",
   "layout": {

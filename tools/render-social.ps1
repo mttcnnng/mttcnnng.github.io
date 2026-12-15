@@ -91,7 +91,7 @@ function Write-Card([string]$path, [string]$title, [string]$subtitle) {
 }
 
 $files = @('index.html','404.html')
-foreach ($directory in 'builds','ideas','startups','archive','notes','journey','contact','workbench','domains-for-sale') {
+foreach ($directory in 'builds','ideas','startups','archive','notes','journey','contact','workbench','domains-for-sale','about-this-site') {
   $files += (Get-ChildItem -LiteralPath (Join-Path $root $directory) -Filter index.html -File -Recurse).FullName
 }
 

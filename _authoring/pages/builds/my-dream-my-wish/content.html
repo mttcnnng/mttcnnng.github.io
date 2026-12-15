@@ -9,8 +9,8 @@
       <div class="editorial-detail__body">
         <section class="editorial-detail__section" aria-labelledby="wish-origin">
           <h2 id="wish-origin">The smallest possible brief</h2>
-          <p>I gave myself a deliberately small challenge: build something stupidly simple that could earn £1. It would force me to learn the bits around the software—payments, marketing, trust and why somebody would actually pay.</p>
-          <p>It became a wishing well on the internet. The idea was simple. Making everything around that pound work properly took rather more effort.</p>
+          <p>I wanted to build something stupidly simple that somebody would pay me a pound for. I'd have to put it in front of them, persuade them to part with the pound and find out what was involved in taking the payment.</p>
+          <p>Somewhere along the way I decided to sell a coin. You'd only need it for long enough to make a wish.</p>
         </section>
 
         <figure class="editorial-detail__figure">
@@ -20,20 +20,20 @@
 
         <section class="editorial-detail__section" aria-labelledby="wish-experience">
           <h2 id="wish-experience">Making a webpage feel like a place</h2>
-          <p>The experience begins at an old stone well. You pick up a coin, pause and throw it. The camera follows it over the rim, through the water and down to a quiet resting place. A little movement, sound, light and stillness do most of the work.</p>
-          <p>That pause before the throw matters. Picking up or putting down the coin doesn't spend it; a deliberate throw does. The gesture is forgiving, the coin is assisted into the well, and there is a keyboard route through the same ritual. Sound is optional.</p>
-          <p>I built the scene around original generated artwork, a Three.js coin and a 3D well interior, with custom water, camera movement and audio. The descent is art-directed rather than a physical simulation: the aim is to make the moment feel right.</p>
+          <p>You pick up a coin at the edge of an old stone well. When you throw it, the camera follows it over the rim, through the water and down to the bottom.</p>
+          <p>I wanted you to be able to pick the coin up and put it down again as often as you liked. You only spent it when you threw it. I gave the coin a bit of help on its way into the well. You could also use the keyboard and turn the sound off.</p>
+          <p>I used generated artwork for the scene and built the coin and the inside of the well in Three.js. I worked out how I wanted the camera to follow the coin, what you'd hear and what would happen to the water as the coin went through it.</p>
         </section>
 
         <section class="editorial-detail__section" aria-labelledby="wish-privacy">
           <h2 id="wish-privacy">The wish never enters the system</h2>
-          <p>There is no box to type into. The site never asks for, receives or stores the wish. There is no generated answer and no promise that paying will make anything come true. The product is the moment of making the wish.</p>
-          <p>Afterwards, you can save or share an optional keepsake without revealing what you wished for. The image is made locally in the browser. Gifting follows the same principle: send someone a coin through a private link and leave their wish to them.</p>
+          <p>It occurred to me that if you threw a coin into a real wishing well, nobody would ask you to fill in a form explaining what you'd wished for. I had no reason to ask you either. The software never receives your wish.</p>
+          <p>You could save or share a picture afterwards. The browser made it on your own device. You could also buy somebody else a coin and send them a private link, leaving them to decide what to wish for.</p>
         </section>
 
         <section class="editorial-detail__section" aria-labelledby="wish-payments">
           <h2 id="wish-payments">A pound still needs a proper payment system</h2>
-          <p>Taking a pound still means dealing with failed payments, interrupted sessions, refunds and people coming back for an unused coin. Gifting adds another question: who owns it now?</p>
+          <p>What if you paid for a coin and closed the browser before you'd thrown it? I had to deal with failed payments, interrupted sessions and refunds. Once you could give the coin away I also had to know who owned it.</p>
           <p>Stripe handles checkout, with a Cloudflare Worker and D1 keeping track of payments and coins. A payment must only issue one coin, a gift can only be claimed once, and a refunded unused coin must stop working. If the graphics fail, people still need access to recovery and payment help.</p>
         </section>
 

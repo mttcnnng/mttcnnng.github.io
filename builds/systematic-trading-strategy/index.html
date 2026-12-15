@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Systematic Trading Strategy build: automated multi-asset strategy infrastructure for disciplined signal generation, execution and monitoring.">
+    <meta name="description" content="At BTG Pactual I helped design and backtest a multi-asset trading strategy in Excel, then wrote the C# software to place trades across portfolios.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/systematic-trading-strategy/">
-    <meta property="og:title" content="Systematic Trading Strategy | Matt Canning">
-    <meta property="og:description" content="Systematic Trading Strategy build: automated multi-asset strategy infrastructure for disciplined signal generation, execution and monitoring.">
+    <meta property="og:title" content="Building a systematic trading strategy | Matt Canning">
+    <meta property="og:description" content="At BTG Pactual I helped design and backtest a multi-asset trading strategy in Excel, then wrote the C# software to place trades across portfolios.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/systematic-trading-strategy/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--systematic-trading-strategy.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Systematic Trading Strategy | Matt Canning">
-    <meta name="twitter:description" content="Systematic Trading Strategy build: automated multi-asset strategy infrastructure for disciplined signal generation, execution and monitoring.">
+    <meta name="twitter:title" content="Building a systematic trading strategy | Matt Canning">
+    <meta name="twitter:description" content="At BTG Pactual I helped design and backtest a multi-asset trading strategy in Excel, then wrote the C# software to place trades across portfolios.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--systematic-trading-strategy.png">
     <meta name="twitter:image:alt" content="Systematic Trading Strategy — Matt Canning / Build · 2011">
-    <title>Systematic Trading Strategy | Matt Canning</title>
+    <title>Building a systematic trading strategy | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Systematic Trading Strategy","url":"https://mttcnnng.com/builds/systematic-trading-strategy/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"Systematic Trading Strategy","item":"https://mttcnnng.com/builds/systematic-trading-strategy/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -77,20 +82,20 @@
       <div class="editorial-detail__body">
         <section class="editorial-detail__section" aria-labelledby="strategy-system">
           <h2 id="strategy-system">The strategy and the system</h2>
-          <p>We had a multi-portfolio, multi-asset strategy. After back-testing and approval, the software had to handle execution across portfolios and asset classes.</p>
+          <p>We had a multi-portfolio, multi-asset strategy. The model could identify a number of trades it wanted to make. We still had to decide how those trades would fit together across portfolios and asset classes.</p>
         </section>
         <section class="editorial-detail__section" aria-labelledby="strategy-role">
           <h2 id="strategy-role">My part</h2>
-          <p>I co-designed and back-tested the strategy using Excel, VBA and C#, then designed and delivered the automation infrastructure.</p>
+          <p>I co-designed and back-tested the strategy with colleagues at BTG Pactual. We used Excel, VBA and C#. I also designed and built the automation infrastructure that placed the trades once we'd been through back-testing and approval.</p>
         </section>
         <section class="editorial-detail__section" aria-labelledby="strategy-interest">
           <h2 id="strategy-interest">The interesting bit</h2>
-          <p>I've always enjoyed looking for information edges in data. I worked with a number of very talented people, and we used statistical models to try to find edges we could trade. The part I particularly enjoyed was portfolio construction: turning signals into a portfolio rather than treating each one as an isolated trade.</p>
+          <p>I particularly enjoyed the portfolio construction. Suppose two of the models each come up with a trade. Taken in isolation I might be quite happy with either of them. If I put them both on, how much of the same risk have I taken twice?</p>
         </section>
         <section class="editorial-detail__section" aria-labelledby="strategy-backtesting">
           <h2 id="strategy-backtesting">The hard part</h2>
-          <p>Backtesting a systematic strategy properly takes a huge amount of time. Buying historical data is just the beginning. You have to clean it, get calendars and market holidays right, check the timing of every assumption and keep future information out of earlier points in the test. Otherwise a precise-looking result can give you confidence you haven't earned.</p>
-          <p>To trust a backtest, you need something close to a laboratory that reflects the real trading environment and minimises bias. Finding an apparent edge is relatively easy. Establishing that it genuinely existed at the time is much harder.</p>
+          <p>It's surprisingly easy to write a model that would have made money last year. One of the first questions I'd ask is whether we actually had the information it used on the day it wanted to trade.</p>
+          <p>Buying the historical data was the start of quite a long job. We had to clean it, check the calendars and market holidays and establish when each piece of information was available. Give the model the right figure a day early and you can spend a considerable amount of time investigating a very promising result.</p>
         </section>
         <section class="editorial-detail__section" aria-labelledby="strategy-outcome">
           <h2 id="strategy-outcome">What happened</h2>
@@ -107,8 +112,8 @@
         </section>
         <section class="editorial-detail__section" aria-labelledby="strategy-looking-back">
           <h2 id="strategy-looking-back">Looking back</h2>
-          <p>We put a lot of effort into the strategy and portfolio. I was disappointed when it stopped after the portfolio manager left, but I respected that it was a business decision by the hedge fund.</p>
-          <p>I had the chance to help design, build and trade a systematic model with real AUM and meaningful size behind it. I embraced it. It was one of the best coding experiences I've had.</p>
+          <p>I was disappointed when we stopped. We'd put a great deal of work into the model and the portfolio. I understood why the fund took the decision.</p>
+          <p>I was interested in trading long before I worked on this. I got to help design a strategy, write the software and see it trade with the fund's money. It's still one of the things I've most enjoyed working on.</p>
         </section>
       </div>
       <aside class="read-on" aria-label="Further reading">
@@ -125,6 +130,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="TradeManager build: enterprise trade capture, electronic trading and workflow solution for hedge fund and financial technology teams.">
+    <meta name="description" content="Once a trade had been entered, where did the order go? I worked on trade capture and electronic execution using C++ and FIX.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/trademanager/">
-    <meta property="og:title" content="TradeManager | Matt Canning">
-    <meta property="og:description" content="TradeManager build: enterprise trade capture, electronic trading and workflow solution for hedge fund and financial technology teams.">
+    <meta property="og:title" content="Electronic trading with TradeManager and FIX | Matt Canning">
+    <meta property="og:description" content="Once a trade had been entered, where did the order go? I worked on trade capture and electronic execution using C++ and FIX.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/trademanager/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--trademanager.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="TradeManager | Matt Canning">
-    <meta name="twitter:description" content="TradeManager build: enterprise trade capture, electronic trading and workflow solution for hedge fund and financial technology teams.">
+    <meta name="twitter:title" content="Electronic trading with TradeManager and FIX | Matt Canning">
+    <meta name="twitter:description" content="Once a trade had been entered, where did the order go? I worked on trade capture and electronic execution using C++ and FIX.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--trademanager.png">
     <meta name="twitter:image:alt" content="TradeManager — Matt Canning / Build · 2004">
-    <title>TradeManager | Matt Canning</title>
+    <title>Electronic trading with TradeManager and FIX | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"TradeManager","url":"https://mttcnnng.com/builds/trademanager/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"TradeManager","item":"https://mttcnnng.com/builds/trademanager/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">Beauchamp Financial Technology</span>
           </div>
           <h1 id="page-title">TradeManager</h1>
-          <p>A C++ enterprise trading solution for large financial clients.</p>
+          <p>I'd spent some time writing the screens people used to enter trades. By 2004 I was working on what happened after they'd filled in the boxes.</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>An enterprise trading solution supporting rapid trade capture, electronic trading and end-to-end workflow management.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the solution in C++ with support for electronic trading protocols including FIX.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Supported large financial clients with fast trade capture and workflow management across the trade lifecycle.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C++ &middot; Borland Visual Component Library (VCL) &middot; Oracle Database &middot; FIX protocol &middot; SQLite</p></article>
+          <article class="content-block"><h2>What I built</h2><p>At Beauchamp I worked on TradeManager, a desktop application that large financial institutions used to capture trades and manage orders through to execution.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I wrote the software in C++ using Borland's Visual Component Library and Oracle. Part of my work involved FIX, the messaging protocol we used to send orders electronically and receive information about their execution.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>The person entering an order could follow it through the trading process. Sending an order and finding out what had actually traded were two quite separate events.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C++ &middot; Borland Visual Component Library (VCL) &middot; Oracle Database &middot; FIX protocol &middot; SQLite</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -83,6 +90,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

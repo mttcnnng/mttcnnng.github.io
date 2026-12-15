@@ -8,19 +8,21 @@
             <span class="project-company">HEDGD Limited</span>
           </div>
           <h1 id="page-title">Web-Based Order Management System</h1>
-          <p>A multi-asset, SaaS-based order management system delivered through a web platform, first with a Xamarin app for Android and iOS and later with a native iOS app.</p>
+          <p>A portfolio manager might change an order several times before it's filled. Six months later, how do you establish what the trader had been asked to do at a particular point in the day?</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>An OMS with allocation, charge and FIX engines, plus workflow and trading features for multi-asset order management.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Led development of the web platform, native iOS companion experience and backend architecture using C#, ASP.NET and SQL Server with event sourcing and CQRS.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture, CQRS, microservices, distributed systems, RESTful APIs</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Marketing website &middot; single-page application &middot; REST API server &middot; Xamarin app for Android and iOS &middot; later native iOS app</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Supported scalability, resilience and complete audit history for complex order-management workflows.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Azure SQL Database &middot; ASP.NET Core Identity &middot; Azure Storage &middot; Xamarin &middot; T-SQL &middot; ADO.NET &middot; MediatR</p></article>
+          <article class="content-block"><h2>What I built</h2><p>I led development of HEDGD's multi-asset order management system. We built the parts that handled allocations and charges, the FIX connections for electronic trading and the applications people used to enter and manage orders.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>We used event sourcing to record each change to an order and CQRS to separate the code making the changes from the code reading the results. The web application and services ran on Azure, using C#, ASP.NET and SQL Server. Our first mobile app used Xamarin on Android and iOS. We later built a native iOS app.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>We could show somebody the current state of an order and account for how it had got there. We ran the service, including the infrastructure, for the firms using it.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture, CQRS, microservices, distributed systems, RESTful APIs</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Marketing website &middot; single-page application &middot; REST API server &middot; Xamarin app for Android and iOS &middot; later native iOS app</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Azure SQL Database &middot; ASP.NET Core Identity &middot; Azure Storage &middot; Xamarin &middot; T-SQL &middot; ADO.NET &middot; MediatR</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">

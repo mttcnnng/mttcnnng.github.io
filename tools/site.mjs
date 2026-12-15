@@ -253,7 +253,7 @@ function loadPages() {
     if (privateMarker.test(html)) fail(`${id}: private editorial marker found in public output`);
     pages.push({ page, html });
   }
-  const gateB = loadGateB(pages);
+  const gateB = loadGateB(pages, locations);
   for (const result of gateB.pages) {
     if (outputs.has(result.page.output) || ids.has(result.page.id)) fail(`${result.page.id}: duplicate generated route`);
     if (privateMarker.test(result.html)) fail(`${result.page.id}: private editorial marker found in public output`);

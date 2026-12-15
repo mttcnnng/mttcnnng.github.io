@@ -6,9 +6,9 @@ export function journeyLocations(source) {
     const number = chapter.match(/class="journey-chapter__number">Chapter (\d+)/)?.[1];
     const title = chapter.match(/<h2 id="chapter-[^"]+-title">([^<]+)<\/h2>/)?.[1];
     if (!title || !number) throw new Error("Missing Journey chapter title or number");
-    for (const [, fragment, id] of chapter.matchAll(/\bid="(entry-[^"]+)"\s+data-entry-id="([^"]+)"/g)) {
+    for (const [, fragment, id, topics] of chapter.matchAll(/\bid="(entry-[^"]+)"\s+data-entry-id="([^"]+)"[^>]*?data-themes="([^"]+)"/g)) {
       if (locations.has(id)) throw new Error(`Duplicate Journey entry for ${id}`);
-      locations.set(id, { fragment, number, title });
+      locations.set(id, { fragment, number, title, topics });
     }
   }
   return locations;
@@ -16,6 +16,21 @@ export function journeyLocations(source) {
 
 // Original two-colour spot illustrations, printed over the same disc as the portrait.
 const illustrations = {
+  "builds/order-chat": `
+    <g stroke="currentColor" stroke-width="6" stroke-linejoin="round">
+      <path d="M12 40h145v90H68l-33 27v-27H12z" fill="var(--color-bg)"/>
+      <path d="M30 62h86M30 81h65M30 100h28"/>
+      <path d="M87 91h122v72h-21v26l-34-26H87z" fill="currentColor"/>
+      <path d="M128 128l14 14 28-32" fill="none" stroke="var(--color-bg)" stroke-width="9"/>
+    </g>`,
+  "builds/equity-research-platform-for-hedge-funds": `
+    <g transform="rotate(-9 110 110)" stroke="currentColor" stroke-width="6">
+      <path d="M42 24h130v155H42z" fill="var(--color-bg)"/>
+      <path d="M58 44h59m-59 16h98M58 80h33m-33 15h33m-33 15h33m-33 15h24"/>
+      <path d="M69 85h132v106H69z" fill="currentColor"/>
+      <path stroke="var(--color-bg)" d="M87 168v-27m21 27v-38m20 38v-27m20 27v-48m20 48v-33" stroke-width="11"/>
+      <path stroke="var(--color-accent)" d="M87 121l21-11 20 8 20-17 20 9 16-12" fill="none"/>
+    </g>`,
   "builds/mp3-home-player": `
     <g transform="rotate(-13 110 110)">
       <rect x="8" y="67" width="192" height="97" rx="6" fill="currentColor"/>
@@ -122,6 +137,9 @@ export function renderProject(page, html, location) {
     html = html.replace('<header class="editorial-detail__hero">', marker =>
       marker + featureHeader(page.id).replaceAll("\n", newline));
     html = featureIndex(html, newline);
+  } else if (Object.hasOwn(illustrations, page.id)) {
+    html = html.replace(/\r?\n        <div class="project-icon project-icon--large".*?<\/div>/,
+      () => featureHeader(page.id).replaceAll("\n", newline));
   }
   return html.replace(/(<figure\b[^>]*>\s*)(<img\b[^>]*?src="([^"]+)"[^>]*>)/g,
     (_, prefix, image, src) => `${prefix}<a class="plate-link" href="${src}">${image}</a>`);

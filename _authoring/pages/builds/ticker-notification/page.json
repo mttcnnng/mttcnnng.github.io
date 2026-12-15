@@ -8,22 +8,22 @@
   "title": "Ticker Notification",
   "listing": {
     "title": "Ticker Notification",
-    "summary": "Configurable ticker-channel notification app.",
+    "summary": "Desktop tickers for stop losses, profit targets, broker recommendations and order confirmations.",
     "dateLabel": "2006"
   },
   "head": {
-    "description": "Ticker Notification build: configurable ticker-channel notification app for market updates, research messages and workflow alerts.",
+    "description": "At Marble Bar I built desktop tickers for stop losses, profit targets and broker recommendations. Keeping a place on a fund manager's screen was the test.",
     "canonical": "https://mttcnnng.com/builds/ticker-notification/",
-    "ogTitle": "Ticker Notification | Matt",
-    "ogDescription": "Ticker Notification build: configurable ticker-channel notification app for market updates, research messages and workflow alerts.",
+    "ogTitle": "Desktop alerts for portfolio managers | Matt",
+    "ogDescription": "At Marble Bar I built desktop tickers for stop losses, profit targets and broker recommendations. Keeping a place on a fund manager's screen was the test.",
     "ogUrl": "https://mttcnnng.com/builds/ticker-notification/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/ticker-notification-playful.png",
     "ogImageAlt": "Ticker Notification preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Ticker Notification | Matt",
-    "twitterDescription": "Ticker Notification build: configurable ticker-channel notification app for market updates, research messages and workflow alerts.",
+    "twitterTitle": "Desktop alerts for portfolio managers | Matt",
+    "twitterDescription": "At Marble Bar I built desktop tickers for stop losses, profit targets and broker recommendations. Keeping a place on a fund manager's screen was the test.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/ticker-notification-playful.png",
-    "title": "Ticker Notification | Matt"
+    "title": "Desktop alerts for portfolio managers | Matt"
   },
   "newline": "crlf",
   "layout": {

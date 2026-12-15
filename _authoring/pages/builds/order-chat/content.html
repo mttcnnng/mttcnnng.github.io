@@ -8,19 +8,21 @@
             <span class="project-company">HEDGD Limited</span>
           </div>
           <h1 id="page-title">Order Chat</h1>
-          <p>A dedicated order-submission chat workflow connecting portfolio managers with the internal execution team.</p>
+          <p>A portfolio manager sends a message asking a trader to buy some shares. A few minutes later another trader sees it. How does either of them know who's dealing with the order?</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A C#, ASP.NET and Vue application where orders moved from portfolio-manager chat into a Kanban-style execution process with ownership, progress and execution-status updates.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the application workflow connecting order submission, trader claiming, execution management and real-time portfolio-manager updates.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Web application and supporting backend services</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Reduced the risk of trading instructions being overlooked inside Bloomberg conversations.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Vue.js &middot; Azure SQL Database &middot; ASP.NET Core Identity &middot; Azure SignalR Service &middot; Azure Storage &middot; Azure Service Bus &middot; T-SQL &middot; ADO.NET &middot; MediatR</p></article>
+          <article class="content-block"><h2>What I built</h2><p>At HEDGD we were interested in the point at which a conversation became an instruction. It was quite easy for an order to get lost in a Bloomberg chat, particularly if the conversation had moved on. We built Order Chat so the instruction had a life of its own once it had been sent.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>The portfolio manager could submit the order in the chat. I put the orders on a board where a trader could take responsibility for one and update it as they worked it. I used Vue and ASP.NET Core, with SignalR to send the changes back to the portfolio manager as they happened.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>The person who placed the order could see who'd picked it up and how much had been executed. The next trader to come along could see it too.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>Clean Architecture</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Web application and supporting backend services</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>Microsoft Azure</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; ASP.NET Core Web API &middot; Razor Pages &middot; Vue.js &middot; Azure SQL Database &middot; ASP.NET Core Identity &middot; Azure SignalR Service &middot; Azure Storage &middot; Azure Service Bus &middot; T-SQL &middot; ADO.NET &middot; MediatR</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">

@@ -8,22 +8,22 @@
   "title": "Order Chat",
   "listing": {
     "title": "Order Chat",
-    "summary": "Chat-driven order workflow for PMs and execution traders.",
+    "summary": "Passing orders from portfolio managers to traders and keeping both up to date on execution.",
     "dateLabel": "2019"
   },
   "head": {
-    "description": "Order Chat build: chat-driven order workflow connecting portfolio managers and execution traders with structured real-time trading instructions.",
+    "description": "A fund manager asks the desk to buy some shares. Which trader has picked up the order? We built Order Chat at HEDGD to keep both sides up to date.",
     "canonical": "https://mttcnnng.com/builds/order-chat/",
-    "ogTitle": "Order Chat | Matt",
-    "ogDescription": "Order Chat build: chat-driven order workflow connecting portfolio managers and execution traders with structured real-time trading instructions.",
+    "ogTitle": "Order Chat for trading desks | Matt",
+    "ogDescription": "A fund manager asks the desk to buy some shares. Which trader has picked up the order? We built Order Chat at HEDGD to keep both sides up to date.",
     "ogUrl": "https://mttcnnng.com/builds/order-chat/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/order-chat-playful.png",
     "ogImageAlt": "Order Chat preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Order Chat | Matt",
-    "twitterDescription": "Order Chat build: chat-driven order workflow connecting portfolio managers and execution traders with structured real-time trading instructions.",
+    "twitterTitle": "Order Chat for trading desks | Matt",
+    "twitterDescription": "A fund manager asks the desk to buy some shares. Which trader has picked up the order? We built Order Chat at HEDGD to keep both sides up to date.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/order-chat-playful.png",
-    "title": "Order Chat | Matt"
+    "title": "Order Chat for trading desks | Matt"
   },
   "newline": "crlf",
   "layout": {

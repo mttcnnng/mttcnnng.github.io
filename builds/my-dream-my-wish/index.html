@@ -6,7 +6,7 @@
     <meta name="description" content="I set out to earn £1 online and built a wishing well. How I handled payments, gift coins and refunds without ever asking what anyone wished for.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/my-dream-my-wish/">
-    <meta property="og:title" content="My Dream, My Wish | Matt Canning">
+    <meta property="og:title" content="My Dream, My Wish, an online wishing well | Matt Canning">
     <meta property="og:description" content="I set out to earn £1 online and built a wishing well. How I handled payments, gift coins and refunds without ever asking what anyone wished for.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/my-dream-my-wish/">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="My Dream, My Wish | Matt Canning">
+    <meta name="twitter:title" content="My Dream, My Wish, an online wishing well | Matt Canning">
     <meta name="twitter:description" content="I set out to earn £1 online and built a wishing well. How I handled payments, gift coins and refunds without ever asking what anyone wished for.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/builds/my-dream-my-wish-launch.png">
     <meta name="twitter:image:alt" content="My Dream, My Wish: a gold coin on a stone wishing well">
-    <title>My Dream, My Wish | Matt Canning</title>
+    <title>My Dream, My Wish, an online wishing well | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"My Dream, My Wish","url":"https://mttcnnng.com/builds/my-dream-my-wish/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"My Dream, My Wish","item":"https://mttcnnng.com/builds/my-dream-my-wish/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -80,8 +85,8 @@
       <div class="editorial-detail__body">
         <section class="editorial-detail__section" aria-labelledby="wish-origin">
           <h2 id="wish-origin">The smallest possible brief</h2>
-          <p>I gave myself a deliberately small challenge: build something stupidly simple that could earn £1. It would force me to learn the bits around the software—payments, marketing, trust and why somebody would actually pay.</p>
-          <p>It became a wishing well on the internet. The idea was simple. Making everything around that pound work properly took rather more effort.</p>
+          <p>I wanted to build something stupidly simple that somebody would pay me a pound for. I'd have to put it in front of them, persuade them to part with the pound and find out what was involved in taking the payment.</p>
+          <p>Somewhere along the way I decided to sell a coin. You'd only need it for long enough to make a wish.</p>
         </section>
 
         <figure class="editorial-detail__figure">
@@ -91,20 +96,20 @@
 
         <section class="editorial-detail__section" aria-labelledby="wish-experience">
           <h2 id="wish-experience">Making a webpage feel like a place</h2>
-          <p>The experience begins at an old stone well. You pick up a coin, pause and throw it. The camera follows it over the rim, through the water and down to a quiet resting place. A little movement, sound, light and stillness do most of the work.</p>
-          <p>That pause before the throw matters. Picking up or putting down the coin doesn't spend it; a deliberate throw does. The gesture is forgiving, the coin is assisted into the well, and there is a keyboard route through the same ritual. Sound is optional.</p>
-          <p>I built the scene around original generated artwork, a Three.js coin and a 3D well interior, with custom water, camera movement and audio. The descent is art-directed rather than a physical simulation: the aim is to make the moment feel right.</p>
+          <p>You pick up a coin at the edge of an old stone well. When you throw it, the camera follows it over the rim, through the water and down to the bottom.</p>
+          <p>I wanted you to be able to pick the coin up and put it down again as often as you liked. You only spent it when you threw it. I gave the coin a bit of help on its way into the well. You could also use the keyboard and turn the sound off.</p>
+          <p>I used generated artwork for the scene and built the coin and the inside of the well in Three.js. I worked out how I wanted the camera to follow the coin, what you'd hear and what would happen to the water as the coin went through it.</p>
         </section>
 
         <section class="editorial-detail__section" aria-labelledby="wish-privacy">
           <h2 id="wish-privacy">The wish never enters the system</h2>
-          <p>There is no box to type into. The site never asks for, receives or stores the wish. There is no generated answer and no promise that paying will make anything come true. The product is the moment of making the wish.</p>
-          <p>Afterwards, you can save or share an optional keepsake without revealing what you wished for. The image is made locally in the browser. Gifting follows the same principle: send someone a coin through a private link and leave their wish to them.</p>
+          <p>It occurred to me that if you threw a coin into a real wishing well, nobody would ask you to fill in a form explaining what you'd wished for. I had no reason to ask you either. The software never receives your wish.</p>
+          <p>You could save or share a picture afterwards. The browser made it on your own device. You could also buy somebody else a coin and send them a private link, leaving them to decide what to wish for.</p>
         </section>
 
         <section class="editorial-detail__section" aria-labelledby="wish-payments">
           <h2 id="wish-payments">A pound still needs a proper payment system</h2>
-          <p>Taking a pound still means dealing with failed payments, interrupted sessions, refunds and people coming back for an unused coin. Gifting adds another question: who owns it now?</p>
+          <p>What if you paid for a coin and closed the browser before you'd thrown it? I had to deal with failed payments, interrupted sessions and refunds. Once you could give the coin away I also had to know who owned it.</p>
           <p>Stripe handles checkout, with a Cloudflare Worker and D1 keeping track of payments and coins. A payment must only issue one coin, a gift can only be claimed once, and a refunded unused coin must stop working. If the graphics fail, people still need access to recovery and payment help.</p>
         </section>
 
@@ -136,6 +141,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

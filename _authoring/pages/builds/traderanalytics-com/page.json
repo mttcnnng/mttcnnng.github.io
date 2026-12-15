@@ -8,22 +8,22 @@
   "title": "TraderAnalytics .com",
   "listing": {
     "title": "TraderAnalytics.com",
-    "summary": "Trading performance analytics for traders and managers.",
+    "summary": "Looking at trading behaviour and profitability using trades already recorded by a firm.",
     "dateLabel": "2007"
   },
   "head": {
-    "description": "TraderAnalytics.com build: trading performance analytics platform for understanding trader behaviour, profitability and management signals.",
+    "description": "You had a good year. Which bits would you like to repeat? I built TraderAnalytics to look at trading behaviour and profitability using a firm's own records.",
     "canonical": "https://mttcnnng.com/builds/traderanalytics-com/",
-    "ogTitle": "TraderAnalytics.com | Matt",
-    "ogDescription": "TraderAnalytics.com build: trading performance analytics platform for understanding trader behaviour, profitability and management signals.",
+    "ogTitle": "Reviewing trades with TraderAnalytics.com | Matt",
+    "ogDescription": "You had a good year. Which bits would you like to repeat? I built TraderAnalytics to look at trading behaviour and profitability using a firm's own records.",
     "ogUrl": "https://mttcnnng.com/builds/traderanalytics-com/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/traderanalytics-com-playful.png",
     "ogImageAlt": "TraderAnalytics.com preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "TraderAnalytics.com | Matt",
-    "twitterDescription": "TraderAnalytics.com build: trading performance analytics platform for understanding trader behaviour, profitability and management signals.",
+    "twitterTitle": "Reviewing trades with TraderAnalytics.com | Matt",
+    "twitterDescription": "You had a good year. Which bits would you like to repeat? I built TraderAnalytics to look at trading behaviour and profitability using a firm's own records.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/traderanalytics-com-playful.png",
-    "title": "TraderAnalytics.com | Matt"
+    "title": "Reviewing trades with TraderAnalytics.com | Matt"
   },
   "newline": "crlf",
   "layout": {

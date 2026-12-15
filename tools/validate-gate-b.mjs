@@ -42,6 +42,14 @@ for (const [category, expected] of Object.entries(categories)) {
   const html = read(file);
   const rows = [...html.matchAll(/<li class="archive-row">\s*<a href="([^"]+)">\s*<span class="archive-row__meta"><span(?: hidden)?>([^<]+)<\/span><span>([^<]+)<\/span>/g)]
     .map((match) => ({ href: `/${match[1].replace(/^(?:\.\.\/)+/, "")}`, date: match[2], type: match[3] }));
+  const index = [...html.matchAll(/class="archive-row__copy" data-search="([^"]+)" data-topics="([^"]+)"/g)];
+  if (index.length !== expected.length || !html.includes('id="archive-topic"')) failures.push(file + ": missing Archive subject or project text");
+  if (category === "all") {
+    const terms = index.map(match => match[1]).join(" ");
+    for (const term of ["c#", "bloomberg", "marble", "pactual", "visual", "basic"]) {
+      if (!terms.includes(term)) failures.push("Archive index is missing " + term);
+    }
+  }
   const hrefs = rows.map((row) => row.href);
   if (hrefs.length !== expected.length || new Set(hrefs).size !== expected.length) failures.push(`${file}: incorrect row count or duplicate route`);
   const expectedPaths = new Set(expected.map((page) => page.path));
@@ -66,10 +74,10 @@ for (const [category, expected] of Object.entries(categories)) {
 }
 
 const syscretionary = records.ideas.find(page => page.id === "ideas/syscretionary-com");
-if (syscretionary?.archive.sortYear !== 2011 || syscretionary.archive.dateLabel !== "Around 2011"
-  || !read("journey/index.html").includes("Around 2011</span></span><strong>Syscretionary.com")
-  || !read(syscretionary.output).includes('class="project-year">Around 2011</p>')) {
-  failures.push("Syscretionary.com must retain its approximate date across the site");
+if (syscretionary?.archive.sortYear !== 2011 || syscretionary.archive.dateLabel !== "2011"
+  || !read("journey/index.html").includes('<time datetime="2011">2011</time></span><strong>Syscretionary.com')
+  || !read(syscretionary.output).includes('class="project-year">2011</p>')) {
+  failures.push("Syscretionary.com must be dated 2011 across the site");
 }
 for (const page of Object.values(records).flat()) {
   const html = read(page.output);
@@ -83,19 +91,46 @@ for (const page of Object.values(records).flat()) {
 
 const editorialOutputs = new Set(Object.values(records).flat().filter((page) => page.rendering === "editorial").map((page) => page.output));
 for (const page of Object.values(records).flat().filter((item) => item.rendering === "legacy")) {
-  if (legacyProseDigest(read(page.output)) !== legacyProseBaseline[page.id]) failures.push(`${page.id}: historical introduction or narrative changed`);
+  if (legacyProseDigest(read(page.output)) !== legacyProseBaseline[page.id]) failures.push(`${page.id}: reviewed introduction or narrative changed`);
 }
 for (const [file, before] of Object.entries(baseline.pages)) {
   if (file === "index.html" || file === "journey/index.html" || editorialOutputs.has(file)) continue;
   const html = read(file);
   const idsNow = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+  const expectedIds = [...before.ids];
   const headingsNow = [...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)]
     .map((match) => ({ level: Number(match[1]), text: plain(match[2]) }));
   const expectedHeadings = file === "ideas/non-slip-burger-buns/index.html"
     ? before.headings.map((heading) => heading.text === "App poster" ? { ...heading, text: "Concept poster" } : heading)
-    : before.headings;
+    : [...before.headings];
+  if (file === "domains-for-sale/index.html") {
+    // The sale list adds a heading per offer and retains both original anchors.
+    expectedIds.push("offer", "offer-title", "enquiry-title");
+    expectedHeadings[0] = { level: 1, text: "Domains for sale" };
+    const domains = [
+      "ChartJunk", "FinTiq", "HaggleWith", "LinkCashier", "MicroReports",
+      "OrbitThis", "OrganizedTrader", "TechnologyManager", "TradeBackbone", "TraderAnalytics",
+    ];
+    for (const name of domains) {
+      expectedHeadings.push({ level: 2, text: plain(name + "<span>.com</span>") });
+      if (!html.includes(`href="https://${name.toLowerCase()}.com"`)
+        || !html.includes(`href="#offer" aria-label="Make an offer for ${name}.com"`)) {
+        failures.push(`${file}: missing domain link or offer for ${name}.com`);
+      }
+    }
+    expectedHeadings.push({ level: 2, text: "Make me an offer" }, { level: 2, text: "Domain enquiry" });
+  }
+  if (file.startsWith("builds/")) {
+    // The outcome now concludes the story, ahead of all four technical fields.
+    const [outcome] = expectedHeadings.splice(6, 1);
+    if (outcome?.text !== "Outcome" || !html.includes('class="project-specs"')
+      || (html.match(/class="content-block content-block--spec"/g) ?? []).length !== 4) {
+      failures.push(file + ": missing original outcome or technical details");
+    }
+    expectedHeadings.splice(3, 0, outcome);
+  }
   const imagesNow = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g)].map((match) => match[1]);
-  if (JSON.stringify(idsNow) !== JSON.stringify(before.ids)) failures.push(`${file}: baseline anchors changed`);
+  if (JSON.stringify(idsNow) !== JSON.stringify(expectedIds)) failures.push(`${file}: unexpected anchors`);
   if (JSON.stringify(headingsNow) !== JSON.stringify(expectedHeadings)) failures.push(`${file}: baseline headings changed`);
   // Retain the two drawings of physical products and all documentary material.
   const imagesExpected = before.images.filter(src => !src.endsWith("-playful.webp")

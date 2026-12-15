@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Ticker Notification build: configurable ticker-channel notification app for market updates, research messages and workflow alerts.">
+    <meta name="description" content="At Marble Bar I built desktop tickers for stop losses, profit targets and broker recommendations. Keeping a place on a fund manager's screen was the test.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/ticker-notification/">
-    <meta property="og:title" content="Ticker Notification | Matt Canning">
-    <meta property="og:description" content="Ticker Notification build: configurable ticker-channel notification app for market updates, research messages and workflow alerts.">
+    <meta property="og:title" content="Desktop alerts for portfolio managers | Matt Canning">
+    <meta property="og:description" content="At Marble Bar I built desktop tickers for stop losses, profit targets and broker recommendations. Keeping a place on a fund manager's screen was the test.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/ticker-notification/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--ticker-notification.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ticker Notification | Matt Canning">
-    <meta name="twitter:description" content="Ticker Notification build: configurable ticker-channel notification app for market updates, research messages and workflow alerts.">
+    <meta name="twitter:title" content="Desktop alerts for portfolio managers | Matt Canning">
+    <meta name="twitter:description" content="At Marble Bar I built desktop tickers for stop losses, profit targets and broker recommendations. Keeping a place on a fund manager's screen was the test.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--ticker-notification.png">
     <meta name="twitter:image:alt" content="Ticker Notification — Matt Canning / Build · 2006">
-    <title>Ticker Notification | Matt Canning</title>
+    <title>Desktop alerts for portfolio managers | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Ticker Notification","url":"https://mttcnnng.com/builds/ticker-notification/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"Ticker Notification","item":"https://mttcnnng.com/builds/ticker-notification/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">Marble Bar Asset Management</span>
           </div>
           <h1 id="page-title">Ticker Notification</h1>
-          <p>A C# .NET Windows Forms desktop application that displayed multiple configurable stock tickers as separate communication channels.</p>
+          <p>Getting a bit of space on a portfolio manager's screen was quite an achievement. Keeping it was probably a better indication of how useful the software was.</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A ticker notification app for broker recommendations, stop-loss alerts, profit-target notifications and order confirmations, with replay, removal and history review.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the desktop application and integrations that let users open related information directly in Bloomberg or another connected application.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Gave front-office users configurable, channel-based notification streams for stock-related activity.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; Microsoft SQL Server &middot; Oracle Database &middot; SQLite &middot; ADO.NET &middot; inter-process communication &middot; Bloomberg market data</p></article>
+          <article class="content-block"><h2>What I built</h2><p>At Marble Bar I wrote a little Windows application that ran several tickers on the desktop. One could tell you a stock had reached a stop loss or profit target. Another might carry broker recommendations or order confirmations.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I wrote the controls in C# and used a separate channel for each stream of information. I connected the ticker to the other applications on the desktop so you could click on an item and open the relevant information in Bloomberg.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>You could get rid of a message as soon as you'd read it. If you then decided it might have been worth a second look, you could replay it or go back through the history.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; Microsoft SQL Server &middot; Oracle Database &middot; SQLite &middot; ADO.NET &middot; inter-process communication &middot; Bloomberg market data</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -83,6 +90,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Fund Risk Management and Hedging Calculator build: Excel-based fund risk and hedging tool for portfolio exposure analysis.">
+    <meta name="description" content="Several fund managers can take much the same risk. I built an Excel calculator to work out how much we needed to buy or sell to hedge the fund.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/fund-risk-management-and-hedging-calculator/">
-    <meta property="og:title" content="Fund Risk Management and Hedging Calculator">
-    <meta property="og:description" content="Fund Risk Management and Hedging Calculator build: Excel-based fund risk and hedging tool for portfolio exposure analysis.">
+    <meta property="og:title" content="Fund risk and hedging calculator in Excel | Matt Canning">
+    <meta property="og:description" content="Several fund managers can take much the same risk. I built an Excel calculator to work out how much we needed to buy or sell to hedge the fund.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/fund-risk-management-and-hedging-calculator/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--fund-risk-management-and-hedging-calculator.png">
@@ -16,11 +16,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Fund Risk Management and Hedging Calculator">
-    <meta name="twitter:description" content="Fund Risk Management and Hedging Calculator build: Excel-based fund risk and hedging tool for portfolio exposure analysis.">
+    <meta name="twitter:title" content="Fund risk and hedging calculator in Excel | Matt Canning">
+    <meta name="twitter:description" content="Several fund managers can take much the same risk. I built an Excel calculator to work out how much we needed to buy or sell to hedge the fund.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--fund-risk-management-and-hedging-calculator.png">
     <meta name="twitter:image:alt" content="Fund Risk Management and Hedging Calculator — Matt Canning / Build · 2008">
-    <title>Fund Risk Management and Hedging Calculator</title>
+    <title>Fund risk and hedging calculator in Excel | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Fund Risk Management and Hedging Calculator","url":"https://mttcnnng.com/builds/fund-risk-management-and-hedging-calculator/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"Fund Risk Management and Hedging Calculator","item":"https://mttcnnng.com/builds/fund-risk-management-and-hedging-calculator/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">Tisbury Capital</span>
           </div>
           <h1 id="page-title">Fund Risk Management and Hedging Calculator</h1>
-          <p>A VBA-based Excel application for calculating hedging requirements across an entire hedge fund portfolio.</p>
+          <p>Several fund managers can have quite different ideas and still end up taking much the same risk. How much of it have you got when you put all their positions together?</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A portfolio hedging calculator that analysed positions by asset, fund and book, measured correlated market exposures and generated offsetting trades.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the Excel/VBA application and implemented proprietary risk-management algorithms for portfolio-level hedging analysis.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>Spreadsheet-based financial model</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Microsoft Excel workbook</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Helped reduce concentration, factor and portfolio-level risk through generated offsetting trades.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">Microsoft Excel &middot; VBA</p></article>
+          <article class="content-block"><h2>What I built</h2><p>I built a hedging calculator for Tisbury Capital. It let us look at positions by asset, book and fund and work out how much exposure we had to movements in the same markets.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I used Excel and VBA to implement the firm's risk calculations. The model took account of the relationships between positions and calculated the trades that would offset the exposures we'd identified.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>We could start with a concentration of risk across the portfolio and get to a set of proposed trades to reduce it. Looking at any one position in isolation would have told us very little about the size of the hedge.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>Spreadsheet-based financial model</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Microsoft Excel workbook</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">Microsoft Excel &middot; VBA</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -83,6 +90,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

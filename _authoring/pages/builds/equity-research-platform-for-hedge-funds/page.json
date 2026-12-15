@@ -8,22 +8,22 @@
   "title": "Equity Research Platform for Hedge Fund",
   "listing": {
     "title": "Equity Research Platform for Hedge Fund",
-    "summary": "Integrated research, portfolio, risk and black-box trading platform.",
+    "summary": "Following a stock idea from an analyst's research through to the position in a hedge fund.",
     "dateLabel": "2005"
   },
   "head": {
-    "description": "Equity Research Platform for Hedge Fund build: integrated research, portfolio, risk and black-box trading platform for hedge fund workflows.",
+    "description": "I built a platform to follow a stock from an analyst's research to a position in the portfolio. What did buying it do to the fund's risk?",
     "canonical": "https://mttcnnng.com/builds/equity-research-platform-for-hedge-funds/",
-    "ogTitle": "Equity Research Platform for Hedge Fund | Matt",
-    "ogDescription": "Equity Research Platform for Hedge Fund build: integrated research, portfolio, risk and black-box trading platform for hedge fund workflows.",
+    "ogTitle": "Equity research software for hedge funds | Matt",
+    "ogDescription": "I built a platform to follow a stock from an analyst's research to a position in the portfolio. What did buying it do to the fund's risk?",
     "ogUrl": "https://mttcnnng.com/builds/equity-research-platform-for-hedge-funds/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/equity-research-platform-for-hedge-funds-playful.png",
     "ogImageAlt": "Equity Research Platform for Hedge Fund preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Equity Research Platform for Hedge Fund | Matt",
-    "twitterDescription": "Equity Research Platform for Hedge Fund build: integrated research, portfolio, risk and black-box trading platform for hedge fund workflows.",
+    "twitterTitle": "Equity research software for hedge funds | Matt",
+    "twitterDescription": "I built a platform to follow a stock from an analyst's research to a position in the portfolio. What did buying it do to the fund's risk?",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/equity-research-platform-for-hedge-funds-playful.png",
-    "title": "Equity Research Platform for Hedge Fund | Matt"
+    "title": "Equity research software for hedge funds | Matt"
   },
   "newline": "crlf",
   "layout": {

@@ -12,18 +12,18 @@
     "dateLabel": "2026"
   },
   "head": {
-    "description": "How the Harkster Kernel led me to AlphaCapture, a free macro research directory and the work I'm doing to track investment ideas back to their sources.",
+    "description": "I'm building AlphaCapture to trace a trade back to the research that prompted it. The first part you can use is a free directory of macro research.",
     "canonical": "https://mttcnnng.com/builds/alphacapture/",
-    "ogTitle": "AlphaCapture | Matt",
-    "ogDescription": "How the Harkster Kernel led me to AlphaCapture, a free macro research directory and the work I'm doing to track investment ideas back to their sources.",
+    "ogTitle": "Tracking trade ideas with AlphaCapture | Matt",
+    "ogDescription": "I'm building AlphaCapture to trace a trade back to the research that prompted it. The first part you can use is a free directory of macro research.",
     "ogUrl": "https://mttcnnng.com/builds/alphacapture/",
     "ogImage": "https://mttcnnng.com/assets/img/social-matt-canning.jpg",
     "ogImageAlt": "Matt Canning — MTTCNNNG",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "AlphaCapture | Matt",
-    "twitterDescription": "How the Harkster Kernel led me to AlphaCapture, a free macro research directory and the work I'm doing to track investment ideas back to their sources.",
+    "twitterTitle": "Tracking trade ideas with AlphaCapture | Matt",
+    "twitterDescription": "I'm building AlphaCapture to trace a trade back to the research that prompted it. The first part you can use is a free directory of macro research.",
     "twitterImage": "https://mttcnnng.com/assets/img/social-matt-canning.jpg",
-    "title": "AlphaCapture | Matt"
+    "title": "Tracking trade ideas with AlphaCapture | Matt"
   },
   "newline": "crlf",
   "layout": {

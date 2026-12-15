@@ -8,22 +8,22 @@
   "title": "Fund Risk Management and Hedging Calculator",
   "listing": {
     "title": "Fund Risk Management and Hedging Calculator",
-    "summary": "Excel hedging calculator for fund-level risk.",
+    "summary": "An Excel model for calculating hedges across a fund's books and positions.",
     "dateLabel": "2008"
   },
   "head": {
-    "description": "Fund Risk Management and Hedging Calculator build: Excel-based fund risk and hedging tool for portfolio exposure analysis.",
+    "description": "Several fund managers can take much the same risk. I built an Excel calculator to work out how much we needed to buy or sell to hedge the fund.",
     "canonical": "https://mttcnnng.com/builds/fund-risk-management-and-hedging-calculator/",
-    "ogTitle": "Fund Risk Management and Hedging Calculator | Matt",
-    "ogDescription": "Fund Risk Management and Hedging Calculator build: Excel-based fund risk and hedging tool for portfolio exposure analysis.",
+    "ogTitle": "Fund risk and hedging calculator in Excel | Matt",
+    "ogDescription": "Several fund managers can take much the same risk. I built an Excel calculator to work out how much we needed to buy or sell to hedge the fund.",
     "ogUrl": "https://mttcnnng.com/builds/fund-risk-management-and-hedging-calculator/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/fund-risk-management-and-hedging-calculator-playful.png",
     "ogImageAlt": "Fund Risk Management and Hedging Calculator preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Fund Risk Management and Hedging Calculator | Matt",
-    "twitterDescription": "Fund Risk Management and Hedging Calculator build: Excel-based fund risk and hedging tool for portfolio exposure analysis.",
+    "twitterTitle": "Fund risk and hedging calculator in Excel | Matt",
+    "twitterDescription": "Several fund managers can take much the same risk. I built an Excel calculator to work out how much we needed to buy or sell to hedge the fund.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/fund-risk-management-and-hedging-calculator-playful.png",
-    "title": "Fund Risk Management and Hedging Calculator | Matt"
+    "title": "Fund risk and hedging calculator in Excel | Matt"
   },
   "newline": "crlf",
   "layout": {

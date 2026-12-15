@@ -8,22 +8,22 @@
   "title": "Web-Based Order Management System",
   "listing": {
     "title": "Web-Based Order Management System",
-    "summary": "Multi-asset SaaS order management system.",
+    "summary": "A hosted order management system for hedge funds, from order entry to charges and allocations.",
     "dateLabel": "2016"
   },
   "head": {
-    "description": "Web-Based Order Management System build: multi-asset SaaS OMS with allocation, charge and FIX engines for trading workflows.",
+    "description": "I led development of HEDGD's order management system. We used event sourcing to keep track of every change to an order, from entry to execution.",
     "canonical": "https://mttcnnng.com/builds/web-based-order-management-system/",
-    "ogTitle": "Web-Based Order Management System | Matt",
-    "ogDescription": "Web-Based Order Management System build: multi-asset SaaS OMS with allocation, charge and FIX engines for trading workflows.",
+    "ogTitle": "HEDGD order management system for hedge funds | Matt",
+    "ogDescription": "I led development of HEDGD's order management system. We used event sourcing to keep track of every change to an order, from entry to execution.",
     "ogUrl": "https://mttcnnng.com/builds/web-based-order-management-system/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/web-based-order-management-system-playful.png",
     "ogImageAlt": "Web-Based Order Management System preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Web-Based Order Management System | Matt",
-    "twitterDescription": "Web-Based Order Management System build: multi-asset SaaS OMS with allocation, charge and FIX engines for trading workflows.",
+    "twitterTitle": "HEDGD order management system for hedge funds | Matt",
+    "twitterDescription": "I led development of HEDGD's order management system. We used event sourcing to keep track of every change to an order, from entry to execution.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/web-based-order-management-system-playful.png",
-    "title": "Web-Based Order Management System | Matt"
+    "title": "HEDGD order management system for hedge funds | Matt"
   },
   "newline": "crlf",
   "layout": {

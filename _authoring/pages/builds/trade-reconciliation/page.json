@@ -8,20 +8,20 @@
   "title": "Trade Reconciliation",
   "listing": {
     "title": "Trade Reconciliation",
-    "summary": "Broker/internal trade reconciliation tool.",
+    "summary": "Finding missing trades and differences between brokers' records and the firm's books.",
     "dateLabel": "2009"
   },
   "head": {
-    "description": "Trade Reconciliation build: broker and internal trade reconciliation tool for exception management, matching and operational control.",
+    "description": "The broker says we've done a trade. We can't find it. It's also quite possible that we can find it and they can't.",
     "canonical": "https://mttcnnng.com/builds/trade-reconciliation/",
     "ogTitle": "Trade Reconciliation | Matt",
-    "ogDescription": "Trade Reconciliation build: broker and internal trade reconciliation tool for exception management, matching and operational control.",
+    "ogDescription": "The broker says we've done a trade. We can't find it. It's also quite possible that we can find it and they can't.",
     "ogUrl": "https://mttcnnng.com/builds/trade-reconciliation/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/trade-reconciliation-playful.png",
     "ogImageAlt": "Trade Reconciliation preview image",
     "twitterCard": "summary_large_image",
     "twitterTitle": "Trade Reconciliation | Matt",
-    "twitterDescription": "Trade Reconciliation build: broker and internal trade reconciliation tool for exception management, matching and operational control.",
+    "twitterDescription": "The broker says we've done a trade. We can't find it. It's also quite possible that we can find it and they can't.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/trade-reconciliation-playful.png",
     "title": "Trade Reconciliation | Matt"
   },

@@ -8,22 +8,22 @@
   "title": "Capability Matrix",
   "listing": {
     "title": "Capability Matrix",
-    "summary": "Programme capability tracking and governance app.",
+    "summary": "A way to see which parts of a technology programme each team could deliver.",
     "dateLabel": "2015"
   },
   "head": {
-    "description": "Capability Matrix build: programme capability tracking and governance app for delivery visibility, ownership and management reporting.",
+    "description": "At BTG Pactual I built a small application to see which parts of a technology programme each team could deliver and where we had gaps.",
     "canonical": "https://mttcnnng.com/builds/capability-matrix/",
-    "ogTitle": "Capability Matrix | Matt",
-    "ogDescription": "Capability Matrix build: programme capability tracking and governance app for delivery visibility, ownership and management reporting.",
+    "ogTitle": "Capability Matrix for software teams | Matt",
+    "ogDescription": "At BTG Pactual I built a small application to see which parts of a technology programme each team could deliver and where we had gaps.",
     "ogUrl": "https://mttcnnng.com/builds/capability-matrix/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/capability-matrix-playful.png",
     "ogImageAlt": "Capability Matrix preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Capability Matrix | Matt",
-    "twitterDescription": "Capability Matrix build: programme capability tracking and governance app for delivery visibility, ownership and management reporting.",
+    "twitterTitle": "Capability Matrix for software teams | Matt",
+    "twitterDescription": "At BTG Pactual I built a small application to see which parts of a technology programme each team could deliver and where we had gaps.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/capability-matrix-playful.png",
-    "title": "Capability Matrix | Matt"
+    "title": "Capability Matrix for software teams | Matt"
   },
   "newline": "crlf",
   "layout": {

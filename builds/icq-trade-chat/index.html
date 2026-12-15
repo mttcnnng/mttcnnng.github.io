@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="ICQ Trade Chat build: ticker-specific research chat and broadcast alert tool for trading desk communication.">
+    <meta name="description" content="At Marble Bar I used an ICQ server to give each stock its own chat room. Traders and analysts could follow the research and discuss the trade.">
     <meta name="theme-color" content="#f8f6ef">
     <link rel="canonical" href="https://mttcnnng.com/builds/icq-trade-chat/">
     <meta property="og:title" content="ICQ Trade Chat | Matt Canning">
-    <meta property="og:description" content="ICQ Trade Chat build: ticker-specific research chat and broadcast alert tool for trading desk communication.">
+    <meta property="og:description" content="At Marble Bar I used an ICQ server to give each stock its own chat room. Traders and analysts could follow the research and discuss the trade.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mttcnnng.com/builds/icq-trade-chat/">
     <meta property="og:image" content="https://mttcnnng.com/assets/img/social/builds--icq-trade-chat.png">
@@ -17,10 +17,15 @@
     <meta property="og:image:type" content="image/png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ICQ Trade Chat | Matt Canning">
-    <meta name="twitter:description" content="ICQ Trade Chat build: ticker-specific research chat and broadcast alert tool for trading desk communication.">
+    <meta name="twitter:description" content="At Marble Bar I used an ICQ server to give each stock its own chat room. Traders and analysts could follow the research and discuss the trade.">
     <meta name="twitter:image" content="https://mttcnnng.com/assets/img/social/builds--icq-trade-chat.png">
     <meta name="twitter:image:alt" content="ICQ Trade Chat — Matt Canning / Build · 2006">
     <title>ICQ Trade Chat | Matt Canning</title>
+    <meta name="author" content="Matt Canning">
+    <meta property="og:site_name" content="Matt Canning">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:creator" content="@mttcnnng">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"ICQ Trade Chat","url":"https://mttcnnng.com/builds/icq-trade-chat/","isPartOf":{"@id":"https://mttcnnng.com/#website"},"author":{"@type":"Person","@id":"https://mttcnnng.com/#person","name":"Matt Canning","url":"https://mttcnnng.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Matt Canning","item":"https://mttcnnng.com/"},{"@type":"ListItem","position":2,"name":"Archive","item":"https://mttcnnng.com/archive/"},{"@type":"ListItem","position":3,"name":"Builds","item":"https://mttcnnng.com/archive/builds/"},{"@type":"ListItem","position":4,"name":"ICQ Trade Chat","item":"https://mttcnnng.com/builds/icq-trade-chat/"}]}}]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -55,19 +60,21 @@
             <span class="project-company">Marble Bar Asset Management</span>
           </div>
           <h1 id="page-title">ICQ Trade Chat</h1>
-          <p>A C# .NET Windows Forms application built on an ICQ server for sharing internal research on individual stocks.</p>
+          <p>Say you're following a stock. An analyst has something useful to say about it in a conversation you're not part of. How do you find out?</p>
         </div>
       </section>
       <div class="section-rule" aria-hidden="true"></div>
       <section class="project-body" aria-label="Build details">
         <div class="project-narrative">
-          <article class="content-block"><h2>What I built</h2><p>A front-office chat system with ticker-specific rooms, research contributions, trade-idea discussion and keyword detection for relevant information broadcasts.</p></article>
-          <article class="content-block"><h2>How I built it</h2><p>Developed the Windows Forms application, ticker-room workflow and keyword-driven broadcast behaviour.</p></article>
-          <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
-          <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
-          <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
-          <article class="content-block"><h2>Outcome</h2><p>Enabled senior portfolio managers and analysts to receive relevant stock research and trade-idea information automatically.</p></article>
-          <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; Microsoft SQL Server &middot; SQLite &middot; ADO.NET &middot; inter-process communication</p></article>
+          <article class="content-block"><h2>What I built</h2><p>I used an ICQ server to build an internal chat system at Marble Bar. Each stock had its own room, identified by its ticker. People could put their research there and discuss the merits of a trade.</p></article>
+          <article class="content-block"><h2>How I built it</h2><p>I wrote the desktop application in C# using Windows Forms. I also looked for keywords in the conversations so we could pass relevant contributions on automatically.</p></article>
+          <article class="content-block"><h2>Outcome</h2><p>Senior portfolio managers and analysts could pick up research and trade ideas that concerned them without having to follow every conversation going on across the desk.</p></article>
+          <section class="project-specs" aria-label="Technical details">
+            <article class="content-block content-block--spec"><h2>Architecture</h2><p>N-tier architecture</p></article>
+            <article class="content-block content-block--spec"><h2>Deliverables</h2><p class="tech-list">Windows desktop application</p></article>
+            <article class="content-block content-block--spec"><h2>Deployment</h2><p>On-premises user desktops</p></article>
+            <article class="content-block content-block--spec"><h2>Technologies</h2><p class="tech-list">C# &middot; .NET Windows Forms &middot; custom Windows Forms controls &middot; Microsoft SQL Server &middot; SQLite &middot; ADO.NET &middot; inter-process communication</p></article>
+          </section>
         </div>
       </section>
       <aside class="read-on" aria-label="Further reading">
@@ -83,6 +90,8 @@
           <a href="https://x.com/mttcnnng" rel="me">X</a>
           <a href="https://www.linkedin.com/in/mttcnnng" rel="me">LinkedIn</a>
           <a href="https://github.com/mttcnnng" rel="me">GitHub</a>
+          <a href="../../about-this-site/">About this site</a>
+          <a href="../../domains-for-sale/">Domains for sale</a>
           <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </div>

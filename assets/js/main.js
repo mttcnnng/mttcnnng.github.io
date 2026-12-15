@@ -7,45 +7,78 @@ if (year) {
 const archiveSearch = document.querySelector(".archive-search");
 if (archiveSearch) {
   const input = archiveSearch.querySelector("input");
+  const topic = archiveSearch.querySelector("select");
   const results = document.querySelector(".archive-results");
+  const reset = document.querySelector(".archive-clear");
   const filters = document.querySelectorAll(".archive-filters a");
   const groups = Array.from(document.querySelectorAll(".archive-group"), group => ({
     group,
-    rows: Array.from(group.querySelectorAll(".archive-row"), row => ({
-      row,
-      text: [...row.querySelectorAll(".archive-row__meta span, .archive-row__copy > *")]
-        .map(field => field.textContent.toLowerCase()).join(" "),
-    })),
+    rows: Array.from(group.querySelectorAll(".archive-row"), row => {
+      const copy = row.querySelector(".archive-row__copy");
+      const text = row.textContent.toLowerCase() + " " + copy.dataset.search;
+      return { row, text, topics: copy.dataset.topics.split(" ") };
+    }),
   }));
 
   function filterArchive() {
     const query = input.value.trim();
-    const terms = query.toLowerCase().split(/\s+/);
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
     let total = 0;
     for (const { group, rows } of groups) {
       let count = 0;
-      for (const { row, text } of rows) {
-        row.hidden = !terms.every(term => text.includes(term));
+      for (const { row, text, topics } of rows) {
+        const matches = terms.every(term => term === "ai" ? /\bai\b/.test(text) : text.includes(term));
+        row.hidden = !matches || Boolean(topic.value && !topics.includes(topic.value));
         if (!row.hidden) count++;
       }
       group.hidden = count === 0;
       total += count;
     }
-    results.textContent = !query ? "" : total
+    reset.hidden = !query && !topic.value;
+    results.textContent = reset.hidden ? "" : total
       ? `${total} ${total === 1 ? "result" : "results"}`
-      : "No matches here. Try a different word, year or category.";
-    const search = query ? "?" + new URLSearchParams({ q: query }) : "";
-    for (const filter of filters) filter.search = search;
+      : "No matches here. Try a different word, subject or category.";
+    const search = new URLSearchParams();
     const url = new URL(location.href);
-    if (query) url.searchParams.set("q", query);
-    else url.searchParams.delete("q");
+    for (const [name, value] of [["q", query], ["topic", topic.value]]) {
+      if (value) {
+        search.set(name, value);
+        url.searchParams.set(name, value);
+      } else url.searchParams.delete(name);
+    }
+    for (const filter of filters) filter.search = search.toString();
     if (url.href !== location.href) history.replaceState(history.state, "", url);
   }
 
-  input.value = new URLSearchParams(location.search).get("q") ?? "";
+  const params = new URLSearchParams(location.search);
+  input.value = params.get("q") ?? "";
+  topic.value = params.get("topic") ?? "";
+  if (topic.selectedIndex === -1) topic.selectedIndex = 0;
   input.addEventListener("input", filterArchive);
+  topic.addEventListener("change", filterArchive);
+  reset.addEventListener("click", () => {
+    input.value = topic.value = "";
+    filterArchive();
+    input.focus();
+  });
   archiveSearch.hidden = false;
   filterArchive();
+}
+
+// The links still lead to the contact section without dialog support.
+const enquiry = document.querySelector(".domain-enquiry");
+if (enquiry && typeof enquiry.showModal === "function") {
+  const title = enquiry.querySelector("h2");
+  enquiry.append(document.querySelector("#offer .home-v2-links").cloneNode(true));
+  for (const link of document.querySelectorAll('.domain-list a[href="#offer"]')) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      title.textContent = link.closest("li").querySelector("h2").textContent;
+      enquiry.showModal();
+    });
+  }
 }
 
 const photoButton = document.querySelector(".desk-print__toggle");

@@ -8,22 +8,22 @@
   "title": "FinTiq",
   "listing": {
     "title": "FinTiq",
-    "summary": "Channel-based notification and discussion app.",
+    "summary": "A ticker you could pause, search and pick up where you left off.",
     "dateLabel": "2019"
   },
   "head": {
-    "description": "FinTiq build: channel-based notification and discussion app for real-time updates, searchable messages and configurable financial workflows.",
+    "description": "What happens to the news while you've stopped a ticker to read it? At HEDGD I built FinTiq so traders could pause, search and catch up.",
     "canonical": "https://mttcnnng.com/builds/fintiq/",
-    "ogTitle": "FinTiq | Matt",
-    "ogDescription": "FinTiq build: channel-based notification and discussion app for real-time updates, searchable messages and configurable financial workflows.",
+    "ogTitle": "FinTiq, a market ticker you could pause | Matt",
+    "ogDescription": "What happens to the news while you've stopped a ticker to read it? At HEDGD I built FinTiq so traders could pause, search and catch up.",
     "ogUrl": "https://mttcnnng.com/builds/fintiq/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/fintiq-playful.png",
     "ogImageAlt": "FinTiq preview image",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "FinTiq | Matt",
-    "twitterDescription": "FinTiq build: channel-based notification and discussion app for real-time updates, searchable messages and configurable financial workflows.",
+    "twitterTitle": "FinTiq, a market ticker you could pause | Matt",
+    "twitterDescription": "What happens to the news while you've stopped a ticker to read it? At HEDGD I built FinTiq so traders could pause, search and catch up.",
     "twitterImage": "https://mttcnnng.com/assets/img/builds/fintiq-playful.png",
-    "title": "FinTiq | Matt"
+    "title": "FinTiq, a market ticker you could pause | Matt"
   },
   "newline": "crlf",
   "layout": {
