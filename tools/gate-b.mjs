@@ -54,6 +54,7 @@ function validateNotes(model) {
       fail(`${note.id}: keep draft content only in .local-editorial/notes`);
     }
     if (note.status === "published") {
+      if (note.layout !== undefined && note.layout !== "guide") fail(`${note.id}: unknown Note layout`);
       if (note.searchDescription !== undefined && (typeof note.searchDescription !== "string" || !note.searchDescription.trim())) {
         fail(`${note.id}: searchDescription must be a nonempty string`);
       }
@@ -80,6 +81,8 @@ function searchTerms(html) {
   const text = body.replace(/<(nav|aside)\b[^>]*>[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]*>/g, " ").replace(/&(?:#\d+|\w+);/g, " ").toLowerCase();
   const words = text.match(/[\p{L}\p{N}#+.]+/gu) ?? [];
+  // Keep existing Archive searches for the unspaced product name working.
+  if (text.includes("alpha capture")) words.push("alphacapture");
   return [...new Set(words.map(word => word.replace(/\.+$/, "")).filter(word => word.length > 1))].join(" ");
 }
 
@@ -123,8 +126,14 @@ export function loadGateB(legacyPages, locations) {
   validateNotes(notes);
   const published = notes.notes.filter((note) => note.status === "published");
   const hasPublishedNotes = published.length > 0;
+  const base = readFileSync(join(authoring, "sitemap-base.xml"), "utf8");
+  const eol = base.includes("\r\n") ? "\r\n" : "\n";
   const pages = [];
-  const add = (spec, main) => pages.push({ page: spec, html: renderNewPage(spec, main, hasPublishedNotes) });
+  const add = (spec, main) => {
+    // Template literals use LF even when the checked-out Note bodies use CRLF.
+    const html = renderNewPage(spec, main, hasPublishedNotes).replace(/\r?\n/g, eol);
+    pages.push({ page: spec, html });
+  };
   for (const [id, filter, title, description] of [
     ["archive", "all", "Software projects, startups and ideas | Matt", "Search my archive by year or subject, from my first Visual Basic application to hedge fund trading systems and AI tools for investment research."],
     ["archive/builds", "build", "Software projects and trading systems | Matt", "I've built an MP3 player, order management systems for hedge funds and tools for reading investment research. Here's how they worked."],
@@ -134,26 +143,25 @@ export function loadGateB(legacyPages, locations) {
     const spec = page(id, "archive", title, description);
     add(spec, renderArchive(spec, records, filter));
   }
-  add(page("workbench", "workbench", "AlphaCapture and TILL on the workbench | Matt", "I'm building AlphaCapture to trace trades back to the research behind them. With TILL, I'm looking at what happens after somebody pays online."), renderWorkbench(workbench, records));
-  add(page("notes", "notes", "Notes on software and trading technology | Matt", hasPublishedNotes ? "What I've learnt building software, running trading technology across 18 countries and asking people to pay a pound to make a wish." : "Notes by Matt Canning will appear here when published."), renderNotesIndex(notes.notes));
-  add(page("contact", "contact", "Contact | Matt", "Get in touch with Matt Canning on LinkedIn or email the team behind Harkster and AlphaCapture."), renderContact());
-  add(page("about-this-site", "about", "How I built this website with Codex | Matt", "How I worked with Codex to write and build this website, where the project stories came from and how the site works."), renderAboutSite());
+  add(page("workbench", "workbench", "Alpha Capture and TILL on the workbench | Matt", "We're building Alpha Capture for research publishers to share trade ideas with clients. With TILL, I'm looking at what happens after somebody pays online."), renderWorkbench(workbench, records));
+  add(page("notes", "notes", "Notes on software and trading technology | Matt", hasPublishedNotes ? "How I build software with AI agents, what I learnt running trading technology and why I built an online wishing well to earn £1." : "Notes by Matt Canning will appear here when published."), renderNotesIndex(notes.notes));
+  add(page("contact", "contact", "Contact | Matt", "Talk to Matt Canning about investment software or working with AI agents. Message Matt on LinkedIn or email the team behind Harkster and Alpha Capture."), renderContact());
+  add(page("about-this-site", "about", "How I built this website with Codex | Matt", "How Codex helped me build the site and write up my projects, where the stories came from and what I wrote myself."), renderAboutSite());
   add(page("404", "not-found", "Page not found | Matt", "The requested page could not be found."), renderNotFound());
   for (const note of published) {
     const spec = page(`notes/${note.id}`, "notes", `${note.title} | Matt`, note.searchDescription ?? note.description);
     spec.headline = note.title;
+    spec.layout = note.layout;
     spec.publishedAt = note.publishedAt;
     const body = readFileSync(join(authoring, "notes", `${note.id}.html`), "utf8");
     add(spec, renderNote(note, body));
   }
-  const base = readFileSync(join(authoring, "sitemap-base.xml"), "utf8");
   if (!/<\/urlset>\r?\n?$/.test(base)) fail("Base sitemap has changed unexpectedly");
   const baseRoutes = new Set([...base.matchAll(/<loc>https:\/\/mttcnnng\.com([^<]+)<\/loc>/g)].map((match) => match[1]));
   const sitemapRoutes = [...legacyPages, ...pages]
     .filter(({ page: spec }) => !baseRoutes.has(spec.path) && !["404", "notes"].includes(spec.id) && (spec.kind !== "notes" || hasPublishedNotes))
     .map(({ page: spec }) => spec.path);
   if (hasPublishedNotes) sitemapRoutes.push("/notes/");
-  const eol = base.includes("\r\n") ? "\r\n" : "\n";
   const extra = sitemapRoutes.map((path) => ["  <url>", `    <loc>https://mttcnnng.com${path}</loc>`, "  </url>"].join(eol)).join(eol);
   const sitemap = base.replace(/<\/urlset>\r?\n?$/, `${extra}${eol}</urlset>${eol}`);
   return { pages, sitemap, hasPublishedNotes, records, workbench, notes };

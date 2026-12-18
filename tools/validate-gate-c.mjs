@@ -44,8 +44,13 @@ if (JSON.stringify(idsIn(latestBuild)) !== JSON.stringify(["builds/alphacapture"
   || !latestBuild.includes('href="builds/alphacapture/"')
   || !latestBuild.includes('href="https://alphacapture.com/"')
   || !latestBuild.includes('href="https://alphacapture.com/directory/"')
-  || !latestBuild.includes("AlphaCapture") || !existsSync(join(root, "builds/alphacapture/index.html"))) {
+  || !latestBuild.includes('src="assets/img/builds/alpha-capture-preview.jpg"')
+  || !latestBuild.includes("Alpha Capture") || !existsSync(join(root, "builds/alphacapture/index.html"))) {
   failures.push("Home latest build feature is missing or broken");
+}
+const alphaPage = read("builds/alphacapture/index.html");
+for (const file of ["alpha-capture-watchlist.jpg", "alphacapture-directory.jpg", "alphacapture-directory.webm"]) {
+  if (!alphaPage.includes(`../../assets/img/builds/${file}`)) failures.push(`Alpha Capture is missing ${file}`);
 }
 if (!home.includes('href="builds/my-dream-my-wish/"') || read("builds/my-dream-my-wish/index.html").includes('href="https://mydreammywish.com/')) {
   failures.push("The wishing well should link to the build without directing visitors to the unavailable site");
@@ -59,9 +64,15 @@ const headline = home.match(/<h1 id="page-title">([\s\S]+?)<\/h1>/)?.[1].replace
 if (headline !== "I've been building things with software since 1996." || home.includes('class="hero-signals"')) failures.push("Home hero positioning has regressed");
 if (home.includes("I still like writing the code.") || !home.includes("run trading technology across 31 offices in 18 countries.") || home.includes("Career evidence")) failures.push("Home lost its first-person introduction");
 const story = home.indexOf('class="home-v2-section home-v2-story"');
+const guide = "notes/the-agentic-engineering-workspace/";
+const feature = home.slice(story, home.indexOf('id="ideas"'));
+if (!home.slice(0, home.indexOf('id="latest-build"')).includes(`href="${guide}">How I work with AI agents `) || !feature.includes(`href="${guide}"`)
+  || !feature.includes(`href="${guide}#two-files"`) || !alphaPage.includes(`href="../../${guide}"`)) {
+  failures.push("Home and AlphaCapture must link to the workspace guide and Home must offer the two-file exercise");
+}
 if (home.indexOf('id="latest-build"') > home.indexOf('id="builds"') || story < home.indexOf('id="builds"') || story > home.indexOf('id="ideas"')
   || !home.includes('src="assets/img/builds/mp3-home-player-photo.jpg"') || !home.includes('href="notes/30-years-of-building-software/"')) {
-  failures.push("Home must feature the original university project and the 30-year Note between selected work and ideas");
+  failures.push("Home must retain the MP3 photograph, the 30-year Note link and the Notes feature between selected work and ideas");
 }
 if (!section(home, "ideas").includes('class="home-v2-ideas"') || section(home, "ideas").includes('class="home-v2-list"')) failures.push("Selected ideas lost their editorial text-block treatment");
 if (!journey.includes("run trading technology across 31 offices in 18 countries") || !journey.includes("budgets of over $25 million")) failures.push("Journey lost career-wide leadership figures");
@@ -73,34 +84,35 @@ for (const id of baseline.pages["journey/index.html"].ids) {
 }
 const chapters = [...journey.matchAll(/<section class="journey-chapter[^\"]*" id="([^"]+)"/g)].map((match) => match[1]);
 if (chapters.length !== 8 || chapters.filter((id) => id === "chapter-open").length !== 1) failures.push("Journey must have exactly eight chapters including Chapter 08");
-if (!journey.includes('href="#chapter-open"') || !journey.includes('Chapter 08 — ?') || !journey.includes('<time datetime="2025">2025</time>–present')) failures.push("Chapter 08 navigation or date is missing");
+const currentChapter = section(journey, "chapter-open");
+if (!journey.includes('href="#chapter-open"') || !currentChapter.includes('Chapter 08 <span><time datetime="2025">2025</time>–present')) failures.push("Chapter 08 navigation or date is missing");
+if (!currentChapter.includes(`href="../${guide}"`)) failures.push("Chapter 08 must link to the workspace guide");
 if (!journey.includes('journey-chapter--current journey-chapter--open" id="chapter-open"') || journey.includes('journey-chapter--current" id="chapter-ai"')) failures.push("The unfinished present is assigned to the wrong chapter");
 const mapPosition = journey.indexOf("world-map.svg");
 if (mapPosition < journey.indexOf('id="chapter-scale"') || mapPosition > journey.indexOf('id="chapter-market"')) failures.push("The map is not in the operational-scale chapter");
 if (!journey.includes('class="journey-map"') || !journey.includes("A broader view of places where I worked across roles and years")) failures.push("The map lacks career-wide context");
 if (!journey.includes("This chapter isn't finished.") || !journey.includes('href="../workbench/"')) failures.push("Journey no longer ends at the unfinished present and Workbench");
 const confirmedWorkbench = [
-  ["alphacapture", "AlphaCapture", "building"],
-  ["till", "TILL", "exploring"],
-  ["professional-memory", "Professional Memory", "shelved"],
-  ["hop", "Hop", "shelved"],
+  ["alphacapture", "Alpha Capture", "building", "2026-12-18"],
+  ["till", "TILL", "exploring", "2026-12-12"],
+  ["professional-memory", "Professional Memory", "shelved", null],
+  ["hop", "Hop", "shelved", null],
 ];
-if (workbench.reviewedAt !== "2026-12-12"
-  || !workbenchPage.includes('Last reviewed <time datetime="2026-12-12">12 Dec 2026</time>')) {
+if (workbench.reviewedAt !== "2026-12-18"
+  || !workbenchPage.includes('Last reviewed <time datetime="2026-12-18">18 Dec 2026</time>')) {
   failures.push("Workbench review date differs from the editorial review date");
 }
-if (JSON.stringify(workbench.entries.map(({ id, name, status }) => [id, name, status])) !== JSON.stringify(confirmedWorkbench)
+if (JSON.stringify(workbench.entries.map(({ id, name, status, updatedAt }) => [id, name, status, updatedAt])) !== JSON.stringify(confirmedWorkbench)
   || JSON.stringify(workbench.entries.map(({ sortOrder }) => sortOrder)) !== JSON.stringify([10, 10, 20, 10])
   || workbench.entries.some((entry) => !entry.visible || entry.id !== "alphacapture" && entry.url
     || entry.status === "shelved" && entry.relatedIds.length
-    || entry.startedAt || entry.shelvedAt
-    || (entry.status === "shelved" ? entry.updatedAt : entry.updatedAt !== workbench.reviewedAt))) {
+    || entry.startedAt || entry.shelvedAt)) {
   failures.push("Workbench entries, status order, or manually confirmed fields differ from the approved set");
 }
 const alphaCapture = workbench.entries.find((entry) => entry.id === "alphacapture");
 if (alphaCapture?.url !== "https://alphacapture.com/"
   || JSON.stringify(alphaCapture.relatedIds) !== JSON.stringify(["builds/alphacapture", "builds/harkster"])) {
-  failures.push("AlphaCapture must link to its public site and both related builds");
+  failures.push("Alpha Capture must link to its public site and both related builds");
 }
 if (JSON.stringify(workbench.entries.find((entry) => entry.id === "till")?.relatedIds) !== JSON.stringify(["builds/my-dream-my-wish"])) {
   failures.push("TILL must link to the completed wishing well build");
@@ -124,11 +136,12 @@ if ((workbenchPage.match(/class="workbench-entry"/g) ?? []).length !== 4
   failures.push("Workbench must render one Building, one Exploring and two Shelved entries with Thinking empty");
 }
 if (!latestBuild.includes('href="workbench/#workbench-exploring">TILL</a>')
-  || !latestBuild.includes('href="workbench/"') || !latestBuild.includes("Browse the directory")
+  || !latestBuild.includes('href="workbench/"') || !latestBuild.includes("Free Research Directory")
   || home.includes("home-v2-workbench__preview") || home.includes("Professional Memory") || home.includes("Hop")) {
   failures.push("Home must combine the active Workbench projects into one feature");
 }
-if ((workbenchPage.match(/Updated <time datetime="2026-12-12">12 Dec 2026<\/time>/g) ?? []).length !== 2) {
+if (!workbenchPage.includes('Updated <time datetime="2026-12-18">18 Dec 2026</time>')
+  || !workbenchPage.includes('Updated <time datetime="2026-12-12">12 Dec 2026</time>')) {
   failures.push("Expected dated updates for both active projects");
 }
 const published = notes.notes.filter((note) => note.status === "published");
@@ -141,6 +154,19 @@ for (const note of published) {
   if (!notesIndex.includes(`href="${note.id}/"`) || !existsSync(join(root, "notes", note.id, "index.html"))
     || !sitemap.includes(`<loc>https://mttcnnng.com/notes/${note.id}/</loc>`)) {
     failures.push(`${note.id}: published Note is missing from the site, index or sitemap`);
+  }
+}
+if (!existsSync(join(root, guide, "index.html"))) {
+  failures.push("The featured workspace guide is missing");
+} else {
+  const html = read(guide + "index.html");
+  const download = "assets/downloads/the-agentic-engineering-workspace/workspace-files.zip";
+  if (!html.includes('rel="author">Matt Canning</a>')) failures.push("The workspace guide is missing its byline");
+  if (!html.includes(`href="../../${download}" download`) || !existsSync(join(root, download))
+    || !html.includes('src="../../assets/js/guide.js"') || !html.includes('href="../../assets/css/guide.css"')
+    || (html.match(/<details\b/g) ?? []).length !== 29 || (html.match(/<pre\b/g) ?? []).length !== 58
+    || (html.match(/class="inspect-photo"/g) ?? []).length !== 6) {
+    failures.push("The workspace guide must retain its download, assets, disclosures, examples and screenshots");
   }
 }
 for (const name of ["index.html", "journey/index.html", "archive/index.html", "workbench/index.html", "notes/index.html", "contact/index.html", "404.html"]) {

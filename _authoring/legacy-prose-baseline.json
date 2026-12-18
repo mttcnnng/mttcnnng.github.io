@@ -3,7 +3,7 @@
   "builds/capability-matrix": "cc305a4e758b6011530a420f0f2b4b16f706113df3b34b6e0f861a1aa68973c8",
   "builds/car-motorcycle-manager": "f14db283ee4204813b70ad9e778cba85f85d824d21bb64659062fe47ee6e851c",
   "builds/db2email": "7ad54407680e60e6a2bd8f98388048aaf0a3fcaf59e8244e0375d9870d834e2d",
-  "builds/equity-research-platform-for-hedge-funds": "918977f7567bf06fe83829c13b91bf9cee138aaadc497c33b661d932d4edd80e",
+  "builds/equity-research-platform-for-hedge-funds": "84fbefa5ba5d8f20314afa7f8fdd3cfbe45892c34d71e555548da63344e2d0a3",
   "builds/fintiq": "13139ca72932a2d74bcdf1f9a6fdbe69e4ea1ce25278abd818d55f7b16e0b011",
   "builds/fund-risk-management-and-hedging-calculator": "92fac979f01ea7b22b9e388ed4b4f9faac0299f803591dde80f74d51493482eb",
   "builds/high-frequency-trading-monitor-toolkit": "dfb9c4b583aa3c86929d14ed03d889b529361a834466b7365a7eb78e0b1f7538",
@@ -37,6 +37,6 @@
   "ideas/technologymanager-com": "0b1cb12bdc242123b595bcb84fd410cd7eea263d787cf58b9c81ecd6b336a43d",
   "startups/capital-coders": "d8f7bd2d9bd697d9961a0bd19766b27e0659dc0ff9f9fa6037372aae250a4bc9",
   "startups/cool-oak-technologies": "acb4db79f90f08fce579772fb679bcf6f606df672afdef9393c6b3a7ba9f8007",
-  "startups/harkster-limited": "ddfcd754ca6c10aec9a0479bd59aba43c84f7bd70ab6829c8e2a84283b1fb659",
+  "startups/harkster-limited": "87d412404a4721ecc7f196af445ef973c333063abe09ed7d649d3ef426ffe879",
   "startups/mpfrequency-com": "ec035199a4d3124645bfb6fb02ef493f4dcbb3ec4cd1727a30075cb74da9969a"
 }

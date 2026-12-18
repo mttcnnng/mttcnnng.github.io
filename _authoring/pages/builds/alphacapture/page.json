@@ -5,25 +5,25 @@
   "kind": "build",
   "root": "../../",
   "rendering": "editorial",
-  "title": "AlphaCapture",
+  "title": "Alpha Capture",
   "listing": {
-    "title": "AlphaCapture",
-    "summary": "A public directory of macro research and a product in development for tracking investment ideas.",
+    "title": "Alpha Capture",
+    "summary": "Software we're building for independent research publishers to distribute trade ideas and for investors to track them in their own tools.",
     "dateLabel": "2026"
   },
   "head": {
-    "description": "I'm building AlphaCapture to trace a trade back to the research that prompted it. The first part you can use is a free directory of macro research.",
+    "description": "We're building Alpha Capture so independent research publishers can license a feed of trade ideas and fund managers can track how each one performs.",
     "canonical": "https://mttcnnng.com/builds/alphacapture/",
-    "ogTitle": "Tracking trade ideas with AlphaCapture | Matt",
-    "ogDescription": "I'm building AlphaCapture to trace a trade back to the research that prompted it. The first part you can use is a free directory of macro research.",
+    "ogTitle": "Alpha Capture for research publishers and investors | Matt",
+    "ogDescription": "We're building Alpha Capture so independent research publishers can license a feed of trade ideas and fund managers can track how each one performs.",
     "ogUrl": "https://mttcnnng.com/builds/alphacapture/",
     "ogImage": "https://mttcnnng.com/assets/img/social-matt-canning.jpg",
     "ogImageAlt": "Matt Canning — MTTCNNNG",
     "twitterCard": "summary_large_image",
-    "twitterTitle": "Tracking trade ideas with AlphaCapture | Matt",
-    "twitterDescription": "I'm building AlphaCapture to trace a trade back to the research that prompted it. The first part you can use is a free directory of macro research.",
+    "twitterTitle": "Alpha Capture for research publishers and investors | Matt",
+    "twitterDescription": "We're building Alpha Capture so independent research publishers can license a feed of trade ideas and fund managers can track how each one performs.",
     "twitterImage": "https://mttcnnng.com/assets/img/social-matt-canning.jpg",
-    "title": "Tracking trade ideas with AlphaCapture | Matt"
+    "title": "Alpha Capture for research publishers and investors | Matt"
   },
   "newline": "crlf",
   "layout": {

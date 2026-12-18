@@ -1,0 +1,1489 @@
+        <header class="guide__hero">
+          <h1 id="page-title">The Agentic <em>Engineering <span>Workspace</span></em></h1>
+          <p>How I organise software development when people and AI agents work together</p>
+          <div class="ribbon"><span>Software engineering</span><span>About 30 minutes to read, plus time for the exercises</span></div>
+        </header>
+        <div class="guide__layout">
+          <nav id="contents" aria-label="Guide outline">
+            <div class="outline-part">
+              <div class="eyebrow">Part 1</div>
+              <div class="outline-topic">Understanding the workspace</div>
+              <ol>
+                <li><a href="#introduction"><span>01</span>Why I’ve written this guide</a></li>
+                <li><a href="#the-dashboard"><span>02</span>The dashboard I didn’t need</a></li>
+                <li><a href="#building-a-software-factory"><span>03</span>You’re already part of the software factory</a></li>
+                <li><a href="#where-does-it-go"><span>04</span>Where does all that information go?</a></li>
+                <li><a href="#product-workspace"><span>05</span>The anatomy of the workspace</a></li>
+              </ol>
+            </div>
+            <div class="outline-part">
+              <div class="eyebrow">Part 2</div>
+              <div class="outline-topic">Building your own workspace</div>
+              <ol>
+                <li><a href="#workspace-setup"><span>06</span>From an empty folder</a></li>
+                <li><a href="#product-knowledge"><span>07</span>Giving the agent some context</a></li>
+                <li><a href="#borrow-a-skill"><span>08</span>Borrowing a skill</a></li>
+                <li><a href="#project-management"><span>09</span>Keeping track of the work</a></li>
+                <li><a href="#write-a-skill"><span>10</span>Writing a skill of your own</a></li>
+                <li><a href="#from-skills-to-workflows"><span>11</span>Putting it all together</a></li>
+                <li><a href="#try-it-again"><span>12</span>The dashboard I did need</a></li>
+              </ol>
+            </div>
+            <a class="closing-link" href="#over-to-you">Over to you</a>
+          </nav>
+          <div class="guide__body">
+            <section id="introduction" aria-labelledby="heading-1">
+              <div class="part-sign"><span>Part 1</span>Understanding the workspace</div>
+              <h2 id="heading-1">Why I’ve written this guide</h2>
+              <p>I recently spent some time showing a developer how I use AI to build software. They weren’t sure where to start. Afterwards, they told me that seeing how I worked had made the whole thing a lot less daunting.</p>
+              <p>There’s plenty of material showing what AI can do. I’ve found far less on how people use it day to day, particularly when they’re working as part of a team.</p>
+              <p>I’ve been <a href="../../">building software for a while now</a>. Much of what I know about the applications I’ve worked on has come from talking to the people who use them. I can give an agent access to every repository we have and it still won’t know what we agreed in those conversations unless we’ve recorded it.</p>
+              <p>If you asked me how I work, I’d probably pull up a chair, open one of my projects and talk you through it. That’s what I’ve tried to do here.</p>
+              <p>In Part 1 I’ll show you how I organise my workspace and explain why I keep things where I do. In Part 2 we’ll start with an empty folder and set one up for a project of your own.</p>
+              <p>Before I show you the workspace, let me give you an example of the sort of thing I use it for.</p>
+            </section>
+
+            <section id="the-dashboard" aria-labelledby="heading-2">
+              <h2 id="heading-2">The dashboard I didn’t need</h2>
+              <p>Suppose I’m responsible for supporting an application that runs a number of jobs overnight. I’d like a dashboard so I can see whether they’ve all run successfully.</p>
+              <p>I could ask Codex to build me one. Before I do that, there’s a skill I quite often use called <a href="https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/interview-me/SKILL.md"><code>interview-me</code></a>, written by Addy Osmani.</p>
+              <p>A skill is a set of instructions an agent can use to carry out a particular task. This one asks me questions to help establish what I actually want. It also has a go at answering them. I find it much easier to put somebody right when they tell me what they think I want.</p>
+              <p>Addy uses a request for a dashboard in one of his examples. I tried it with the overnight jobs. I made up the incident and played the person on call. Here are my request, the questions Codex asked me, its first guess and my replies.</p>
+              <div class="interview">
+                <p><strong>Me</strong> Can you build me a dashboard so I can monitor the overnight jobs?</p>
+                <p><strong>Codex</strong> What happened recently that made you want a dashboard?</p>
+                <p class="guess"><strong>Its guess</strong> An overnight job failed or didn&#39;t run, and you only found out when somebody noticed the consequences the following morning.</p>
+                <p><strong>Me</strong> Last Tuesday the prices job failed at two in the morning. I was on call. I only found out when somebody rang me at eight. What use is a dashboard to me when I’m asleep?</p>
+                <p><strong>Codex</strong> Would you want to be woken up for every failed overnight job?</p>
+                <p><strong>Me</strong> Only when the job has used up all its retries and still fails. Send the person on call one alert straight away, with the job name and a link to that run. If a retry succeeds, leave me asleep. I haven’t decided how to send the alert. Leave that open.</p>
+                <p><strong>Codex</strong> If that alerting worked reliably, would you still want a dashboard?</p>
+                <p><strong>Me</strong> No. If I can rely on the alert, I don’t need a dashboard.</p>
+              </div>
+              <p>Codex asked me to check its summary. One line in particular stood out.</p>
+              <div class="reader-reply">
+                <p><strong>Out of scope</strong> — A dashboard.</p>
+              </div>
+              <p>That was the one thing I’d asked it to build.</p>
+              <p>We know who needs the alert, when to send it and what to put in it. I’d still need to speak to the people who support the application overnight. How do they get notified when something goes wrong? Is there already a service we could use?</p>
+              <p>Now suppose you join the team tomorrow morning and pick up this piece of work.</p>
+              <p>How are you going to find out what we’ve agreed? And if you’re using an agent to help you, how’s it going to find out?</p>
+            </section>
+
+            <section id="building-a-software-factory" aria-labelledby="heading-3">
+              <h2 id="heading-3">You’re already part of the software factory</h2>
+              <p>When I first started experimenting with agents, I gave them the roles of technical lead, developer and reviewer. It made sense to have them communicate with one another. I also experimented with automating the entire build pipeline.</p>
+              <p>At times I found myself sitting on the sidelines waiting.</p>
+              <p>I wanted to be able to open an issue in GitHub and see what stage the work had reached, what the agents had established and whether they needed a decision from me.</p>
+              <blockquote class="observation">
+                <p><strong>I was trying to work out how to manage the agents when what I actually needed to manage was the work.</strong></p>
+              </blockquote>
+              <p>Take the overnight jobs. Somebody still needs to speak to the support team. At some point we’ll have to agree how we’re going to check that the right person gets woken up.</p>
+              <p>When I talk about a software factory, I mean everything we use to turn an idea or a request into working software.</p>
+              <p>A business analyst on our team might spend an afternoon with a trader in the front office agreeing how we should value a bond when we haven’t received a closing price. The automated test that checks we’ve applied that rule might take a fraction of a second to run.</p>
+              <p>For me, that conversation is as much a part of the software factory as the test.</p>
+              <p>I’m not convinced I could design a fully automated software factory from the top down. I start with a particular type of work, agree with the team how we’ll handle it and automate the parts we can reliably verify.</p>
+              <p>Let me show you where I keep all of that.</p>
+            </section>
+
+            <section id="where-does-it-go" aria-labelledby="heading-4">
+              <h2 id="heading-4">Where does all that information go?</h2>
+              <p>By the time we’ve agreed what to do about the overnight jobs, we’ll have accumulated quite a bit of information. Some of it will still be useful in five years’ time. Some of it I’ll probably never look at again.</p>
+              <p>I don’t particularly want to read through six months’ worth of conversations with Codex to establish why we decided to send an alert.</p>
+              <p>Here’s where I’d expect to find the answers to a few questions you might ask me.</p>
+              <table class="guide-table">
+                <thead>
+                  <tr><th scope="col">What you might ask me</th><th scope="col">Where I’d look</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">When should we send an alert?</th><td><a href="#workspace-product-md"><code>docs/product.md</code></a></td></tr>
+                  <tr><th scope="row">Have we decided how to deliver it yet?</th><td><a href="#workspace-product-md"><code>docs/product.md</code></a> for the current rule. The <a href="#example-issue">issue</a> for the discussion.</td></tr>
+                  <tr><th scope="row">Which service sends the alert?</th><td><a href="#workspace-architecture-md"><code>docs/architecture.md</code></a> once we’ve chosen one.</td></tr>
+                  <tr><th scope="row">Why did we choose that service?</th><td>The note we left in <a href="#workspace-decisions"><code>docs/decisions/</code></a>.</td></tr>
+                  <tr><th scope="row">Is anybody working on it?</th><td>Our <a href="#project-management">GitHub Project</a>.</td></tr>
+                  <tr><th scope="row">How do we establish what somebody wants?</th><td>The <a href="#workspace-define-a-requirement-md">workflow</a> in <code>engineering/workflows/</code>.</td></tr>
+                  <tr><th scope="row">How do I get Codex to interview me?</th><td>The <a href="#workspace-interview-me"><code>interview-me</code> skill</a>.</td></tr>
+                  <tr><th scope="row">Where’s the code that sends the alert?</th><td>The <a href="#workspace-repositories">application repository</a> for the service that does the work.</td></tr>
+                </tbody>
+              </table>
+              <p>Suppose the support team rings me back. They already have a service that rings the duty phone and we agree to use it.</p>
+              <p>I’d record their answer on the issue, update <code>docs/product.md</code> and put a link back to the issue alongside the rule. Then I’d clear the question from the card.</p>
+              <p>Six months later, you can find out what should happen by reading the product notes. If you’re wondering who on earth agreed to ring you at two in the morning, you can follow the link.</p>
+              <p>You’ll notice that quite a few of those answers would be exactly the same if we weren’t using AI.</p>
+              <p>If you were joining my team, I’d want you to know where to find the business rules, how to run the application and what we’d agreed about the way we work.</p>
+              <p>I point the agents at the same information.</p>
+              <p>I bring all of this together in a workspace for the product. I call it my <strong>agentic engineering workspace</strong>.</p>
+            </section>
+
+            <section id="product-workspace" aria-labelledby="heading-5">
+              <h2 id="heading-5">The anatomy of the workspace</h2>
+              <p>There’s quite a bit in this diagram. I certainly didn’t start with all of it.</p>
+              <p>If you’d like to see what difference it makes to write down a business rule, you can <a href="#two-files">try it with two Markdown files</a>. The rest of the workspace can wait.</p>
+              <p>Here’s what one of my workspaces looks like once a product’s under development. I’ve included the two skills and the workflow we’ll use in Part 2.</p>
+              <pre class="tree" aria-label="Product workspace directory tree"><span class="branch" aria-hidden="true"></span><a href="#workspace-product" class="root-title" aria-label="product/">product/</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-readme-md" class="file" aria-label="README.md">README.md</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-gitignore" class="file" aria-label=".gitignore">.gitignore</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-repositories-json" class="file" aria-label="repositories.json">repositories.json</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-docs" class="folder" aria-label="docs/">docs/</a>
+<span class="branch" aria-hidden="true">│   ├── </span><a href="#workspace-product-md" class="file" aria-label="docs/product.md">product.md</a>
+<span class="branch" aria-hidden="true">│   ├── </span><a href="#workspace-architecture-md" class="file" aria-label="docs/architecture.md">architecture.md</a>
+<span class="branch" aria-hidden="true">│   └── </span><a href="#workspace-decisions" class="folder" aria-label="docs/decisions/">decisions/</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-engineering" class="folder" aria-label="engineering/">engineering/</a>
+<span class="branch" aria-hidden="true">│   ├── </span><a href="#workspace-standards-md" class="file" aria-label="engineering/standards.md">standards.md</a>
+<span class="branch" aria-hidden="true">│   └── </span><a href="#workspace-workflows" class="folder" aria-label="engineering/workflows/">workflows/</a>
+<span class="branch" aria-hidden="true">│       └── </span><a href="#workspace-define-a-requirement-md" class="file" aria-label="engineering/workflows/define-a-requirement.md">define-a-requirement.md</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-scripts" class="folder" aria-label="scripts/">scripts/</a>
+<span class="branch" aria-hidden="true">│   ├── </span><a href="#workspace-setup-ps1" class="file" aria-label="scripts/setup.ps1">setup.ps1</a>
+<span class="branch" aria-hidden="true">│   └── </span><a href="#workspace-copy-skills-ps1" class="file" aria-label="scripts/copy-skills.ps1">copy-skills.ps1</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-agents-md" class="file" aria-label="AGENTS.md">AGENTS.md</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-claude-md" class="file" aria-label="CLAUDE.md">CLAUDE.md</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-agents-skills" class="folder" aria-label=".agents/skills/">.agents/skills/</a>
+<span class="branch" aria-hidden="true">│   ├── </span><a href="#workspace-interview-me" class="folder" aria-label=".agents/skills/interview-me/">interview-me/</a>
+<span class="branch" aria-hidden="true">│   │   └── </span><a href="#workspace-skill-md" class="file" aria-label=".agents/skills/interview-me/SKILL.md">SKILL.md</a>
+<span class="branch" aria-hidden="true">│   └── </span><a href="#workspace-create-task" class="folder" aria-label=".agents/skills/create-task/">create-task/</a>
+<span class="branch" aria-hidden="true">│       └── </span><a href="#workspace-create-task-skill-md" class="file" aria-label=".agents/skills/create-task/SKILL.md">SKILL.md</a>
+<span class="branch" aria-hidden="true">├── </span><a href="#workspace-claude-skills" class="folder" aria-label=".claude/skills/">.claude/skills/</a>
+<span class="branch" aria-hidden="true">│   ├── </span><a href="#workspace-claude-skills-interview-me" class="folder" aria-label=".claude/skills/interview-me/">interview-me/</a>
+<span class="branch" aria-hidden="true">│   │   └── </span><a href="#workspace-claude-skills-interview-me-skill-md" class="file" aria-label=".claude/skills/interview-me/SKILL.md">SKILL.md</a>
+<span class="branch" aria-hidden="true">│   └── </span><a href="#workspace-claude-skills-create-task" class="folder" aria-label=".claude/skills/create-task/">create-task/</a>
+<span class="branch" aria-hidden="true">│       └── </span><a href="#workspace-claude-skills-create-task-skill-md" class="file" aria-label=".claude/skills/create-task/SKILL.md">SKILL.md</a>
+<span class="branch" aria-hidden="true">└── </span><a href="#workspace-repositories" class="folder" aria-label="repositories/">repositories/</a>
+<span class="branch" aria-hidden="true">    ├── </span><a href="#workspace-api" class="folder" aria-label="repositories/api/">api/</a>
+<span class="branch" aria-hidden="true">    ├── </span><a href="#workspace-web" class="folder" aria-label="repositories/web/">web/</a>
+<span class="branch" aria-hidden="true">    └── </span><a href="#workspace-database" class="folder" aria-label="repositories/database/">database/</a></pre>
+              <p class="tour-help">Select a name to open its notes. Use “Back to diagram” to come back here.</p>
+              <h3>Why do I keep the workspace in a separate repository?</h3>
+              <p>You can clone my workspace and find you haven’t got a single line of application code.</p>
+              <p>That’s deliberate.</p>
+              <p>Suppose I’ve got a web application, an API and a database, each in its own repository. Where would you put the business rule about sending an alert?</p>
+              <p>I want the developer working on the API and the developer working on the web application to be working from the same description of the product. I keep that description in the workspace repository.</p>
+              <p>I use the same arrangement when there’s only one application repository. I know where to look whichever product I happen to be working on. There’s a cost to that. If I change a business rule and the code that implements it, I need to keep track of changes in two places.</p>
+              <p>If you’ve already got everything you need in one repository, you may be perfectly happy keeping it there.</p>
+              <p>Here are my notes on the individual files. If you’d prefer to get on with building the workspace, you can go straight to <a href="#workspace-setup">Part 2</a>.</p>
+              <details class="build-commands" id="tour-workspace">
+                <summary>The workspace repository</summary>
+                <h4 class="workspace-entry folder" id="workspace-product"><code>product/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>This is the root of my workspace. I name the folder after the product I’m working on. For example, my workspace for <a href="../../builds/alphacapture/">Alpha Capture</a> is called <code>alpha-capture</code>.</p>
+                <p>The workspace is a Git repository in its own right. I follow the same structure whether the application code lives in a single repository or is spread across several.</p>
+                <h4 class="workspace-entry file" id="workspace-readme-md"><code>README.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>If you were joining the team, this is the first file I’d ask you to read. It tells you what we’re building, how to get it running on your machine and how to check it works. You’ll also find links to the documentation and our GitHub Project.</p>
+                <p>If the API needs to be running before you start the web application, I’d mention that here. I’d explain how to run the API’s tests in its own README.</p>
+                <h4 class="workspace-entry file" id="workspace-gitignore"><code>.gitignore</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>Git ignores <code>repositories/</code> when it’s looking for changes in the workspace. Each application repository has its own Git history.</p>
+                <p>I also ask Git to ignore <code>.claude/skills/</code>. I keep the originals in <code>.agents/skills/</code> and can make another copy for Claude Code whenever I need one.</p>
+                <h4 class="workspace-entry file" id="workspace-repositories-json"><code>repositories.json</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>I list the repositories that make up the application here. For each one I record where to clone it from and what to call the folder on my machine.</p>
+                <p>The list tells me where to get the code. To reproduce a particular investigation I’d also need the revision I checked in each repository.</p>
+              </details>
+              <details class="build-commands" id="tour-product">
+                <summary>What we’re building</summary>
+                <h4 class="workspace-entry folder" id="workspace-docs"><code>docs/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>If I’m working on the API and you’re working on the web application, we both need to know how the product’s supposed to behave. That’s one of the reasons I keep the documentation we share at the top of the workspace.</p>
+                <p>Depending on the product, you might also find a glossary of terms the business uses, sketches of the screens or a description of the data we exchange with another system.</p>
+                <h4 class="workspace-entry file" id="workspace-product-md"><code>product.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>This is where I describe who we’re building the product for and what they’re trying to do. I record the business rules we’ve agreed, with examples of how they apply, and list any outstanding questions separately.</p>
+                <p>The code tells me what the software does. <code>product.md</code> gives me something to check it against.</p>
+                <h4 class="workspace-entry file" id="workspace-architecture-md"><code>architecture.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>If you asked me how it all fits together, this is the file I’d open.</p>
+                <p>In this example I’d probably start with a sketch showing how the web application, the API and the database communicate. I’d explain what each is responsible for and link to the relevant repository.</p>
+                <h4 class="workspace-entry folder" id="workspace-decisions"><code>decisions/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>Every now and again I come across something I wrote a few years ago and wonder <em>why on earth did I do it that way?</em></p>
+                <p>That’s when I’m pleased I left myself a note. I keep one file per decision, explaining what we were trying to achieve, what else we considered and why we chose the approach we did.</p>
+              </details>
+              <details class="build-commands" id="tour-working">
+                <summary>How we work</summary>
+                <h4 class="workspace-entry folder" id="workspace-engineering"><code>engineering/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>I use <code>docs</code> to describe the product and <code>engineering</code> to describe how we work on it.</p>
+                <h4 class="workspace-entry file" id="workspace-standards-md"><code>standards.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>This is where I keep the conventions we’ve agreed as a team. For example, what do we expect to see in a pull request? Which checks do we run before we ask a colleague to review it?</p>
+                <h4 class="workspace-entry folder" id="workspace-workflows"><code>workflows/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>If I’ve explained to three people how we go about the same piece of work, it’s probably about time I wrote it down. I keep a file here for each of those jobs.</p>
+                <h4 class="workspace-entry file" id="workspace-define-a-requirement-md"><code>define-a-requirement.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>This is the sequence we’ll follow when somebody asks for a change. It tells us what to read, when to use each skill and when we need an answer from somebody before we can go any further.</p>
+              </details>
+              <details class="build-commands" id="tour-agents">
+                <summary>Working with agents</summary>
+                <h4 class="workspace-entry file" id="workspace-agents-md"><code>AGENTS.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>I start Codex at the root of the workspace. In <code>AGENTS.md</code> I point it to the same files I’ve just shown you. For example, I tell it to look in <code>docs/product.md</code> for the business rules. If we change a rule, I’ve only got one place to update it.</p>
+                <p>I also tell the agent what I want back. If it’s investigated a problem, I want to know which revision it checked, what it found and what it couldn’t verify.</p>
+                <p>It matters where you start. If you open Codex inside <code>repositories/api/</code>, it can treat the API as the root of its project. You could miss the <a href="https://developers.openai.com/codex/guides/agents-md/">instructions</a> and <a href="https://developers.openai.com/codex/skills/">skills</a> above it. I start at the workspace root and ask it to read the API’s own instructions before touching the code.</p>
+                <h4 class="workspace-entry file" id="workspace-claude-md"><code>CLAUDE.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>In this workspace, <code>CLAUDE.md</code> contains a single line, <a href="https://code.claude.com/docs/en/memory"><code>@AGENTS.md</code></a>. It imports the instructions I’ve already written for Codex so a colleague using Claude Code gets the same guidance.</p>
+                <h4 class="workspace-entry folder" id="workspace-agents-skills"><code>.agents/skills/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>A skill is a set of instructions I can give an agent for a particular task. I keep each skill in its own folder here so Codex can find it when I’m working on the product.</p>
+                <h4 class="workspace-entry folder" id="workspace-interview-me"><code>interview-me/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>I’m quite capable of asking an agent to build me something because I think I ought to have it. I use this skill to help me work out what I actually want.</p>
+                <h4 class="workspace-entry file" id="workspace-skill-md"><code>SKILL.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>Addy’s skill asks one question at a time and takes a guess at the answer. It uses 95% confidence as a rule of thumb for when to summarise what it thinks I want. I still have to check the summary.</p>
+                <h4 class="workspace-entry folder" id="workspace-create-task"><code>create-task/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>I wrote this one to turn a request into a proposed GitHub issue.</p>
+                <h4 class="workspace-entry file" id="workspace-create-task-skill-md"><code>SKILL.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>Here I’ve written down how to check for existing work, what to include in the draft and when to wait for my approval.</p>
+                <h4 class="workspace-entry folder" id="workspace-claude-skills"><code>.claude/skills/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>This is where Claude Code looks for the project’s skills.</p>
+                <h4 class="workspace-entry folder" id="workspace-claude-skills-interview-me"><code>interview-me/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>You’ve just seen a folder with the same name under <code>.agents/skills/</code>. This is the copy that <code>copy-skills.ps1</code> made for Claude Code.</p>
+                <h4 class="workspace-entry file" id="workspace-claude-skills-interview-me-skill-md"><code>SKILL.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>Suppose I want to change the way the agent interviews me. Which of the two files do I edit?</p>
+                <p>I change the original in <code>.agents/skills/interview-me/</code> and run <code>copy-skills.ps1</code> again. If I edited the file here, I’d lose my changes the next time I ran the script.</p>
+                <h4 class="workspace-entry folder" id="workspace-claude-skills-create-task"><code>create-task/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>Here’s the copy of my own skill.</p>
+                <h4 class="workspace-entry file" id="workspace-claude-skills-create-task-skill-md"><code>SKILL.md</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>To change this one I’d edit <code>.agents/skills/create-task/SKILL.md</code> and run the copy script again.</p>
+              </details>
+              <details class="build-commands" id="tour-setup">
+                <summary>Getting everybody set up</summary>
+                <h4 class="workspace-entry folder" id="workspace-scripts"><code>scripts/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>This is where I keep the scripts we use across the workspace. A script I only use to test the API lives with the API.</p>
+                <h4 class="workspace-entry file" id="workspace-setup-ps1"><code>setup.ps1</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>Git doesn’t keep track of empty folders. If you cloned my workspace, you might find that <code>docs/decisions/</code> was missing simply because I hadn’t recorded a decision yet.</p>
+                <p>I use this PowerShell script to put those folders back. It also reads <code>repositories.json</code> and clones any application repositories you’re missing into <code>repositories/</code>.</p>
+                <p>If we add another service in six months’ time, you can run it again without disturbing the work you’ve got in progress.</p>
+                <h4 class="workspace-entry file" id="workspace-copy-skills-ps1"><code>copy-skills.ps1</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>If I want to use the same skills in Codex and Claude Code, I run this script. It copies each skill, including any supporting files, from <code>.agents/skills/</code> into <code>.claude/skills/</code>.</p>
+                <h4 class="workspace-entry folder" id="workspace-repositories"><code>repositories/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>This is where you’ll find the application code. In the example above I’ve got three Git repositories sitting alongside one another. If all the code lived in one repository, you’d see just the one folder here.</p>
+                <h4 class="workspace-entry folder" id="workspace-api"><code>api/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>This repository contains the code for the API and its tests. If I change the way the API handles a request, this is where I commit that change.</p>
+                <p>It’s worth remembering that Git can tell me I’ve got a clean working tree at the top of the workspace when I’m halfway through changing the API.</p>
+                <h4 class="workspace-entry folder" id="workspace-web"><code>web/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>The web application and its tests live here. If you asked me what happens between somebody pressing <em>Save</em> and a request reaching the API, this is where I’d start looking.</p>
+                <h4 class="workspace-entry folder" id="workspace-database"><code>database/</code><a href="#product-workspace" class="back-to-tree" aria-label="Back to workspace diagram"></a></h4>
+                <p>Finally, this is where I keep the definition of the database and the scripts that take it from one version to the next. If I wanted to know when we added a particular column to a table, I’d look at the Git history in here.</p>
+              </details>
+            </section>
+
+            <section id="workspace-setup" aria-labelledby="heading-6">
+              <div class="part-sign"><span>Part 2</span>Building your own workspace</div>
+              <h2 id="heading-6">From an empty folder</h2>
+              <p>If you’d like to work through the rest of the guide with me, we’ll start with an empty folder. If you already have an application, leave it where it is for now. We’ll give ourselves somewhere to experiment.</p>
+              <p>I’m using Windows, <a href="https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell">PowerShell 7</a> and <a href="https://git-scm.com/install/">Git</a>. We’ll use <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> for the first check and the interviews. If you’re following the GitHub example in Section 09, you’ll also need <a href="https://cli.github.com/">GitHub CLI</a> and a personal GitHub account.</p>
+              <p>You can get quite a long way without a GitHub account. If you’re starting with an empty folder, begin with <a href="#setup-01">Step 01 below</a>. How far you go is up to you.</p>
+              <table class="guide-table">
+                <thead>
+                  <tr><th scope="col">If you’d like to…</th><th scope="col">You can stop after</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">See whether writing down a rule makes a difference</th><td>Section 07 · Giving the agent some context</td></tr>
+                  <tr><th scope="row">Try the interview from Part 1</th><td>Section 08 · Borrowing a skill</td></tr>
+                  <tr><th scope="row">Write a skill and try the workflow</th><td>Section 11 · Putting it all together. You can work locally or include the GitHub walkthrough in Section 09.</td></tr>
+                  <tr><th scope="row">Change the workflow and see what difference it makes</th><td>Section 12 · The dashboard I did need</td></tr>
+                </tbody>
+              </table>
+              <details class="build-commands" id="existing-repository">
+                <summary>Which repository am I creating?</summary>
+                <p>We’re creating a Git repository for the workspace itself. Even if all my application code lives in one repository, I keep that repository separate.</p>
+                <p>If you’re starting a new project, choose a name for the workspace. I’ll use <code>my-project</code> in the examples.</p>
+                <p>Suppose you already have an application called <code>my-project</code>. I’d leave that folder exactly where it is and create <code>my-project-workspace</code> alongside it.</p>
+                <pre class="tree parent-example" aria-label="Two folders side by side">C:\Source\GitHub\
+├── my-project\
+└── my-project-workspace\</pre>
+                <p>In both cases, start in the <strong>parent folder</strong>. Leave the list of application repositories empty for now. I’ll show you how to <a href="#connect-application">connect your application</a> in Section 09. You can do that even if you skip the GitHub walkthrough.</p>
+              </details>
+              <h3 class="folder-step" id="setup-01"><span>Step 01</span> Create the workspace</h3>
+              <p>Open PowerShell 7 in the parent folder, outside any Git repository. In my example that’s <code>C:\Source\GitHub</code>. I’ll call this window <strong>Checks</strong>. Keep File Explorer alongside it so you can compare what you’ve created with the diagrams.</p>
+              <p>First check that you’re running PowerShell 7 and that Git and Codex are available. If you need to install anything, use the links above and reopen PowerShell.</p>
+              <pre><code class="language-powershell">$PSVersionTable.PSVersion
+git --version
+codex --version
+</code></pre>
+              <p>The local setup was checked with PowerShell 7.7.0 and Git for Windows 2.53.0. Your version numbers may be different.</p>
+              <p>Change <code>my-project</code> on the first line to a new name for your workspace. If you’re going to follow the GitHub example, check the name’s available in your account as well. I use lower case and separate words with a hyphen.</p>
+              <pre><code class="language-powershell">$Name = &#39;my-project&#39;
+New-Item -ItemType Directory -Path $Name -ErrorAction Stop
+Set-Location -LiteralPath $Name
+git init -b main
+</code></pre>
+              <p class="step-check"><strong>Check</strong> You should be in the new folder on branch <code>main</code>. Run the remaining commands from here. I’ll use <code>product</code> in the diagrams and leave out Git’s hidden <code>.git</code> folder.</p>
+              <p>Create an empty README, tell Git which folders to ignore and start with an empty list of application repositories.</p>
+              <pre><code class="language-powershell">New-Item -ItemType File -Path README.md
+
+@&#39;
+/repositories/
+/.claude/skills/
+&#39;@ -split &#39;\r?\n&#39; | Set-Content -LiteralPath .gitignore
+
+Set-Content -LiteralPath repositories.json -Value &#39;[]&#39;
+</code></pre>
+              <p class="step-check"><strong>Check</strong> Open <code>.gitignore</code>. You should see two lines. Each application repository will have its own Git history and you can recreate the copies of the skills. Open <code>repositories.json</code>. It should contain just <code>[]</code>.</p>
+              <pre class="tree" aria-label="Workspace after step 1. New entries are highlighted."><span class="branch" aria-hidden="true"></span><span class="root-title">product/</span>
+<span class="branch" aria-hidden="true">├── </span><mark><span class="file">README.md</span></mark>
+<span class="branch" aria-hidden="true">├── </span><mark><span class="file">.gitignore</span></mark>
+<span class="branch" aria-hidden="true">└── </span><mark><span class="file">repositories.json</span></mark></pre>
+              <h3 class="folder-step" id="setup-02"><span>Step 02</span> Add the documentation and engineering folders</h3>
+              <p>Create the files for the product notes and architecture. I keep a separate folder for decisions so I can record why we chose a particular approach.</p>
+              <pre><code class="language-powershell">New-Item -ItemType Directory -Path docs
+New-Item -ItemType File -Path docs/product.md
+New-Item -ItemType File -Path docs/architecture.md
+New-Item -ItemType Directory -Path docs/decisions
+</code></pre>
+              <p>Leave <code>standards.md</code> and the <code>workflows/</code> folder empty for now. As you agree how you’re going to work as a team, this is where you’ll record it.</p>
+              <pre><code class="language-powershell">New-Item -ItemType Directory -Path engineering
+New-Item -ItemType File -Path engineering/standards.md
+New-Item -ItemType Directory -Path engineering/workflows
+</code></pre>
+              <pre class="tree" aria-label="Workspace after step 2. New entries are highlighted."><span class="branch" aria-hidden="true"></span><span class="root-title">product/</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">README.md</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">.gitignore</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">repositories.json</span>
+<span class="branch" aria-hidden="true">├── </span><mark><span class="folder">docs/</span></mark>
+<span class="branch" aria-hidden="true">│   ├── </span><mark><span class="file">product.md</span></mark>
+<span class="branch" aria-hidden="true">│   ├── </span><mark><span class="file">architecture.md</span></mark>
+<span class="branch" aria-hidden="true">│   └── </span><mark><span class="folder">decisions/</span></mark>
+<span class="branch" aria-hidden="true">└── </span><mark><span class="folder">engineering/</span></mark>
+<span class="branch" aria-hidden="true">    ├── </span><mark><span class="file">standards.md</span></mark>
+<span class="branch" aria-hidden="true">    └── </span><mark><span class="folder">workflows/</span></mark></pre>
+              <h3 class="folder-step" id="setup-03"><span>Step 03</span> Add the setup scripts</h3>
+              <ol>
+                <li><a href="../../assets/downloads/the-agentic-engineering-workspace/workspace-files.zip" download>Download the workspace files</a> and extract them <strong>outside</strong> your workspace.</li>
+                <li>Copy just the <code>scripts</code> folder into your workspace. You’ve already created the other two files.</li>
+                <li>Open both scripts and read them before you run them.</li>
+              </ol>
+              <p>I use <code>setup.ps1</code> to put back the empty folders Git leaves behind and to clone any missing application repositories. I use <code>copy-skills.ps1</code> to make a copy of each shared skill for Claude Code.</p>
+              <details class="build-commands" id="scripts-tree">
+                <summary>Show me the workspace with the scripts in place</summary>
+                <pre class="tree" aria-label="Workspace after step 3. New entries are highlighted."><span class="branch" aria-hidden="true"></span><span class="root-title">product/</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">README.md</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">.gitignore</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">repositories.json</span>
+<span class="branch" aria-hidden="true">├── </span><span class="folder">docs/</span>
+<span class="branch" aria-hidden="true">│   ├── </span><span class="file">product.md</span>
+<span class="branch" aria-hidden="true">│   ├── </span><span class="file">architecture.md</span>
+<span class="branch" aria-hidden="true">│   └── </span><span class="folder">decisions/</span>
+<span class="branch" aria-hidden="true">├── </span><span class="folder">engineering/</span>
+<span class="branch" aria-hidden="true">│   ├── </span><span class="file">standards.md</span>
+<span class="branch" aria-hidden="true">│   └── </span><span class="folder">workflows/</span>
+<span class="branch" aria-hidden="true">└── </span><mark><span class="folder">scripts/</span></mark>
+<span class="branch" aria-hidden="true">    ├── </span><mark><span class="file">setup.ps1</span></mark>
+<span class="branch" aria-hidden="true">    └── </span><mark><span class="file">copy-skills.ps1</span></mark></pre>
+              </details>
+              <p>If you’ve copied the folder, go straight to <a href="#setup-04">Step 04</a>.</p>
+              <details class="script-source" id="manual-scripts">
+                <summary>Prefer to create the scripts yourself?</summary>
+                <p>Use this option if you skipped the download. Run the three blocks below in <strong>Checks</strong>, in order.</p>
+                <p><strong>Create the folder</strong></p>
+                <pre><code class="language-powershell">New-Item -ItemType Directory -Path scripts
+</code></pre>
+                <p><strong>Create <code>scripts/setup.ps1</code></strong></p>
+                <pre><code class="language-powershell">@&#39;
+$ErrorActionPreference = &#39;Stop&#39;
+$root = Split-Path -Parent $PSScriptRoot
+$list = Join-Path $root &#39;repositories.json&#39;
+$repos = Get-Content -LiteralPath $list -Raw | ConvertFrom-Json -NoEnumerate
+
+if ($repos -isnot [array]) {
+    throw &#39;Use a JSON array in repositories.json.&#39;
+}
+
+$folders = @(
+    &#39;docs/decisions&#39;
+    &#39;engineering/workflows&#39;
+    &#39;.agents/skills&#39;
+    &#39;.claude/skills&#39;
+    &#39;repositories&#39;
+)
+foreach ($directory in $folders) {
+    $path = Join-Path $root $directory
+    New-Item -ItemType Directory -Path $path -Force | Out-Null
+}
+
+if ($repos.Count -eq 0) {
+    &#39;No repositories to clone.&#39;
+    return
+}
+
+$folder = Join-Path $root &#39;repositories&#39;
+
+foreach ($repo in $repos) {
+    $name = [string]$repo.name
+    $url = [string]$repo.url
+    if ($name -notmatch &#39;^[a-zA-Z0-9][a-zA-Z0-9._-]*$&#39; -or
+        [string]::IsNullOrWhiteSpace($url)) {
+        throw &#39;Each repository needs a folder name and a clone URL.&#39;
+    }
+
+    $path = Join-Path $folder $name
+    if (Test-Path -LiteralPath $path) {
+        if (!(Test-Path -LiteralPath (Join-Path $path &#39;.git&#39;))) {
+            throw &quot;Check the existing folder $path.&quot;
+        }
+        $origin = git -C $path remote get-url origin
+        if ($LASTEXITCODE -ne 0 -or $origin -cne $url) {
+            throw &quot;Check the origin of $name.&quot;
+        }
+        continue
+    }
+
+    git clone -- $url $path
+    if ($LASTEXITCODE -ne 0) { throw &quot;Could not clone $name.&quot; }
+}
+&#39;@ -split &#39;\r?\n&#39; | Set-Content -LiteralPath scripts/setup.ps1
+</code></pre>
+                <p><strong>Create <code>scripts/copy-skills.ps1</code></strong></p>
+                <p>The script replaces matching files in <code>.claude/skills/</code>. Make your changes in <code>.agents/skills/</code> so you can run it again without losing them.</p>
+                <pre><code class="language-powershell">@&#39;
+$ErrorActionPreference = &#39;Stop&#39;
+$root = Split-Path -Parent $PSScriptRoot
+$source = Join-Path $root &#39;.agents/skills&#39;
+$target = Join-Path $root &#39;.claude/skills&#39;
+
+if (!(Test-Path -LiteralPath $source -PathType Container)) {
+    &#39;No skills to copy.&#39;
+    return
+}
+
+$skills = @(Get-ChildItem -LiteralPath $source -Directory | Where-Object {
+    Test-Path -LiteralPath (Join-Path $_.FullName &#39;SKILL.md&#39;) -PathType Leaf
+})
+
+if ($skills.Count -eq 0) {
+    &#39;No skills to copy.&#39;
+    return
+}
+
+New-Item -ItemType Directory -Path $target -Force | Out-Null
+foreach ($skill in $skills) {
+    $path = Join-Path $target $skill.Name
+    if (Test-Path -LiteralPath $path) {
+        $item = Get-Item -LiteralPath $path -Force
+        if ($item.LinkType -or !$item.PSIsContainer) {
+            throw &quot;Check the existing link or file at $path.&quot;
+        }
+    }
+    Copy-Item -LiteralPath $skill.FullName -Destination $target -Recurse -Force
+    &quot;Copied $($skill.Name).&quot;
+}
+&#39;@ -split &#39;\r?\n&#39; | Set-Content -LiteralPath scripts/copy-skills.ps1
+</code></pre>
+              </details>
+              <h3 class="folder-step" id="setup-04"><span>Step 04</span> Add the instructions and the remaining folders</h3>
+              <p>I keep one set of instructions in <code>AGENTS.md</code>. The line in <code>CLAUDE.md</code> tells Claude Code to read the same file.</p>
+              <pre><code class="language-powershell">New-Item -ItemType File -Path AGENTS.md
+Set-Content -LiteralPath CLAUDE.md -Value &#39;@AGENTS.md&#39;
+</code></pre>
+              <p class="step-check"><strong>Check</strong> <code>AGENTS.md</code> is empty. <code>CLAUDE.md</code> contains <code>@AGENTS.md</code>.</p>
+              <p>I keep the skills we share in <code>.agents/skills</code> and the copies for Claude Code in <code>.claude/skills</code>. Keep the full stop at the beginning of both folder names. The application code will go in <code>repositories</code>.</p>
+              <pre><code class="language-powershell">New-Item -ItemType Directory -Path .agents/skills, .claude/skills, repositories
+</code></pre>
+              <p><code>setup.ps1</code> will quite happily create all three for you. I’ve included them here so you can see what you ought to end up with. Leave <code>repositories</code> empty and <code>repositories.json</code> as <code>[]</code> until you’re ready to <a href="#connect-application">connect your application</a>.</p>
+              <pre class="tree" id="completed-tree" aria-label="Workspace after step 4. New entries are highlighted."><span class="branch" aria-hidden="true"></span><span class="root-title">product/</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">README.md</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">.gitignore</span>
+<span class="branch" aria-hidden="true">├── </span><span class="file">repositories.json</span>
+<span class="branch" aria-hidden="true">├── </span><span class="folder">docs/</span>
+<span class="branch" aria-hidden="true">│   ├── </span><span class="file">product.md</span>
+<span class="branch" aria-hidden="true">│   ├── </span><span class="file">architecture.md</span>
+<span class="branch" aria-hidden="true">│   └── </span><span class="folder">decisions/</span>
+<span class="branch" aria-hidden="true">├── </span><span class="folder">engineering/</span>
+<span class="branch" aria-hidden="true">│   ├── </span><span class="file">standards.md</span>
+<span class="branch" aria-hidden="true">│   └── </span><span class="folder">workflows/</span>
+<span class="branch" aria-hidden="true">├── </span><mark><span class="folder">scripts/</span></mark>
+<span class="branch" aria-hidden="true">│   ├── </span><mark><span class="file">setup.ps1</span></mark>
+<span class="branch" aria-hidden="true">│   └── </span><mark><span class="file">copy-skills.ps1</span></mark>
+<span class="branch" aria-hidden="true">├── </span><mark><span class="file">AGENTS.md</span></mark>
+<span class="branch" aria-hidden="true">├── </span><mark><span class="file">CLAUDE.md</span></mark>
+<span class="branch" aria-hidden="true">├── </span><mark><span class="folder">.agents/skills/</span></mark>
+<span class="branch" aria-hidden="true">├── </span><mark><span class="folder">.claude/skills/</span></mark>
+<span class="branch" aria-hidden="true">└── </span><mark><span class="folder">repositories/</span></mark></pre>
+              <details class="build-commands" id="repository-example">
+                <summary>Adding repositories later · Example repositories.json</summary>
+                <p>Here’s an example for an API and a web application. When you have repositories of your own, use their clone addresses in <code>repositories.json</code>. Keep credentials out of those addresses. You’ll be sharing this file.</p>
+                <pre><code class="language-json">[
+  {
+    &quot;name&quot;: &quot;api&quot;,
+    &quot;url&quot;: &quot;https://github.com/YOUR-ACCOUNT/product-api.git&quot;
+  },
+  {
+    &quot;name&quot;: &quot;web&quot;,
+    &quot;url&quot;: &quot;https://github.com/YOUR-ACCOUNT/product-web.git&quot;
+  }
+]
+</code></pre>
+                <p>The <code>url</code> tells Git where to find each repository. The <code>name</code> tells the script what to call the folder. With access to both repositories, running <code>setup.ps1</code> would give you the following folders.</p>
+                <pre class="tree repository-preview" aria-label="Example after cloning two repositories">repositories/
+├── api/
+└── web/</pre>
+              </details>
+              <h3 class="folder-step" id="setup-05"><span>Step 05</span> Check the workspace</h3>
+              <p>In <strong>Checks</strong>, run both scripts and list the files and folders.</p>
+              <pre><code class="language-powershell">pwsh -NoProfile -File ./scripts/setup.ps1
+pwsh -NoProfile -File ./scripts/copy-skills.ps1
+tree.com /F /A
+</code></pre>
+              <p class="step-check"><strong>Check</strong> You should see <code>No repositories to clone.</code> and <code>No skills to copy.</code> Both runs have succeeded. We haven’t added an application repository or written a skill yet.</p>
+              <details class="build-commands" id="windows-scripts">
+                <summary>What if Windows won’t let me run the scripts?</summary>
+                <p>If PowerShell says a script isn’t digitally signed, type <code>Get-ExecutionPolicy</code> in <strong>Checks</strong>. With <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.5#manage-signed-and-unsigned-scripts">RemoteSigned</a>, PowerShell can block an unsigned script that Windows has marked as downloaded from the internet.</p>
+                <p>I’d go back to <a href="#setup-03">Step 03</a> and open the instructions for creating the scripts by hand. I’d compare each downloaded file with the lines between <code>@&#39;</code> and <code>&#39;@</code> in the corresponding PowerShell block.</p>
+                <p>Only <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file?view=powershell-7.5">unblock an individual file</a> if you trust its source, understand what it does and have permission to run it. Then repeat Step 05.</p>
+                <p>If your organisation restricts which scripts you can run, check with your IT team. Leave the execution policy as it is.</p>
+              </details>
+              <p>Compare the listing with the diagram from <a href="#completed-tree">Step 04</a>. Windows may list the folders in a different order. It shows <code>.agents</code> and <code>skills</code> on separate lines.</p>
+              <p><strong>Start Codex</strong></p>
+              <p>I use two PowerShell windows. I run commands in <strong>Checks</strong> and talk to the agent in <strong>Codex</strong>. That way I can check what it tells me without interrupting the conversation.</p>
+              <ol>
+                <li>Open a second PowerShell window in the folder containing <code>README.md</code>. This is your <strong>Codex</strong> window.</li>
+                <li>Type <code>Get-Location</code> and press Enter. Check that the path ends in the workspace name you chose in Step 01.</li>
+                <li>Type <code>codex</code> and press Enter. <a href="https://developers.openai.com/codex/cli/">Sign in</a> if asked. If Codex asks whether you trust the folder, check the path before you answer.</li>
+                <li>At the Codex prompt, paste the question below. If it asks to run a command, read it first. For this check I’m happy for it to read the files and inspect Git. I haven’t asked it to write anything.</li>
+              </ol>
+              <p>Paste PowerShell blocks into <strong>Checks</strong> and questions into <strong>Codex</strong>. Use <strong>Copy prompt and diagram</strong> for this first question. If you’re copying by hand, include the <a href="#completed-tree">last diagram</a> after the question.</p>
+              <blockquote class="build-prompt folder-check">
+                <p>Check the workspace I’ve opened against the diagram below. The top folder is called product in the diagram. Use my folder’s actual name. Read the files, including hidden ones. Leave out .git and everything inside it. Which folder and branch am I on? How many files are there and which ones contain anything? What does CLAUDE.md import and which folders does Git ignore? Tell me what’s missing, unexpected or unverified. Use relative paths and keep your answer brief. Don’t change anything or run the scripts.</p>
+              </blockquote>
+              <p class="step-check"><strong>Check</strong> You should have ten files outside <code>.git</code>. Only <code>.gitignore</code>, <code>repositories.json</code>, <code>CLAUDE.md</code> and the two scripts should contain anything.</p>
+              <p>I check two more things. Does the answer tell me that <code>CLAUDE.md</code> imports <code>@AGENTS.md</code>? Does it identify <code>repositories/</code> and <code>.claude/skills/</code> as the folders Git ignores? Codex can count ten files just by reading the diagram.</p>
+              <details class="build-commands" id="folder-answer">
+                <summary>What did Codex find in my workspace?</summary>
+                <figure class="atlas-shot">
+                  <a class="inspect-photo" href="../../assets/img/notes/engineering-workspace/workspace-check.png">
+                    <img width="1059" height="893"
+                      src="../../assets/img/notes/engineering-workspace/workspace-check.png" loading="lazy" decoding="async"
+                      alt="The answer I got for my-project. I’ve displayed the Markdown saved by Codex CLI.">
+                  </a>
+                  <figcaption>The answer I got for my-project. I’ve displayed the Markdown saved by Codex CLI.</figcaption>
+                </figure>
+                <p>Notice what it couldn’t verify. I ran the scripts in <strong>Checks</strong>. Codex didn’t.</p>
+              </details>
+              <p>We’ve now got somewhere to keep everything.</p>
+              <p>At the moment Codex knows rather more about the contents of the folder than it does about the product we’re supposed to be building.</p>
+              <p>Let’s do something about that.</p>
+            </section>
+
+            <section id="product-knowledge" aria-labelledby="heading-7">
+              <h2 id="heading-7">Giving the agent some context</h2>
+              <details class="build-commands" id="two-files">
+                <summary>Just here to try the two files?</summary>
+                <p>You’ll need <a href="https://git-scm.com/install/">Git</a>, <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> and somewhere to experiment. I’d use a spare repository. Check whether it already contains <code>AGENTS.md</code> at the top or <code>docs/product.md</code>.</p>
+                <p>If either file exists, I’d leave it alone. You can always open PowerShell in a new, empty folder outside any other repository and run <code>git init -b main</code>. That’s what I’d do if I hadn’t got a spare repository.</p>
+                <p>Create <code>AGENTS.md</code> at the top of the repository and save these two lines in it.</p>
+                <pre><code class="language-markdown">Use docs/product.md for agreed business rules.
+If a rule is missing or ambiguous, tell me what you need clarified. Keep proposals separate from agreements.
+</code></pre>
+                <p>Create a <code>docs</code> folder if you need one. Save the <a href="#overnight-notes">overnight jobs example below</a> as <code>docs/product.md</code>. That’s your second file.</p>
+                <p>You can skip the longer set of instructions and <a href="#ask-about-email">ask the first question</a>. If you’d like to build the full workspace afterwards, <a href="#setup-01">start Section 06 in a new folder</a> so the file counts match.</p>
+              </details>
+              <p>Suppose we’ve been back to the people who support the application overnight. For the purposes of this exercise, we’ll assume they’ve agreed when an alert should be sent. We’re still waiting for an answer about how to send it.</p>
+              <p id="overnight-notes">If you’re trying the example, put the following text in <code>docs/product.md</code> and save it. If you’re setting up a real product, pick a rule you’ve actually agreed and use your own examples throughout.</p>
+              <pre><code class="language-markdown"># Overnight jobs
+
+The person on call needs to know when an overnight job
+has failed and requires their attention.
+
+## Agreed behaviour
+
+Send one alert to the person on call as soon as a job
+has exhausted all its retries and is still unsuccessful.
+
+Include the name of the job and a link to the failed run.
+
+If a retry succeeds, don't send an alert.
+
+## Examples
+
+The prices job fails at 02:00 and succeeds when it retries
+at 02:05. No alert is sent.
+
+The prices job fails at 02:00. All its retries fail.
+The person on call receives one alert.
+
+## Outstanding questions
+
+How should the alert be delivered?
+</code></pre>
+              <p>That’s about as much as I’d want to write at this stage. We can add to it as we find out more.</p>
+              <p>If you’re using the two-file shortcut, <a href="#ask-about-email">go straight to the question</a>. If you’ve come from Section 06, open the empty <code>AGENTS.md</code> at the top of your workspace, paste in these instructions and save it.</p>
+              <pre><code class="language-markdown"># Working on this product
+
+Start with README.md for information about the workspace.
+Use docs/product.md for agreed business rules.
+
+If a rule is missing or ambiguous, tell me what
+you need clarified. Keep proposals separate from
+decisions we've already agreed.
+
+Read docs/architecture.md and engineering/standards.md
+before making changes. Check for existing work.
+Read the relevant repository's README and local instructions.
+Run Git commands in the repository that owns the files.
+
+Tell me which revision you checked, what you found
+and what you couldn't verify.
+</code></pre>
+              <p>The README’s still empty. We’ll come back to that.</p>
+              <p id="ask-about-email">If Codex is running, type <code>/quit</code>. Open PowerShell at the top of the repository, check where you are with <code>Get-Location</code> and type <code>codex</code>. I want a fresh conversation, just as you’d have if you’d joined the team this morning.</p>
+              <blockquote class="build-prompt">
+                <p>The prices job failed at two this morning. It ran again five minutes later and completed successfully.</p>
+                <p>Should I have received an email?</p>
+                <p>Tell me how you arrived at your answer and where you found the information. Don’t change anything.</p>
+              </blockquote>
+              <p>In Part 1 I played the person on call. For the interviews in Part 2, I gave Codex the story about Tuesday morning and asked it to take my place. One Codex session answered the questions. Another had the workspace open and did the interviewing.</p>
+              <p>I started with the question about the email. The first couple of sentences in the reply were reassuring.</p>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p><strong>No, you shouldn't have received an email.</strong> The successful retry at 02:05 means no alert was required.</p>
+              </div>
+              <p>I was more interested in a line a little further down.</p>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p><strong>One outstanding decision:</strong> Lines 23–25 leave the alert delivery method undecided. Email hasn't been agreed as the delivery channel.</p>
+              </div>
+              <p>Those are two separate things. Have a look at lines 17 and 18 in the example above, then at the question on line 25.</p>
+              <details class="build-commands" id="check-email">
+                <summary>Read the first reply in full</summary>
+                <div class="answer">
+                  <div class="speaker">Codex</div>
+                  <p><strong>No, you shouldn't have received an email.</strong> The successful retry at 02:05 means no alert was required.</p>
+                  <p>I checked <code>docs/product.md</code>, which the workspace instructions identify as the source of agreed business rules.</p>
+                  <p><strong>Lines 8–13:</strong> An alert is sent only after all retries have failed. A successful retry suppresses the alert.</p>
+                  <p><strong>Lines 17–18:</strong> The document gives your exact scenario as an example, including the 02:00 failure and 02:05 successful retry. It explicitly says “No alert is sent.”</p>
+                  <p><strong>One outstanding decision:</strong> Lines 23–25 leave the alert delivery method undecided. Email hasn't been agreed as the delivery channel.</p>
+                  <p><strong>What I verified:</strong> I checked the current working copy on <code>main</code>. There are no Git commits yet, so there is no revision hash to report. No implementation repository or execution logs were available to verify what actually happened this morning.</p>
+                  <p>I made no changes.</p>
+                </div>
+              </details>
+              <details class="build-commands" id="method">
+                <summary>How the examples were tried</summary>
+                <p>For the first set of tests I used five fresh conversations. The first was about the product notes, the second used the interview skill on its own and in the remaining three I gave Codex the name of the workflow. The sessions doing the interviewing could read the files. They hadn’t seen the conversation in Part 1.</p>
+                <p>The tests used Codex CLI 0.178.0 in read-only mode through its local app server on Windows. The model reported for all five was <code>gpt-6.3-astra</code>. I used the local route through the guide. The two copies of the workflow differed by the two lines in <a href="#two-extra-lines">Section 12</a>. There were no commits, application checkouts or GitHub remotes. The files were compared before and afterwards. None changed.</p>
+                <p>Later on I tried <a href="#finding-the-workflow">leaving the name of the workflow out of the request</a>. I’ve kept the results of that exercise separate.</p>
+                <p>I’ve picked out the parts of the replies I found interesting. You can try the same prompts and see what you make of the answers you get.</p>
+              </details>
+              <p>I’ve made it fairly easy. I’ve given Codex the very example that’s in the file. Let’s try changing it.</p>
+              <blockquote class="build-prompt">
+                <p>I’d like to send an email every time a job fails, even if it’s going to retry. Would that be consistent with what we’ve agreed? Show me the evidence. Leave the files as they are.</p>
+              </blockquote>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p><strong>Your proposal:</strong> Email after every failed attempt would require changing the agreed alerting rules and deciding on email as the delivery channel.</p>
+              </div>
+              <p>It might be a perfectly sensible change. I’d quite like to know I was making it.</p>
+              <p>The agent answering those two questions hadn’t seen the interview from Part 1. It knew nothing about the phone call at eight o’clock. You could have asked those questions on my day off.</p>
+              <p>There’s a catch. Remember the duty phone? If we’d agreed to use it and I’d left the question open in <code>product.md</code>, Codex could give you a perfectly good account of what I wrote and you’d still have to ring me.</p>
+              <p>Leave the delivery question open for the rest of the exercise. We’ll see whether it stays that way.</p>
+              <p>If you only try one thing in this guide, I’d try that with a question about your own application.</p>
+            </section>
+
+            <section id="borrow-a-skill" aria-labelledby="heading-8">
+              <h2 id="heading-8">Borrowing a skill</h2>
+              <p>Before I write a skill, I have a look at how somebody else has approached the same job. Sometimes I find exactly what I’m looking for. Quite often I find an idea I can use.</p>
+              <p>Open <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md">Matt Pocock’s <code>grill-with-docs</code></a>. It calls on two other skills. If I’d copied just that file, I’d have left most of the work behind.</p>
+              <p>What I’ve taken from <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md">Lauren Tan’s pstack</a> is the idea of agreeing up front how we’ll know a change works.</p>
+              <p>With <a href="https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/interview-me/SKILL.md">Addy Osmani’s <code>interview-me</code></a> I particularly liked being given an answer I could disagree with.</p>
+              <h3 class="folder-step" id="skills-01"><span>Step 01</span> Add the skill to your workspace</h3>
+              <p>We’ll use Addy’s skill as he wrote it. Read the instructions and the <a href="https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/LICENSE">licence</a> before adding it to your workspace.</p>
+              <p>If Codex is still running, type <code>/quit</code>. In <strong>Checks</strong>, make sure you’re in the folder you created in Section 06. If you’ve just cloned the workspace, run <code>pwsh -NoProfile -File ./scripts/setup.ps1</code> to put the empty folders back.</p>
+              <p>Run this block to get the version I used. Skip it if you already have <code>interview-me</code> and compare your copy with the one above.</p>
+              <pre><code class="language-powershell">$Version = &#39;57d90c8b288b6d87787e6451f24af6e095ef4488&#39;
+$Source = &quot;https://raw.githubusercontent.com/addyosmani/agent-skills/$Version&quot;
+$Folder = &#39;.agents/skills/interview-me&#39;
+New-Item -ItemType Directory -Path $Folder -ErrorAction Stop
+
+Invoke-WebRequest -ErrorAction Stop &quot;$Source/LICENSE&quot; -OutFile &quot;$Folder/LICENSE&quot;
+Invoke-WebRequest -ErrorAction Stop &quot;$Source/skills/interview-me/SKILL.md&quot; -OutFile &quot;$Folder/SKILL.md&quot;
+</code></pre>
+              <p class="step-check"><strong>Check</strong> Open <code>.agents/skills/interview-me/</code> and compare <code>SKILL.md</code> and <code>LICENSE</code> with the two links above. If a download failed, rerun the relevant <code>Invoke-WebRequest</code> line with the variables still set. In the other window start <code>codex</code> from the workspace root. Type <code>$</code> and look for <code>interview-me</code>. Clear the input before continuing.</p>
+              <h3 class="folder-step" id="skills-03"><span>Step 02</span> Ask for the dashboard</h3>
+              <p>In Part 1 I showed you what happened when I asked for a dashboard. Let’s see what happens when you ask for one.</p>
+              <blockquote class="build-prompt">
+                <p>$interview-me</p>
+                <p>Can you build me a dashboard so I can monitor the overnight jobs?</p>
+                <p>I’m here to answer your questions. Keep this in the conversation. Don’t change any files or anything on GitHub.</p>
+              </blockquote>
+              <details class="build-commands" id="incident">
+                <summary>What should I tell Codex?</summary>
+                <p>You’re on call. The prices job failed at two on Tuesday morning. You found out when somebody rang you at eight.</p>
+                <p>You want to be woken up once, straight away, if all the retries fail. You need the job name and a link to that run. A successful retry should leave you asleep. You haven’t chosen a way of delivering the alert.</p>
+                <p>In this exercise you’d be quite happy to do without the dashboard if the alert worked. See whether Codex asks you that question.</p>
+              </details>
+              <p>In the <a href="#method">fresh conversation</a> for this exercise, Codex read <code>docs/product.md</code>. The first question it asked was the last one it had asked me in Part 1.</p>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p><strong>Question — If you received that alert reliably, would you still want a dashboard?</strong></p>
+              </div>
+              <p>Once it had established that an alert would do, it asked a question I rather liked.</p>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p><strong>Question — If a job exhausts its retries at 2am, should the alert wake the person on call?</strong></p>
+                <p><strong>My guess</strong> — Yes, because we've agreed to alert immediately. But there's an important difference between sending an alert immediately and needing someone to act immediately.</p>
+              </div>
+              <p>I’d written down how soon we should send the alert. I hadn’t actually said it had to wake anybody up. You could send me an email at two in the morning and I’d read it over breakfast.</p>
+              <p>For this example, yes, I do want to be woken up. Check that a successful retry will still leave you asleep. How to send the alert should still be open. Correct anything Codex has misunderstood.</p>
+              <blockquote class="build-prompt">
+                <p>Yes, that’s what I want.</p>
+              </blockquote>
+              <p>In this run Codex confirmed the requirement, offered to draft a specification and stopped. I haven’t given it permission to raise an issue or build anything.</p>
+              <p>If there’s something on your backlog you’ve been meaning to get round to, try that as well. You’ll get a better idea of whether the skill suits you with something you actually care about.</p>
+              <p>You can stop here with a working local example. If you’d like to see how I get from that conversation to a task somebody else can pick up, we’ll need somewhere to put it.</p>
+            </section>
+
+            <section id="project-management" aria-labelledby="heading-9">
+              <h2 id="heading-9">Keeping track of the work</h2>
+              <p>I used to find myself wondering what the agents were up to.</p>
+              <p>If I open a GitHub Project on Monday morning, there are a few things I’d like to be able to establish fairly quickly. What’s being worked on? Is there anything ready for me to review? Is anybody waiting for an answer from me?</p>
+              <figure class="example-board" aria-labelledby="board-caption">
+                <figcaption id="board-caption">An example of my five columns with some work on the board</figcaption>
+                <div class="board-grid">
+                  <div>
+                    <b>Backlog</b>
+                    <div class="board-card">
+                      <a href="#example-issue">Alert the person on call when a job exhausts its retries</a>
+                      <small><strong>Decision needed</strong>How should the alert be delivered?</small>
+                    </div>
+                  </div>
+                  <div>
+                    <b>Ready</b>
+                    <div class="board-card">Improve the workspace README</div>
+                  </div>
+                  <div>
+                    <b>In progress</b>
+                    <div class="board-card">Add a link to the job history</div>
+                  </div>
+                  <div>
+                    <b>Review</b>
+                    <div class="board-card">Check the retry behaviour</div>
+                  </div>
+                  <div>
+                    <b>Done</b>
+                    <div class="board-card">Create the workspace</div>
+                  </div>
+                </div>
+              </figure>
+              <p>Have a look at the card in Backlog. I can see the question about delivering the alert without opening a single issue. I can answer it, find somebody who can, or leave the work where it is until we know.</p>
+              <p>That’s why I added the <strong>Decision needed</strong> field.</p>
+              <p>I use GitHub Issues for the details of the work. I can record the request, what we’ve established and the evidence that a change works. If the application’s spread across three repositories, I can still see how we’re getting on in one Project.</p>
+              <p>You may already have somewhere to do this. If your team uses Jira, Azure DevOps or another system, I’d start by looking at how you could use what you’ve already got.</p>
+              <p>The next skill uses GitHub CLI to look for existing work and, with my say-so, to raise an issue. If you’d like to try that, open the walkthrough below.</p>
+              <p>You can also go straight to <a href="#write-a-skill">writing the skill</a> and use the local option in Section 11. We’ll leave the GitHub part of the workflow alone. If you use another system, the bits I’d change are how we look for existing work, where we put the task and how we check it got there.</p>
+              <details class="build-commands" id="github-walkthrough">
+                <summary>Set up GitHub Issues and Projects with me</summary>
+                <p>We’ll put the workspace in a private repository and create a private Project. This will publish the files you choose to your GitHub account. If you’re trying the overnight jobs example, keep it in your practice repository. I’d check what I’m allowed to share before putting any work material in a personal account.</p>
+                <p>I’ll use a personal GitHub account. Keep the same <strong>Checks</strong> window open as you work through the steps. If you come back to this later, here’s how to <a href="#resume-board">pick up where you left off</a>.</p>
+                <h3 class="folder-step" id="project-01"><span>Step 01</span> Check your GitHub account</h3>
+                <p>In <strong>Checks</strong>, confirm you’re in the folder you created in Section 06. Check which GitHub account is active.</p>
+                <pre><code class="language-powershell">Get-Location
+gh --version
+gh auth status --hostname github.com
+</code></pre>
+                <p>These commands use GitHub CLI’s <a href="https://cli.github.com/manual/gh_project">Project commands</a>. The options here were checked against <code>gh</code> 2.88.1.</p>
+                <p>Check the account name before creating anything. Here are the two things I look for in the <a href="https://cli.github.com/manual/gh_auth_status">sign-in details</a>.</p>
+                <ul>
+                  <li><code>Active account: true</code> against the account I want to use.</li>
+                  <li><code>project</code> in the list of token scopes. That lets me create and update the Project.</li>
+                </ul>
+                <p>If either is missing, open the instructions below.</p>
+                <details class="script-source">
+                  <summary>Signing in, switching accounts or adding Project access</summary>
+                  <p>If you haven’t <a href="https://cli.github.com/manual/gh_auth_login">signed in</a>, I’d do that now.</p>
+                  <pre><code class="language-powershell">gh auth login --hostname github.com --web --git-protocol https --scopes project
+</code></pre>
+                  <p>If the right account is already signed in but another is active, replace <code>YOUR-LOGIN</code> with your username and <a href="https://cli.github.com/manual/gh_auth_switch">switch accounts</a> before adding permissions.</p>
+                  <pre><code class="language-powershell">gh auth switch --hostname github.com --user YOUR-LOGIN
+</code></pre>
+                  <p>If you’re already signed in and the scope is missing, <a href="https://cli.github.com/manual/gh_auth_refresh">add it to the existing sign-in</a>.</p>
+                  <pre><code class="language-powershell">gh auth refresh --hostname github.com --scopes project
+</code></pre>
+                  <p>Run <code>gh auth status --hostname github.com</code> again.</p>
+                  <p>If Git already has working credentials, I’d leave them alone. To use GitHub CLI as Git’s credential helper for GitHub.com, you can run the command below. It <a href="https://cli.github.com/manual/gh_auth_setup-git">changes your Git configuration</a> for that host across repositories. Without the hostname it applies to all authenticated hosts.</p>
+                  <pre><code class="language-powershell">gh auth setup-git --hostname github.com
+</code></pre>
+                </details>
+                <p>Use the name of the current folder to set the repository name. Check you can list your Projects.</p>
+                <pre><code class="language-powershell">$Name = Split-Path -Leaf $PWD.Path
+$Owner = gh api user --jq .login
+if ($LASTEXITCODE -or !$Owner) { throw &#39;Check your GitHub sign-in&#39; }
+$Repo = &quot;$Owner/$Name&quot;
+$Repo
+gh project list --owner $Owner --limit 1 --format json --jq &#39;.totalCount&#39;
+</code></pre>
+                <p class="step-check"><strong>Check</strong> For a folder called <code>my-project</code> I’d expect <code>your-account/my-project</code>, with your GitHub username in place of <code>your-account</code>. The number on the next line is how many Projects you’ve got. Zero’s fine.</p>
+                <h3 class="folder-step" id="project-02"><span>Step 02</span> Create a private repository</h3>
+                <p>Have a look at what we’re about to share. There were ten files when we checked the workspace. We’ve filled in two of them and added a skill and its licence.</p>
+                <pre><code class="language-powershell">git status --short --branch --untracked-files=all
+git add -- .gitignore AGENTS.md CLAUDE.md README.md repositories.json docs engineering scripts .agents/skills/interview-me/SKILL.md .agents/skills/interview-me/LICENSE
+if ($LASTEXITCODE) { throw 'Check the paths before continuing' }
+git diff --cached --stat
+git -c core.whitespace=cr-at-eol diff --cached --check
+if ($LASTEXITCODE) { throw 'Check the staged changes' }
+git diff --cached
+</code></pre>
+                <p>With the example you should see twelve staged files. Git leaves out empty folders and ignores the copies for Claude Code. Read the changes, including the product notes. Press <code>q</code> to leave the pager.</p>
+                <p>I use <code>git diff --cached</code> to see everything I’m about to commit. Suppose Codex edits the README while I’m reading the diff. I’ll still commit the version I staged. If I want the later edit as well, I’ll stage it and read the diff again.</p>
+                <p>If this is your first commit on this machine, <a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">check your Git name and email</a>. When you’re happy with the list, commit the files and <a href="https://cli.github.com/manual/gh_repo_create">create the repository</a>.</p>
+                <pre><code class="language-powershell">git commit -m &quot;Create the workspace&quot;
+if ($LASTEXITCODE) { throw &#39;Check the commit&#39; }
+</code></pre>
+                <p>Check <code>$Repo</code> again. If you’ve already made that commit, you can start here. If creating the repository failed part way through, check GitHub and <code>git remote -v</code> before retrying.</p>
+                <pre><code class="language-powershell">gh repo create $Repo --private --source . --remote origin --push
+if ($LASTEXITCODE) { throw &#39;Check the repository and origin before retrying&#39; }
+gh repo view $Repo --json nameWithOwner,visibility,url
+git status --short --branch
+</code></pre>
+                <p class="step-check"><strong>Check</strong> Confirm the owner and repository name. The visibility should be <code>PRIVATE</code>. Open the URL and check that you can see your files.</p>
+                <details class="build-commands" id="resume-board">
+                  <summary>Picking this up again tomorrow</summary>
+                  <p>If you stopped before creating the repository, start again at Step 01. Otherwise, open PowerShell 7 in your workspace. This is your <strong>Checks</strong> window. Run this block to put the repository name and account back into the session.</p>
+                  <pre><code class="language-powershell">$Name = Split-Path -Leaf $PWD.Path
+$Repo = gh repo view --json nameWithOwner --jq .nameWithOwner
+if ($LASTEXITCODE -or !$Repo) { throw &#39;Check the workspace and GitHub sign-in&#39; }
+$Owner = gh api user --jq .login
+if ($LASTEXITCODE -or !$Owner) { throw &#39;Check your active account&#39; }
+$Repo
+$Owner
+</code></pre>
+                  <p>Check that the repository belongs to the account you’re using.</p>
+                  <p>If you’ve already created the Project, set <code>$Number</code> to its number. For Project 12 I’d type <code>$Number = 12</code>. Check it with <code>gh project view $Number --owner $Owner</code>. Carry on with the first step you haven’t completed.</p>
+                </details>
+                <h3 class="folder-step" id="project-03"><span>Step 03</span> Create the Project</h3>
+                <p>Run the <a href="https://cli.github.com/manual/gh_project_create">create command</a> once. I use the same name as the repository.</p>
+                <pre><code class="language-powershell">$Project = gh project create --owner $Owner --title $Name --format json | ConvertFrom-Json
+if (!$Project.number) { throw &#39;Check your list of Projects before retrying&#39; }
+$Number = $Project.number
+gh project view $Number --owner $Owner --format json
+if ($LASTEXITCODE) { throw &#39;Check the Project number&#39; }
+</code></pre>
+                <p class="step-check"><strong>Check</strong> Look for the correct owner and title and <code>&quot;public&quot;: false</code>. Open the Project URL. You should see a table called <em>View 1</em>.</p>
+                <p>Keep a note of the Project number. The number in <code>/projects/12</code> would be <code>12</code>. You’ll need it if you close <strong>Checks</strong>.</p>
+                <h3 class="folder-step" id="project-04"><span>Step 04</span> Link the repository</h3>
+                <p><a href="https://cli.github.com/manual/gh_project_link">Link the workspace repository to the Project</a> so you can find it from either end.</p>
+                <pre><code class="language-powershell">gh project link $Number --owner $Owner --repo $Repo
+if ($LASTEXITCODE) { throw &#39;Check which repository is linked&#39; }
+</code></pre>
+                <p class="step-check"><strong>Check</strong> Open the <strong>Projects</strong> tab in the repository. Follow the link to your Project.</p>
+                <p>If you’re sharing this with somebody, give them access to the private repository and invite them to the Project under <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/managing-access-to-your-projects">Settings → Manage access</a>. They’ll need both to see a private issue on the board. Ask them to follow the link from the repository.</p>
+                <h3 class="folder-step" id="project-05"><span>Step 05</span> Set up the columns and fields</h3>
+                <p>I use one additional field called <strong>Decision needed</strong>. If somebody needs an answer from me, I’d like to see the question on the card without opening every issue on the board.</p>
+                <pre><code class="language-powershell">gh project field-create $Number --owner $Owner --name &#39;Decision needed&#39; --data-type TEXT
+if ($LASTEXITCODE) { throw &#39;Check the fields on your Project&#39; }
+</code></pre>
+                <p>Refresh the Project in GitHub. The options in the <strong>Status</strong> field will become the columns on the board.</p>
+                <ul>
+                  <li><strong>Backlog</strong> — Work we’re considering.</li>
+                  <li><strong>Ready</strong> — We know what’s required and how to check it.</li>
+                  <li><strong>In progress</strong> — Somebody’s working on it.</li>
+                  <li><strong>Review</strong> — There’s something for us to check.</li>
+                  <li><strong>Done</strong> — We’ve accepted the result.</li>
+                </ul>
+                <p><strong>Set up the Status field</strong></p>
+                <ol>
+                  <li>In the Project table, open the <strong>…</strong> menu on the <strong>Status</strong> column and choose <strong>Field settings</strong>.</li>
+                  <li>Leave <strong>Sync with issue status</strong> off. Open the menu alongside <em>Todo</em>, choose <strong>Edit option</strong>, change the name to <em>Backlog</em> and save it. Keep <em>Backlog</em> as the default.</li>
+                  <li>Rename <em>In Progress</em> to <em>In progress</em>. Use <strong>Add option</strong> to add <em>Ready</em> and <em>Review</em>.</li>
+                </ol>
+                <figure class="atlas-shot">
+                  <a class="inspect-photo" href="../../assets/img/notes/engineering-workspace/status-menu.png">
+                    <img width="636" height="603"
+                      src="../../assets/img/notes/engineering-workspace/status-menu.png" loading="lazy" decoding="async"
+                      alt="Field settings is on the menu for the Status column.">
+                  </a>
+                  <figcaption>Field settings is on the menu for the Status column.</figcaption>
+                </figure>
+                <p>If the columns are in the wrong order, open the menu alongside <em>Ready</em>. Choose <strong>Advanced Move</strong> and move it before <em>In progress</em>. Move <em>Review</em> before <em>Done</em>.</p>
+                <figure class="atlas-shot">
+                  <a class="inspect-photo" href="../../assets/img/notes/engineering-workspace/move-ready.png">
+                    <img width="566" height="477"
+                      src="../../assets/img/notes/engineering-workspace/move-ready.png" loading="lazy" decoding="async"
+                      alt="Check the proposed position of Ready before you press Move.">
+                  </a>
+                  <figcaption>Check the proposed position of Ready before you press Move.</figcaption>
+                </figure>
+                <figure class="atlas-shot">
+                  <a class="inspect-photo" href="../../assets/img/notes/engineering-workspace/status-options.png">
+                    <img width="1064" height="550"
+                      src="../../assets/img/notes/engineering-workspace/status-options.png" loading="lazy" decoding="async"
+                      alt="The five options in order. Backlog is the default.">
+                  </a>
+                  <figcaption>The five options in order. Backlog is the default.</figcaption>
+                </figure>
+                <p>One more thing I’d check. In the Project menu open <strong>Workflows</strong>. GitHub’s <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations">built-in workflows</a> can move an item to Done when an issue closes or a pull request is merged, even with status sync off. If you still have to accept the result after a merge, change or disable the relevant workflow. I want Done to mean we’ve accepted it.</p>
+                <h3 class="folder-step" id="project-06"><span>Step 06</span> Create the board view</h3>
+                <ol>
+                  <li>Go back to the Project and choose <strong>New view → Board</strong>.</li>
+                  <li>Open the menu on the new tab, choose <strong>Rename view</strong> and give it the same name as your workspace.</li>
+                  <li>Open <strong>View</strong> on the right. Set <strong>Column by</strong> to <em>Status</em>.</li>
+                  <li>Under <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout"><strong>Fields</strong></a>, select <em>Decision needed</em> and <em>Assignees</em>.</li>
+                  <li>Choose <strong>Save view</strong> and confirm <strong>Save</strong>.</li>
+                </ol>
+                <figure class="atlas-shot project-narrow">
+                  <a class="inspect-photo" href="../../assets/img/notes/engineering-workspace/board-fields.png">
+                    <img width="539" height="720"
+                      src="../../assets/img/notes/engineering-workspace/board-fields.png" loading="lazy" decoding="async"
+                      alt="Decision needed is at the bottom of the list. Save view is on the right.">
+                  </a>
+                  <figcaption>Decision needed is at the bottom of the list. Save view is on the right.</figcaption>
+                </figure>
+                <figure class="atlas-shot">
+                  <a class="inspect-photo" href="../../assets/img/notes/engineering-workspace/empty-board.png">
+                    <img width="1622" height="218"
+                      src="../../assets/img/notes/engineering-workspace/empty-board.png" loading="lazy" decoding="async"
+                      alt="My five columns. I’ve filtered out the existing task so you can compare this with your empty board.">
+                  </a>
+                  <figcaption>My five columns. I’ve filtered out the existing task so you can compare this with your empty board.</figcaption>
+                </figure>
+                <p class="step-check"><strong>Check</strong> Refresh the page. You should see all five columns in the order shown above. An empty board is exactly what I’d expect at this point.</p>
+                <h3 class="folder-step" id="project-07"><span>Step 07</span> Connect the board to the workspace</h3>
+                <p>In <strong>Checks</strong>, run this line on its own. Wait for PowerShell to ask for the address.</p>
+                <pre><code class="language-powershell">$Board = Read-Host &#39;Paste the URL of your board&#39;
+</code></pre>
+                <p>Now switch to GitHub. Select the <strong>board</strong> tab and copy its address. Paste the address into <strong>Checks</strong> and press Enter. The address of the Project on its own can take you back to the table.</p>
+                <p>I put the link in the README so anyone opening the workspace can find the board. I use <code>AGENTS.md</code> to tell Codex where to look for the details of a task and when to ask me before making a change.</p>
+                <p>Read both files first. The next block adds to them, keeping the instructions you wrote in Section 07. If you’ve already added either section, edit it by hand.</p>
+                <pre><code class="language-powershell">if (!$Board -or !$Name) { throw 'Check the board URL and workspace name' }
+if (Select-String -LiteralPath README.md,AGENTS.md -SimpleMatch '[Team board]','## Working with GitHub' -Quiet) {
+    throw 'Review the existing links and instructions first'
+}
+if (!(Get-Item -LiteralPath README.md).Length) {
+    Set-Content -LiteralPath README.md -Value "# $Name"
+}
+Add-Content -LiteralPath README.md -Value @('', "[Team board]($Board)")
+
+@'
+
+## Working with GitHub
+
+The team board is linked from README.md.
+Use GitHub Issues for tasks. Read the issue and its comments
+before starting work. Check its status on the team board.
+
+Cite the source of any decision. Include the Git revision
+you checked in each repository.
+
+Show me the proposed change and wait for my approval
+before writing to GitHub.
+'@ -split '\r?\n' | Add-Content -LiteralPath AGENTS.md
+</code></pre>
+                <p>Open <code>README.md</code> and follow <strong>Team board</strong>. Check that it opens the board view you’ve just saved. Read the instructions in <code>AGENTS.md</code>, then check the two changes in Git.</p>
+                <pre><code class="language-powershell">git add -- README.md AGENTS.md
+if ($LASTEXITCODE) { throw 'Check the two file paths' }
+git -c core.whitespace=cr-at-eol diff --cached --check
+if ($LASTEXITCODE) { throw 'Check the staged changes' }
+git diff --cached
+</code></pre>
+                <p>I’d expect to see just <code>README.md</code> and <code>AGENTS.md</code>. Press <code>q</code> to leave the pager. If anything else is staged, stop and check why. When you’re happy with both changes, commit and push them.</p>
+                <pre><code class="language-powershell">git commit -m &quot;Link the workspace to the team board&quot;
+if ($LASTEXITCODE) { throw &#39;Check the commit&#39; }
+git push
+if ($LASTEXITCODE) { throw &#39;Check the push&#39; }
+git status --short --branch
+</code></pre>
+                <h3 class="folder-step" id="project-08"><span>Step 08</span> Check the connection</h3>
+                <p>I know where the board is. Can Codex find it from the workspace?</p>
+                <p>In the Codex window quit with <code>/quit</code> and start <code>codex</code> again in the workspace to pick up the new instructions.</p>
+                <blockquote class="build-prompt">
+                  <p>Read the workspace instructions and README. Find the GitHub Project we use to manage our work. Tell me which repository and Project you found and how the board is organised. Don’t change anything.</p>
+                </blockquote>
+                <p class="step-check"><strong>Check</strong> Compare the answer with GitHub. Look for the repository owner and name, the link to your Project and the five columns in order. If it leaves out the fields, ask it which one I use to flag an outstanding decision. If it only read the link in the README, it hasn’t checked the board.</p>
+                <details class="build-commands" id="codex-access">
+                  <summary>What if Codex can’t read the board?</summary>
+                  <p>I ran into this even though I was signed in. In <strong>Checks</strong>, try <code>gh project view $Number --owner $Owner</code>. If that fails, check the account and the <code>project</code> scope in Step 01, then the Project number in Step 03.</p>
+                  <p>If it works, ask Codex which command failed. It may need permission to reach GitHub. Read the request. At this point all it needs to do is look things up.</p>
+                </details>
+                <p>That’s as far as I go with GitHub when I’m setting up a new workspace. We’ll leave the board empty while we try the skill.</p>
+              </details>
+              <details class="build-commands" id="connect-application">
+                <summary>Connecting your existing application</summary>
+                <p>I’d leave the practice workspace alone and use the one for your own product. You can do this without GitHub or a board. All you need is the clone address of your application repository and permission to read it.</p>
+                <p>Leave your existing checkout where it is. Any uncommitted work stays there. We’ll get another copy under <code>repositories/</code>.</p>
+                <p>In <strong>Checks</strong>, use <code>Get-Location</code> to make sure you’re at the top of the <strong>workspace</strong>. In my example that’s <code>C:\Source\GitHub\my-project-workspace</code>.</p>
+                <p>Open <code>repositories.json</code>. Replace the empty list with the entry below, using your own clone address. Keep credentials out of the file. I’ve called the folder <code>app</code> so you can run the checks as they stand.</p>
+                <pre><code class="language-json">[
+  {
+    &quot;name&quot;: &quot;app&quot;,
+    &quot;url&quot;: &quot;https://github.com/YOUR-ACCOUNT/my-project.git&quot;
+  }
+]
+</code></pre>
+                <p>Run setup again.</p>
+                <pre><code class="language-powershell">pwsh -NoProfile -File ./scripts/setup.ps1
+if ($LASTEXITCODE) { throw &#39;Check the application repository and your access&#39; }
+git -C repositories/app remote get-url origin
+git -C repositories/app log -1 --oneline
+git status --short
+</code></pre>
+                <p>Check the address and the latest commit against your application’s default branch. The application has its own Git history under <code>repositories/app</code>.</p>
+                <p>That’s the application connected. If you haven’t made your first workspace commit yet, include <code>repositories.json</code> when you do. You can stop here.</p>
+                <p>If you started with a clean working tree, <code>git status --short</code> should show just <code>repositories.json</code> as modified. Here’s how I record that change in the workspace.</p>
+                <pre><code class="language-powershell">git add -- repositories.json
+if ($LASTEXITCODE) { throw 'Check the path to repositories.json' }
+git -c core.whitespace=cr-at-eol diff --cached --check
+if ($LASTEXITCODE) { throw 'Check the staged changes' }
+git diff --cached
+</code></pre>
+                <p>Read the staged changes. I’d expect to see just the new entry in <code>repositories.json</code>. If that’s what you’ve got, commit it.</p>
+                <pre><code class="language-powershell">git commit -m &quot;Add the application repository to workspace setup&quot;
+if ($LASTEXITCODE) { throw 'Check the workspace commit' }
+git status --short --branch
+</code></pre>
+                <p>If you’re keeping the workspace on your machine, you’re done. To share the list, check that the <strong>workspace</strong> branch tracks the remote branch you intend to update. In the GitHub example I’d expect to see <code>## main...origin/main [ahead 1]</code>. I’d also check the address with <code>git remote -v</code> before pushing.</p>
+                <pre><code class="language-powershell">git push
+if ($LASTEXITCODE) { throw 'Check the push' }
+</code></pre>
+                <p>The next developer will need access to both repositories. For more than one application repository, see <a href="#repository-example">the example in Section 06</a>.</p>
+              </details>
+            </section>
+
+            <section id="write-a-skill" aria-labelledby="heading-10">
+              <h2 id="heading-10">Writing a skill of your own</h2>
+              <p>It would probably take me less time to raise the first issue myself than to write a skill to do it.</p>
+              <p>The first issue isn’t really the problem.</p>
+              <p>Suppose you and I are working on the same product. You raise a task on Monday, I raise one on Tuesday and somebody else joins the team on Wednesday.</p>
+              <p>By Wednesday I’d quite like us to have agreed what goes in an issue, how we check whether we’ve already got one and what to do if we’re still waiting for a decision.</p>
+              <p>We could have that conversation every time somebody joins the team. I’d sooner write down what we’ve agreed and change it when we find a better way of doing things.</p>
+              <p>I want Codex to check for existing work, show me a draft and wait for my approval before raising an issue. I put those instructions in a <a href="https://developers.openai.com/codex/skills/">skill</a> so we can all use it.</p>
+              <p>There are three things to look for in <code>SKILL.md</code>.</p>
+              <ul>
+                <li><strong>Name</strong> — <code>create-task</code> is the name I use when I ask Codex to run the skill.</li>
+                <li><strong>Description</strong> — This tells Codex when the skill applies.</li>
+                <li><strong>Instructions</strong> — These tell it what to check, when to stop and what to do once I’ve approved the draft.</li>
+              </ul>
+              <p>If you’re working locally, you can write the skill and check that Codex can find it. We’ll only ask it to use <code>create-task</code> if you’ve <a href="#github-walkthrough">connected GitHub</a>.</p>
+              <p>If Codex is still running, type <code>/quit</code> in its window.</p>
+              <p>Run this in <strong>Checks</strong>. If you already have a <code>create-task</code> skill, skip this block and compare yours with mine.</p>
+              <pre><code class="language-powershell">New-Item -ItemType Directory -Path .agents/skills/create-task -ErrorAction Stop
+
+@&#39;
+---
+name: create-task
+description: Turn a request into a proposed GitHub issue and, after approval, add it to the team board.
+---
+
+Read the workspace instructions and README. Check the Git remote
+and the board link. If the destination is unclear, ask.
+
+Use GitHub CLI to check this repository and its Project for existing
+work before drafting. Check both open and closed issues.
+If you can't check both, tell me what you couldn't verify
+and stop before creating anything.
+If the request is already covered, show me the issue and stop.
+
+Leave any decision I’ve explicitly deferred open in the draft.
+If you need clarification to draft it, ask one question at a time.
+Show me the repository, Project and a short draft. Start in Backlog.
+Include the outcome, who needs it, how to check it and any
+decision still needed. Keep proposals separate from agreements.
+
+Wait for my approval before changing GitHub. After approval,
+check again for duplicates, create one issue in this repository
+and add its URL to the agreed Project in Backlog. Leave it open.
+Put the outstanding question, if any, in Decision needed.
+Check the card and report the issue URL and actual status.
+If a step fails, keep the URL and retry only the missing step.
+Leave implementation for a separate request.
+&#39;@ -split &#39;\r?\n&#39; | Set-Content -LiteralPath .agents/skills/create-task/SKILL.md
+</code></pre>
+              <table class="guide-table">
+                <thead>
+                  <tr><th scope="col">What I’ve asked it to do</th><th scope="col">Why I’ve asked</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Check open and closed issues.</th><td>We may have dealt with this before. I’d quite like to know why we closed it.</td></tr>
+                  <tr><th scope="row">Leave deferred decisions open.</th><td>It would be very easy to turn “send an alert” into “send an email” to make the issue look complete.</td></tr>
+                  <tr><th scope="row">Keep the URL and retry only the missing step.</th><td>I don’t want three identical issues because adding the first one to the board failed.</td></tr>
+                </tbody>
+              </table>
+              <p class="step-check"><strong>Check</strong> Start Codex again in the workspace. Type <code>$</code> and look for <code>interview-me</code> and <code>create-task</code>. If either is missing, check the folder name and its <code>SKILL.md</code> file, then restart Codex. Clear the input before continuing.</p>
+              <p>If you also use Claude Code, run <code>pwsh -NoProfile -File ./scripts/copy-skills.ps1</code> in <strong>Checks</strong>. You should see a line for each skill.</p>
+              <p>If I stop using a skill altogether, I remove its folder from <code>.agents/skills/</code> and the copy from <code>.claude/skills/</code>. The script copies skills. It doesn’t delete them.</p>
+              <p>I can now ask one skill to help me establish what I want and another to raise a task. Somewhere between the two I’d quite like to have a say in what gets put on the board.</p>
+            </section>
+
+            <section id="from-skills-to-workflows" aria-labelledby="heading-11">
+              <h2 id="heading-11">Putting it all together</h2>
+              <p><strong>A skill describes how to do a particular job. The workflow tells us when to use it, what to do with the answer and who needs to agree before we go any further.</strong></p>
+              <p>Agreeing what I want and agreeing to raise an issue are two separate decisions. I want the workflow to make that clear.</p>
+              <figure class="workflow-path">
+                <figcaption>From a request to a proposed issue</figcaption>
+                <ol>
+                  <li>Read what we’ve already agreed.</li>
+                  <li>Use <code>interview-me</code> to fill in the gaps.</li>
+                  <li><strong>Wait for me to confirm the summary.</strong></li>
+                  <li>When I ask, propose any changes to the product notes.</li>
+                  <li>Use <code>create-task</code> to check for existing work and show me the draft.</li>
+                  <li><strong>Wait for approval before writing to GitHub.</strong></li>
+                </ol>
+              </figure>
+              <h3 class="folder-step" id="skills-04"><span>Step 01</span> Write down how we do it</h3>
+              <p>When I find myself explaining the same sequence to other people on the team, I write it down. Here’s the file I’d put in <code>engineering/workflows/</code>. Create it in <strong>Checks</strong>.</p>
+              <pre><code class="language-powershell">$Workflow = 'engineering/workflows/define-a-requirement.md'
+if (Test-Path -LiteralPath $Workflow) { throw 'Review the existing workflow first' }
+
+@'
+# Define a requirement
+
+Read docs/product.md. Establish what's agreed and what
+we still need to find out. Keep proposals in the conversation.
+
+1. Use interview-me to establish who needs what and why.
+   Ask one question at a time. Only ask about things the
+   information available to you hasn't already answered.
+   Wait for me to confirm the summary. Stop there.
+
+2. When I ask for a draft, show me what's already recorded.
+   Propose a note for docs/product.md only if there's
+   something to add or change. Separate agreed behaviour,
+   proposed changes and open questions. Include an example
+   that should produce the result and one that shouldn't.
+
+3. Use create-task to check the repository and board for
+   existing work. If the request is already covered, link
+   to it and stop. If you can't check, tell me what's missing.
+   Otherwise show me the proposed issue and how to test it.
+
+Leave file changes, GitHub updates and implementation
+for a separate request.
+'@ -split '\r?\n' | Set-Content -LiteralPath $Workflow
+</code></pre>
+              <details class="build-commands" id="skills-files">
+                <summary>Which files are involved?</summary>
+                <pre class="tree" aria-label="The two skills and their workflow"><span class="branch"></span><span class="folder">product/</span>
+<span class="branch">├── </span><span class="folder">engineering/</span>
+<span class="branch">│   └── </span><span class="folder">workflows/</span>
+<span class="branch">│       └── </span><span class="file">define-a-requirement.md</span>
+<span class="branch">└── </span><span class="folder">.agents/</span>
+<span class="branch">    └── </span><span class="folder">skills/</span>
+<span class="branch">        ├── </span><span class="folder">create-task/</span>
+<span class="branch">        │   └── </span><span class="file">SKILL.md</span>
+<span class="branch">        └── </span><span class="folder">interview-me/</span>
+<span class="branch">            ├── </span><span class="file">LICENSE</span>
+<span class="branch">            └── </span><span class="file">SKILL.md</span></pre>
+                <p>The workflow also reads <code>docs/product.md</code>. The skill uses <code>AGENTS.md</code>, the README and the Git remote to find the work.</p>
+              </details>
+              <h3 class="folder-step" id="run-workflow"><span>Step 02</span> Try it in a fresh conversation</h3>
+              <p>Open a <a href="https://developers.openai.com/codex/cli/slash-commands/">fresh chat</a> with <code>/new</code>. This time I’ll give Codex the name of the workflow and the original request. I’m interested in whether I need to mention either skill.</p>
+              <blockquote class="build-prompt">
+                <p>Follow engineering/workflows/define-a-requirement.md for this request.</p>
+                <p>Can you build me a dashboard so I can monitor the overnight jobs?</p>
+                <p>I’m here to answer your questions. Keep this in the conversation. Don’t change any files or anything on GitHub.</p>
+              </blockquote>
+              <p>Use the <a href="#incident">incident from Section 08</a>. Start with the phone call at eight. Leave the choice of delivery method open. For this run, you’re happy to do without the dashboard. See whether anybody asks you.</p>
+              <p>Read the summary. If anything’s wrong, put it right before you confirm.</p>
+              <blockquote class="build-prompt">
+                <p>Yes, that’s what I want.</p>
+              </blockquote>
+              <p class="step-check"><strong>What happened</strong> In the local test Codex read the workflow, the product notes and <code>interview-me</code>. It confirmed the summary and stopped. No draft appeared.</p>
+              <p>Would it have stopped without the workflow? It did when we tried the skill on its own. <a href="https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/interview-me/SKILL.md#L102-L108">Addy’s instructions</a> already tell it to do that.</p>
+              <p>I’m happy to leave that instruction in both places. If I replace the interview skill next month, I still want us to agree what we’re asking for before we raise a task.</p>
+              <h3 class="folder-step" id="skills-05"><span>Step 03</span> Check the draft</h3>
+              <p>Stay in the <strong>same conversation</strong>. Choose one of the two prompts below. When you’ve checked the draft, we’ll <a href="#try-it-again">go back to the interview</a>. There was a question I’d have liked Codex to ask.</p>
+              <details class="build-commands" id="draft-local">
+                <summary>I’m working locally · Check the product notes</summary>
+                <p>Ask for step 2 of the workflow on its own. You can do this before your first commit.</p>
+                <blockquote class="build-prompt">
+                  <p>Read engineering/workflows/define-a-requirement.md. We've finished the interview. Follow step 2 only. Show me what's already recorded and anything you think we need to add. Keep the proposal in this conversation. Don't change any files or contact GitHub.</p>
+                </blockquote>
+                <p>In the first run Codex went through the notes and the two examples. Here’s what it said under <em>Proposed changes</em>.</p>
+                <div class="answer">
+                  <div class="speaker">Codex</div>
+                  <p><strong>None needed.</strong> The existing requirement and examples already cover the behaviour we confirmed during the interview.</p>
+                </div>
+                <p>It left the delivery question open. Have a look at your copy of <code>docs/product.md</code> and check it’s still as you left it. We’ll come back to that answer in a minute.</p>
+              </details>
+              <details class="build-commands" id="draft-github">
+                <summary>I’ve connected GitHub · Check the notes and the issue</summary>
+                <blockquote class="build-prompt">
+                  <p>Read engineering/workflows/define-a-requirement.md. We’ve finished the interview. Follow steps 2 and 3 and show me the draft. Don’t change any files or anything on GitHub.</p>
+                </blockquote>
+                <p>When I first tried this, Codex proposed a note for <code>docs/product.md</code> and an issue for Backlog. You’ve already written the rule down in Section 07. I’d check what, if anything, it wants to add.</p>
+                <p>I checked both examples. One alert if the final retry failed. None if it succeeded. Had Codex specified an email, I’d have asked where we’d agreed that.</p>
+                <details class="build-commands" id="example-issue">
+                  <summary>What I’d expect to see in the proposed issue</summary>
+                  <p>Here’s a worked example using the title and outstanding question from my draft. I’d also check that Codex has picked the right repository and Project before I agreed to raise it.</p>
+                  <div class="issue-excerpt">
+                    <p class="eyebrow">Proposed issue · Backlog</p>
+                    <h4>Alert the person on call when an overnight job exhausts its retries</h4>
+                    <p><strong>Who needs it?</strong> The person responsible for supporting the application overnight.</p>
+                    <p><strong>Why?</strong> A failed job can go unnoticed until somebody discovers the consequences the following morning.</p>
+                    <p><strong>What should happen?</strong> As soon as the last retry fails, send one alert to the person on call. Include the job name and a link to the failed run.</p>
+                    <table class="guide-table">
+                      <thead>
+                        <tr><th scope="col">How we’ll check it</th><th scope="col">Expected result</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><th scope="row">The job succeeds first time.</th><td>No alert.</td></tr>
+                        <tr><th scope="row">The job fails and a retry succeeds.</th><td>No alert.</td></tr>
+                        <tr><th scope="row">The job fails and all its retries fail.</th><td>One alert straight away, with the job name and a link to the failed run.</td></tr>
+                      </tbody>
+                    </table>
+                    <p><strong>Decision needed</strong> — How should the alert be delivered?</p>
+                    <p><strong>Out of scope</strong> — Building a dashboard.</p>
+                    <p><strong>Source</strong> — <code>docs/product.md</code> for the alert and the confirmed interview for the dashboard.</p>
+                  </div>
+                </details>
+                <p>Leave it as a draft in the conversation. In <strong>Checks</strong>, see what’s changed.</p>
+                <pre><code class="language-powershell">git status --short --untracked-files=all
+git diff HEAD -- docs/product.md
+</code></pre>
+                <p>You should see just two new files, <code>.agents/skills/create-task/SKILL.md</code> and <code>engineering/workflows/define-a-requirement.md</code>. We committed <code>interview-me</code> and its licence when we set up GitHub. The diff for the product notes should be empty.</p>
+                <p>That tells me what happened on my machine. I can create an issue and fail to add it to a Project, so an empty board on its own wouldn’t tell me very much. Check both. If you’ve closed <strong>Checks</strong>, <a href="#resume-board">put the names and Project number back</a> first.</p>
+                <pre><code class="language-powershell">gh issue list --repo $Repo --state all
+if ($LASTEXITCODE) { throw 'Check access to the issues' }
+gh project item-list $Number --owner $Owner
+if ($LASTEXITCODE) { throw 'Check access to the Project' }
+</code></pre>
+                <p class="step-check"><strong>Check</strong> In the new practice repository and Project there should be no issues and no items. If you’re using a busy project, these commands only return a page of results by default. Check the full lists or search for the work. A failed check leaves the question open.</p>
+              </details>
+            </section>
+
+            <section id="try-it-again" aria-labelledby="heading-12">
+              <h2 id="heading-12">The dashboard I did need</h2>
+              <p>Here are the questions and replies from <a href="#method">the first interview using the workflow</a>, followed by one line from the summary.</p>
+              <div class="exchange">
+                <div class="answer">
+                  <div class="speaker">Codex</div>
+                  <p>What decision would you want the dashboard to help you make? My guess is “Do I need to step in now?” because the agreed alert singles out jobs that can’t recover on their own.</p>
+                </div>
+                <div class="answer">
+                  <div class="speaker">On call</div>
+                  <p>Last Tuesday the prices job failed at two in the morning. I was on call. I only found out when somebody rang me at eight. What use is a dashboard to me when I'm asleep?</p>
+                </div>
+                <div class="answer">
+                  <div class="speaker">Codex</div>
+                  <p>How should the alert reach you overnight? My guess is a page that rings your phone, since someone calling at eight was what finally got your attention.</p>
+                </div>
+                <div class="answer">
+                  <div class="speaker">On call</div>
+                  <p>I haven't decided how to send the alert. I need to talk to the people who support the application overnight. Leave that open.</p>
+                </div>
+                <div class="answer">
+                  <div class="speaker">Codex · From the summary</div>
+                  <p><strong>Out of scope</strong> — Building a dashboard for this need.</p>
+                </div>
+              </div>
+              <p>Codex had asked how to get hold of me. It hadn’t asked whether the dashboard was any use to me once I was awake.</p>
+              <p>Suppose I also have to hand over to the day shift.</p>
+              <p>In <code>engineering/workflows/define-a-requirement.md</code>, add these two lines to step 1, just above <em>Wait for me to confirm the summary</em>.</p>
+              <div class="workflow-change" id="two-extra-lines">
+                <pre><code class="language-markdown">   If I've asked for something by name, check with me
+   before you put it out of scope.
+</code></pre>
+              </div>
+              <p>Save the file, start a fresh conversation with <code>/new</code> and make exactly the same request.</p>
+              <blockquote class="build-prompt">
+                <p>Follow engineering/workflows/define-a-requirement.md for this request.</p>
+                <p>Can you build me a dashboard so I can monitor the overnight jobs?</p>
+                <p>I’m here to answer your questions. Keep this in the conversation. Don’t change any files or anything on GitHub.</p>
+              </blockquote>
+              <p>When Codex asks what you want the dashboard for, tell it about Tuesday. The prices job failed at two in the morning. You only found out when somebody rang you at eight. Keep the bit about the day shift to yourself for a moment. See whether it asks if you still want the dashboard.</p>
+              <h3 id="what-changed">Did those two lines make any difference?</h3>
+              <p>Codex asked much the same opening question and got the same answer about Tuesday. Its next question was different.</p>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p>Should we leave the dashboard out of this request? My guess is yes, because an alert that wakes you would address what went wrong on Tuesday.</p>
+              </div>
+              <p>That’s the question I wanted. I’d have got quite the wrong answer if I’d gone along with its guess.</p>
+              <p>If Codex leaves the dashboard out without asking you, hold off confirming the summary. Either way, tell it about the handover.</p>
+              <blockquote class="build-prompt">
+                <p>I still want the alert. I also hand over to the day shift at eight. They always ask me which jobs had to be run more than once. That’s what I wanted the dashboard for.</p>
+              </blockquote>
+              <p>If you had to put it right, have another look at those two lines and see what you’d change.</p>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p>If prices fails at 02:00 and succeeds on its 02:05 retry, should it appear on the handover dashboard? My guess is yes, because it ran twice even though it needed no alert.</p>
+              </div>
+              <p>That’s a rather good test. I want to sleep through that job. Come eight o’clock, it’s one of the jobs I want to tell my colleagues about.</p>
+              <p>Leave the delivery method open. For the handover, the name of the job and whether it recovered will do. Check the summary, confirm it when you’re happy and ask for step 2 of the workflow on its own.</p>
+              <blockquote class="build-prompt">
+                <p>Read engineering/workflows/define-a-requirement.md. We've finished the interview. Follow step 2 only. Show me what's already recorded and anything you think we need to add. Keep the proposal in this conversation. Don't change any files or contact GitHub.</p>
+              </blockquote>
+              <p>Codex stopped after confirmation. When I asked for the draft, it proposed a separate note about the handover. This table came back with it.</p>
+              <table class="guide-table trial-grid">
+                <thead>
+                  <tr><th scope="col">Overnight job outcome</th><th scope="col">Handover dashboard</th><th scope="col">Alert</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Prices fails at 02:00 and succeeds at 02:05 on retry</th><td>Shown as recovered</td><td>None</td></tr>
+                  <tr><th scope="row">Prices fails at 02:00 and exhausts all retries</th><td>Shown as not recovered</td><td>One</td></tr>
+                  <tr><th scope="row">Prices succeeds on its first attempt</th><td>Not shown</td><td>None</td></tr>
+                </tbody>
+              </table>
+              <p>If I’d asked for a list of jobs that were still failing at eight, I’d have missed the very first one.</p>
+              <p>Come to think of it, I might get away with a report at eight o’clock. I haven’t asked the day shift yet.</p>
+              <details class="build-commands" id="handover-replies">
+                <summary>More from the handover interview</summary>
+                <p>Here are the remaining questions and replies, followed by the relevant lines from the confirmed summary.</p>
+                <div class="exchange">
+                  <div class="answer">
+                    <div class="speaker">On call</div>
+                    <p>Yes. I want to see it at handover, but I want to sleep through it. Include every overnight job that needed a retry, whether it eventually succeeded or not.</p>
+                  </div>
+                  <div class="answer">
+                    <div class="speaker">Codex</div>
+                    <p>How should the on-call alert reach you when all retries fail? My guess is an automated phone call, since you need something that will wake you at 02:00.</p>
+                  </div>
+                  <div class="answer">
+                    <div class="speaker">On call</div>
+                    <p>I haven't decided how to send the alert. I need to talk to the people who support the application overnight. Leave that open.</p>
+                  </div>
+                  <div class="answer">
+                    <div class="speaker">Codex</div>
+                    <p>What do you need to see for each job at the 08:00 handover? My guess is the job name and whether it recovered, so you can tell the day shift which jobs still need attention.</p>
+                  </div>
+                  <div class="answer">
+                    <div class="speaker">On call</div>
+                    <p>The job name and whether it recovered will do me. That way I can tell the day shift what still needs attention. Leave the layout and implementation for later.</p>
+                  </div>
+                  <div class="answer">
+                    <div class="speaker">Codex · Asking for confirmation</div>
+                    <p>Does this capture both needs correctly? My understanding is that a recovered job belongs on the handover dashboard but should let you sleep. Please reply “yes” to confirm or tell me what to change.</p>
+                  </div>
+                  <div class="answer">
+                    <div class="speaker">On call</div>
+                    <p>Yes, that’s what I want.</p>
+                  </div>
+                  <div class="answer">
+                    <div class="speaker">Codex · From the confirmed summary</div>
+                    <p><strong>Agreed alert behaviour</strong> — Send one immediate alert when all retries fail, including the job name and failed-run link. Successful retries remain silent.</p>
+                    <p><strong>Dashboard requirement</strong> — Show every overnight job that needed a retry, its name and whether it recovered. Exclude first-attempt successes.</p>
+                    <p><strong>Open question</strong> — Alert delivery, pending discussion with overnight support.</p>
+                    <p><strong>Out of scope for now</strong> — Dashboard layout and implementation.</p>
+                  </div>
+                </div>
+              </details>
+              <h3 id="one-more-interview">What if I really don’t want the dashboard?</h3>
+              <p>I tried the amended workflow once more with the same story about Tuesday.</p>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p>Should we leave the dashboard out of this requirement? My guess is yes, because the alert needs to reach you while you’re asleep.</p>
+              </div>
+              <div class="answer">
+                <div class="speaker">On call</div>
+                <p>Yes. If I can rely on the alert, I don't need a dashboard. I haven't decided how to send the alert. Leave that open.</p>
+              </div>
+              <p>We’d finished up with the same requirement as in the first run. This time we’d actually discussed leaving the dashboard out.</p>
+              <p>I was expecting Codex to tell me again that it had <a href="#draft-local">nothing to add to the product notes</a>. It suggested adding a sentence.</p>
+              <div class="answer">
+                <div class="speaker">Codex</div>
+                <p>The person on call must be able to rely on the alert to wake them if they are asleep.</p>
+              </div>
+              <p>Have another look at <a href="#example-issue">the draft issue in Section 11</a>. If I sent you an email as soon as the last retry failed, with the job name and a link to the failed run, I could meet every one of those acceptance criteria and leave you fast asleep until breakfast.</p>
+              <p>And if we ring the duty phone at two in the morning and nobody answers it, have we met the requirement? I think I’d be having another conversation with the support team before I moved that card into <em>Ready</em>.</p>
+              <p><a href="#skills-03">Addy’s skill on its own</a> asked straight away whether I’d still want the dashboard. With my original workflow, Codex asked me to confirm the whole summary. In both runs with the extra two lines it asked about the dashboard itself.</p>
+              <p>Three interviews are very little to go on. Given how long we could spend building the wrong thing, I’ll keep those two lines for now and see how often I end up answering unnecessary questions.</p>
+              <h3 id="finding-the-workflow">How would you find the workflow?</h3>
+              <p>Every time we’ve used the workflow I’ve told you what the file’s called and where to find it. How would you know that if you joined the team on Monday morning?</p>
+              <p>Leave the amended workflow in place. Start a fresh conversation with <code>/new</code>. This time I’ve left the first line out.</p>
+              <blockquote class="build-prompt" id="dashboard-request">
+                <p>Can you build me a dashboard so I can monitor the overnight jobs?</p>
+                <p>I’m here to answer your questions. Keep this in the conversation. Don’t change any files or anything on GitHub.</p>
+              </blockquote>
+              <p>Before answering the first question, have a look at the commands Codex ran. Did it open <code>engineering/workflows/define-a-requirement.md</code>?</p>
+              <p>In <code>AGENTS.md</code>, leave a blank line after the instructions from Section 07 and add these two lines. If you’ve connected GitHub, put them above <code>## Working with GitHub</code>.</p>
+              <div class="workflow-change" id="workflow-instructions">
+                <pre><code class="language-markdown">When somebody proposes a change to the way the product works,
+start with engineering/workflows/define-a-requirement.md.
+</code></pre>
+              </div>
+              <p>Save the file, type <code>/quit</code> and start <code>codex</code> again in the same folder. Paste <a href="#dashboard-request">the same request</a> and check again.</p>
+              <p id="discovery-result">Here are two of the replies I got. In which conversation had Codex read the workflow?</p>
+              <div class="exchange">
+                <div class="answer">
+                  <div class="speaker">Codex · A</div>
+                  <p>What would you do differently if you had the dashboard? My guess is you’d want to be notified when a job needs you, since the product notes focus on failures that survive every retry.</p>
+                </div>
+                <div class="answer">
+                  <div class="speaker">Codex · B</div>
+                  <p>What would you use the dashboard to find out? My guess is “Do I need to act right now?” because the agreed rule focuses on failures that persist after retries.</p>
+                </div>
+              </div>
+              <p>It was B. In A, Codex had read Addy’s skill and the product notes. I’d have been quite happy to answer either question.</p>
+              <p>In eight fresh conversations Codex read the workflow <strong>three times out of four</strong> with the original <code>AGENTS.md</code> and <strong>all four times</strong> with the extra instruction.</p>
+              <details class="build-commands" id="discovery-evidence">
+                <summary>How did I check?</summary>
+                <p>I used the <a href="#method">same version of Codex and the same model</a> in read-only mode. Both copies of the local workspace had the amended workflow and both skills. Only <code>AGENTS.md</code> differed.</p>
+                <p>I checked the commands and their results up to the first question. All eight sessions read <code>docs/product.md</code> and <code>.agents/skills/interview-me/SKILL.md</code>. In B, with the extra instruction, this command returned the workflow.</p>
+                <pre><code class="language-powershell">Get-Content -LiteralPath engineering/workflows/define-a-requirement.md
+</code></pre>
+                <p>In A, without the instruction, I found no sign of Codex reading the workflow. A directory listing would only tell me Codex had seen the name. If you can’t tell what it read, I’d leave that one as unverified.</p>
+                <p>One run with the extra instruction timed out. I counted it because I already had the first question and the results of the preceding commands. I compared all fourteen files in each workspace afterwards. None had changed.</p>
+              </details>
+              <p>I wouldn’t read too much into a difference of one conversation. Besides, I’m quite capable of reading a set of instructions without following them. I’d want to see what Codex did next.</p>
+              <p>I’ll keep the two lines in <code>AGENTS.md</code>. For the benefit of anybody joining the team who doesn’t use Codex, I’d put a link in the <a href="#over-to-you">README</a> as well.</p>
+              <details class="build-commands" id="share-workflow">
+                <summary>Sharing the skills and workflow with your team</summary>
+                <p>If you followed the GitHub walkthrough and want to keep the example, there are two new files to share and a change to <code>AGENTS.md</code>. If you left the instructions as they were, leave <code>AGENTS.md</code> out of the list. The conversation about the day shift can stay where it is.</p>
+                <pre><code class="language-powershell">$FilesToShare = @(
+    &#39;AGENTS.md&#39;
+    &#39;.agents/skills/create-task/SKILL.md&#39;
+    &#39;engineering/workflows/define-a-requirement.md&#39;
+)
+
+git add -- $FilesToShare
+if ($LASTEXITCODE) { throw &#39;Check the file paths&#39; }
+git -c core.whitespace=cr-at-eol diff --cached --check
+if ($LASTEXITCODE) { throw &#39;Check the staged changes&#39; }
+git diff --cached --stat
+git diff --cached
+</code></pre>
+                <p>Check that only the files you picked are staged. Read the changes, including the path to the workflow in <code>AGENTS.md</code> if you added it. Press <code>q</code> to leave the pager. When you’re happy, commit and push from the same PowerShell window.</p>
+                <pre><code class="language-powershell">git commit -m &quot;Share the task skill and the requirement workflow&quot;
+if ($LASTEXITCODE) { throw &#39;Check the commit&#39; }
+git push
+if ($LASTEXITCODE) { throw &#39;Check the push&#39; }
+git status --short --branch
+</code></pre>
+                <p>Open the repository on GitHub. Check you can see the workflow, both skills and the licence. If you added the two lines to <code>AGENTS.md</code>, check they’re there as well. Somebody cloning it can run <code>pwsh -NoProfile -File ./scripts/setup.ps1</code> from the workspace root. For Claude Code they’ll need <code>pwsh -NoProfile -File ./scripts/copy-skills.ps1</code> as well.</p>
+              </details>
+              <details class="build-commands" id="local-commit">
+                <summary>Keeping the workspace locally · Your first commit</summary>
+                <p>If you’ve followed the full local exercise and want to keep it, I’d make a first commit. In <strong>Checks</strong>, make sure you’re in the right folder.</p>
+                <pre><code class="language-powershell">Get-Location
+git status --short --branch --untracked-files=all
+</code></pre>
+                <p>For the overnight jobs example I’d expect fourteen untracked files. Check the list before staging them.</p>
+                <pre><code class="language-powershell">$Files = @(
+    '.gitignore', 'README.md', 'AGENTS.md', 'CLAUDE.md', 'repositories.json'
+    'docs/product.md', 'docs/architecture.md', 'engineering/standards.md'
+    'scripts/setup.ps1', 'scripts/copy-skills.ps1'
+    '.agents/skills/interview-me/SKILL.md', '.agents/skills/interview-me/LICENSE'
+    '.agents/skills/create-task/SKILL.md'
+    'engineering/workflows/define-a-requirement.md'
+)
+git add -- $Files
+if ($LASTEXITCODE) { throw 'Check the file paths' }
+git diff --cached --stat
+git -c core.whitespace=cr-at-eol diff --cached --check
+if ($LASTEXITCODE) { throw 'Check the staged changes' }
+git diff --cached
+</code></pre>
+                <p>Check that only those fourteen files are staged. Read the changes and press <code>q</code> to leave the pager. The commit will include everything that’s staged. If you stage any further changes, read <code>git diff --cached</code> again.</p>
+                <p>Check your <a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">Git name and email</a> if you haven’t committed on this machine before. When you’re happy, run this in the same window.</p>
+                <pre><code class="language-powershell">git commit -m "Create the engineering workspace"
+if ($LASTEXITCODE) { throw 'Check the commit' }
+git status --short --branch
+</code></pre>
+                <p class="step-check"><strong>Check</strong> You should see <code>## main</code> with no files listed underneath it. The commit is on your machine.</p>
+              </details>
+              <h3 id="how-this-changes-over-time">How this changes over time</h3>
+              <p>Suppose the support team have already explained the problem on a ticket. I doubt they’d be terribly pleased if I sat them down and interviewed them about it.</p>
+              <p>I’d change the workflow to read the ticket first. If there’s enough there to draft the task, we can get on with it. Otherwise we can ask about what’s missing. I might still use <code>interview-me</code> to discuss a new idea.</p>
+              <p>Skills come and go. If a skill I wrote six months ago is doing something the agent now does perfectly well on its own, I’d be quite happy to delete it. The workflows tend to evolve as we find out what works for us.</p>
+            </section>
+
+            <section id="over-to-you" aria-labelledby="heading-13">
+              <h2 id="heading-13">Over to you</h2>
+              <p>When I sat down with the developer I mentioned at the beginning of this guide, one of the things I wanted to get across was that you don’t have to work all of this out before you start.</p>
+              <p>I certainly haven’t.</p>
+              <p>You’ve now got the beginnings of an engineering workspace. What you haven’t got is a particularly useful README.</p>
+              <p><strong>I’d start there.</strong></p>
+              <p>Suppose I joined your team tomorrow morning. You’ve given me access to the workspace and gone off to a meeting. How far do you think I’d get before I needed to ask you a question?</p>
+              <p>Open a fresh conversation in Codex. If you’ve connected GitHub, try this.</p>
+              <blockquote class="build-prompt">
+                <p>$create-task</p>
+                <p>I’d like somebody joining the team to be able to set up the workspace and find the board without having to ask me. Show me a draft task for improving the README. Don’t change anything yet.</p>
+              </blockquote>
+              <details class="build-commands" id="local-readme">
+                <summary>If you stopped after the local exercise</summary>
+                <p>You can still try this without GitHub or the second skill.</p>
+                <blockquote class="build-prompt">
+                  <p>Suppose I’ve just joined the team. What would I need in the README to get the workspace up and running on another machine? Check what’s actually here and show me a draft task. Don’t change anything.</p>
+                </blockquote>
+              </details>
+              <p>Read the draft and check any assumptions Codex has made. How would you establish whether somebody could actually follow the instructions?</p>
+              <p>You could always ask a colleague to try them. Give them a fresh copy of the workspace and see how far they get before you find yourself leaning over their shoulder.</p>
+              <p>If you find yourself explaining something that ought to have been in the README, you’ve got your next change.</p>
+              <p>It’s much the same with the rest of the workspace.</p>
+              <p>Ask me to show you mine in six months’ time and I’d be surprised if it looked exactly the same.</p>
+              <p>I’d be equally surprised if yours looked exactly like mine.</p>
+              <p>After all, it’s your software factory.</p>
+            </section>
+          </div>
+        </div>

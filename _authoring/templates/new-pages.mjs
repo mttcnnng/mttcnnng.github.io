@@ -12,6 +12,7 @@ export function renderNewPage(page, main, hasPublishedNotes = false) {
   const canonical = `https://mttcnnng.com${page.path}`;
   const social = socialImage(page);
   const root = page.root;
+  const guide = page.layout === "guide";
   const noindex = page.kind === "not-found" || (page.kind === "notes" && !hasPublishedNotes);
   return `<!doctype html>
 <html lang="en">
@@ -43,12 +44,14 @@ export function renderNewPage(page, main, hasPublishedNotes = false) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="${root}assets/css/styles.css">
-    <script src="${root}assets/js/main.js" defer></script>
+    <script src="${root}assets/js/main.js" defer></script>${guide ? `
+    <link rel="stylesheet" href="${root}assets/css/guide.css">
+    <script src="${root}assets/js/guide.js" defer></script>` : ""}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 ${renderHeader(page, hasPublishedNotes)}
-    <main id="main-content" class="page-shell editorial-page">
+    <main id="main-content" class="page-shell ${guide ? "guide" : "editorial-page"}">
 ${main}
     </main>
 ${renderFooter(page)}
@@ -176,7 +179,7 @@ ${entries.map((entry) => {
   return `      <div class="editorial-intro workbench-intro">
         <p class="eyebrow">Current work</p>
         <h1>Workbench</h1>
-        <p>I'm trying to trace a trade back to the research that prompted it. I'm also trying to work out what a shopkeeper does when the money arrives and the order doesn't.</p>
+        <p>What happens to a trade idea after the analyst sends it to a client? And what does a shopkeeper do when the money arrives and the order doesn't?</p>
         ${model.reviewedAt ? `<p class="editorial-intro__reviewed">Last reviewed <time datetime="${escapeHtml(model.reviewedAt)}">${formatDate(model.reviewedAt)}</time></p>` : ""}
       </div>
       ${sections.length ? sections.join("\n") : '<p class="editorial-empty">Current work will live here.</p>'}
@@ -201,6 +204,19 @@ ${items.join("\n")}
 }
 
 export function renderNote(note, body) {
+  if (note.layout === "guide") {
+    return `      <article lang="en-GB" aria-labelledby="page-title">
+        <div class="guide__meta">
+          <a class="back-link" href="../"><span aria-hidden="true">&larr;</span> Back to notes</a>
+          <p class="guide__byline">
+            By <a href="../../" rel="author">Matt Canning</a>
+            <span aria-hidden="true">·</span>
+            <time datetime="${note.publishedAt}">${formatDate(note.publishedAt)}</time>
+          </p>
+        </div>
+${body}
+      </article>`;
+  }
   return `      <article class="note-detail">
         <a class="back-link" href="../"><span aria-hidden="true">&larr;</span> Back to notes</a>
         <p class="eyebrow"><time datetime="${note.publishedAt}">${formatDate(note.publishedAt)}</time></p>
@@ -216,12 +232,12 @@ export function renderContact() {
   return `      <div class="editorial-intro contact-intro">
         <p class="eyebrow">Contact</p>
         <h1>Get in <em>touch</em></h1>
-        <p>I'd be interested to hear what you're building, particularly if it's for people making investment decisions.</p>
+        <p>I'd be interested to hear what you're building. Who's it for and how do they manage without it at the moment?</p>
       </div>
-      <p class="contact-prompt">Who’s it for and how do they do it at the moment? That’s usually where I start.</p>
+      <p class="contact-prompt">I'm particularly interested in software for people making investment decisions. If you're building software with AI agents, I'd also like to hear which jobs you give them and which you keep for yourself.</p>
       <ul class="contact-list">
         <li><a href="https://www.linkedin.com/in/mttcnnng" rel="me">Message me on LinkedIn <span aria-hidden="true">↗</span></a></li>
-        <li><small>For Harkster or AlphaCapture</small><a href="mailto:hello@harkster.com">hello@harkster.com</a></li>
+        <li><small>For Harkster or Alpha Capture</small><a href="mailto:hello@harkster.com">hello@harkster.com</a></li>
       </ul>
 `;
 }
@@ -230,12 +246,13 @@ export function renderAboutSite() {
   return `      <article class="note-detail">
         <p class="eyebrow">About this website</p>
         <h1>Who wrote this?</h1>
-        <p class="note-detail__lede">I asked Codex to help me put together a website about the software I've built. It wrote the code for the website and most of the copy you're reading.</p>
+        <p class="note-detail__lede">I asked Codex to help me put together a website about the software I've built. It wrote the code for the site and drafted most of the project descriptions.</p>
         <div class="note-detail__body">
           <p>At one point the introduction included the line “I still like writing the code.”</p>
           <p>I thought that was quite funny, given who'd written it.</p>
           <p>I went through the projects with Codex, supplied the material and tried to explain what I'd been doing at the time. There’s a <a href="../builds/mp3-home-player/">photograph of me at my desk</a> in 2001. I came up with <a href="../ideas/syscretionary-com/">Syscretionary.com</a> in 2011. I can even tell you exactly how much the <a href="../notes/did-i-earn-the-pound/">wishing well</a> took.</p>
           <p>I also asked it to read things I'd written. It's quite an interesting exercise asking a computer to write something that sounds like you and then trying to explain why you wouldn't have said it.</p>
+          <p>I wrote <a href="../notes/the-agentic-engineering-workspace/">The Agentic Engineering Workspace</a> and ran the experiments in it. By the time I asked Codex to put it on the site, I was on my seventh version.</p>
           <h2>How it works</h2>
           <p>The <a href="../archive/">archive</a> holds the builds, companies and ideas. The <a href="../journey/">journey</a> puts them in context. An idea appearing here doesn't mean I built it.</p>
           <p>A small program written in JavaScript generates the pages. GitHub Pages serves the HTML, CSS, scripts and images. You can <a href="https://github.com/mttcnnng/mttcnnng.github.io">look through the source on GitHub</a>.</p>

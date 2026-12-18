@@ -11,9 +11,9 @@ publishes the repository root; it does not run the generator.
 
 ## Structure
 
-- `index.html` combines the latest build and Workbench update, a featured
-  Note with the original MP3 player photograph, six selected works and three
-  ideas. The Archive contains the complete catalogue.
+- `index.html` combines the original MP3 player photograph, the latest build
+  and Workbench update, six selected works, a featured guide from Notes and
+  three ideas. The Archive contains the complete catalogue.
 - `builds/*/index.html` contains static build detail pages for the portfolio.
 - `ideas/*/index.html` contains static idea detail pages.
 - `journey/index.html` tells the story in eight chapters.
@@ -147,9 +147,11 @@ prose-first layout with technical notes where the source supports them.
 New details use editorial rendering. Add their ID to the catalogue and an entry
 to the appropriate Journey chapter. The generator includes them in Archive and
 appends their routes to the sitemap without changing the original sitemap base.
-The 2026 additions are My Dream, My Wish and AlphaCapture. Home features
-AlphaCapture's public Research Directory. Its build page includes a local
-WebM walkthrough and a desktop screenshot. Harkster’s original Event Risk Calendar screenshot
+The 2026 additions are My Dream, My Wish and Alpha Capture. Home and Journey
+show a preview of the Alpha Capture website. The build page shows how a
+fictional publisher's research would reach an investor's watchlist. It also
+retains the free Research Directory's WebM walkthrough and desktop screenshot.
+Harkster’s original Event Risk Calendar screenshot
 can be opened from Journey and the project page.
 
 `_authoring/templates/metadata.mjs` applies the public title rule and resolves
@@ -250,6 +252,14 @@ An optional `cover` filename under `assets/img/builds/` or a path of the form
 `notes/<name>.svg` under `assets/img/` supplies the index thumbnail. The MP3
 and wishing well stories use project images for sharing. Other Notes get a
 typeset card via the same process as other new pages.
+
+The Agentic Engineering Workspace uses `"layout": "guide"`. This layout
+retains the shared site header, footer, date and metadata. Its authoring file
+supplies the title, introduction, linked outline and sections. Only guides load
+`assets/css/guide.css` and `assets/js/guide.js`. Keep the whitespace inside
+`pre` blocks intact for copying. The original PNGs live in
+`assets/img/notes/engineering-workspace/` and the downloadable ZIP lives in
+`assets/downloads/the-agentic-engineering-workspace/`.
 
 Generate the checked-in HTML after editing authoring content:
 

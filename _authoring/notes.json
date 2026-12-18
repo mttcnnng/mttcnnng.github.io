@@ -1,6 +1,16 @@
 {
   "notes": [
     {
+      "id": "the-agentic-engineering-workspace",
+      "status": "published",
+      "layout": "guide",
+      "title": "The Agentic Engineering Workspace",
+      "cover": "notes/engineering-workspace.svg",
+      "description": "How I organise software development when people and AI agents work together.",
+      "searchDescription": "How I organise software development with AI agents. Start with two Markdown files, then build a workspace with Codex skills, workflows and GitHub Projects.",
+      "publishedAt": "2026-12-18"
+    },
+    {
       "id": "what-happens-when-you-stop-writing-the-software",
       "cover": "notes/trading-hours.svg",
       "status": "published",

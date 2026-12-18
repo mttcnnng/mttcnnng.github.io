@@ -1,16 +1,16 @@
 {
-  "reviewedAt": "2026-12-12",
+  "reviewedAt": "2026-12-18",
   "entries": [
     {
       "id": "alphacapture",
-      "name": "AlphaCapture",
-      "description": "I can read a piece of research, agree with most of it and come up with a completely different trade to the person who wrote it.",
+      "name": "Alpha Capture",
+      "description": "We're starting with independent research publishers. We'd like them to be able to take a report they've already written, check the trade ideas we've picked out and send the ones they approve to their clients.",
       "details": [
-        "Six months later I'd quite like to know which of us, if either, got it right.",
-        "The free Research Directory is live. In the private product I'm working out how to get back to the paragraph that prompted a trade, even when I've interpreted it rather differently."
+        "The bit I'm particularly interested in is what happens when a publisher retracts an idea I've saved. I'd like to see that on my watchlist and still be able to look up the original paragraph.",
+        "The free Research Directory is live. We're building the software for publishing those ideas and tracking how they perform."
       ],
       "status": "building",
-      "updatedAt": "2026-12-12",
+      "updatedAt": "2026-12-18",
       "sortOrder": 10,
       "visible": true,
       "relatedIds": ["builds/alphacapture", "builds/harkster"],

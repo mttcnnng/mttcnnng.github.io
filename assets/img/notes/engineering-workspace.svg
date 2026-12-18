@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-labelledby="title">
+  <title id="title">An open folder with product notes, a workflow and code</title>
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#191916" opacity=".36"/>
+    </pattern>
+  </defs>
+  <path fill="#eae7de" d="M0 0h720v405H0z"/>
+  <circle fill="#f44921" cx="356" cy="197" r="174"/>
+  <path fill="url(#dots)" d="M0 174h720v144H0z"/>
+  <g transform="rotate(-6 360 206)" stroke="#191916" stroke-width="7" stroke-linejoin="round">
+    <path fill="#191916" d="M152 318V94h138l28 27h219v197z"/>
+    <g fill="#f8f6ef">
+      <g transform="rotate(-10 279 188)">
+        <path d="M202 67h162v190H202z"/>
+        <path d="M223 94h71m-71 23h118m-118 17h110m-110 17h93m-93 17h116"/>
+      </g>
+      <g transform="rotate(15 437 165)">
+        <path d="M355 55h153v195H355z"/>
+        <path d="M391 93v66m0-33h67v33" fill="none"/>
+        <circle cx="391" cy="92" r="11" fill="#f44921"/>
+        <circle cx="391" cy="159" r="11"/>
+        <circle cx="458" cy="159" r="11"/>
+      </g>
+      <path d="M155 318l45-122h175l28-21h181l-51 143z" fill="#191916" transform="translate(7 9)"/>
+      <path d="M152 318l45-122h175l28-21h181l-51 143z"/>
+    </g>
+    <path d="M331 228l-33 26 23 25m62-51 23 25-33 26" fill="none" stroke-width="10"/>
+    <path d="M368 219l-32 69" stroke="#f44921" stroke-width="10"/>
+  </g>
+</svg>

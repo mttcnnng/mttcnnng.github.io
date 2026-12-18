@@ -5,9 +5,9 @@
   "kind": "build",
   "root": "../../",
   "rendering": "legacy",
-  "title": "Equity Research Platform for Hedge Fund",
+  "title": "Equity Research Platform for Hedge Funds",
   "listing": {
-    "title": "Equity Research Platform for Hedge Fund",
+    "title": "Equity Research Platform for Hedge Funds",
     "summary": "Following a stock idea from an analyst's research through to the position in a hedge fund.",
     "dateLabel": "2005"
   },
@@ -18,7 +18,7 @@
     "ogDescription": "I built a platform to follow a stock from an analyst's research to a position in the portfolio. What did buying it do to the fund's risk?",
     "ogUrl": "https://mttcnnng.com/builds/equity-research-platform-for-hedge-funds/",
     "ogImage": "https://mttcnnng.com/assets/img/builds/equity-research-platform-for-hedge-funds-playful.png",
-    "ogImageAlt": "Equity Research Platform for Hedge Fund preview image",
+    "ogImageAlt": "Equity Research Platform for Hedge Funds preview image",
     "twitterCard": "summary_large_image",
     "twitterTitle": "Equity research software for hedge funds | Matt",
     "twitterDescription": "I built a platform to follow a stock from an analyst's research to a position in the portfolio. What did buying it do to the fund's risk?",

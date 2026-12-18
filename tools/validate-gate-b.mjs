@@ -103,6 +103,9 @@ for (const [file, before] of Object.entries(baseline.pages)) {
   const expectedHeadings = file === "ideas/non-slip-burger-buns/index.html"
     ? before.headings.map((heading) => heading.text === "App poster" ? { ...heading, text: "Concept poster" } : heading)
     : [...before.headings];
+  if (file === "builds/equity-research-platform-for-hedge-funds/index.html") {
+    expectedHeadings[0] = { level: 1, text: "Equity Research Platform for Hedge Funds" };
+  }
   if (file === "domains-for-sale/index.html") {
     // The sale list adds a heading per offer and retains both original anchors.
     expectedIds.push("offer", "offer-title", "enquiry-title");
