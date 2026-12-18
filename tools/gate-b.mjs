@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -152,6 +153,11 @@ export function loadGateB(legacyPages, locations) {
     const spec = page(`notes/${note.id}`, "notes", `${note.title} | Matt`, note.searchDescription ?? note.description);
     spec.headline = note.title;
     spec.layout = note.layout;
+    if (spec.layout === "guide") {
+      // Use the same cache key on Windows and on LF checkouts.
+      const css = readFileSync(join(root, "assets/css/guide.css"), "utf8").replaceAll("\r\n", "\n");
+      spec.guideCssVersion = createHash("sha256").update(css).digest("hex").slice(0, 12);
+    }
     spec.publishedAt = note.publishedAt;
     const body = readFileSync(join(authoring, "notes", `${note.id}.html`), "utf8");
     add(spec, renderNote(note, body));

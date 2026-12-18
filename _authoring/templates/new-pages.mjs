@@ -45,7 +45,7 @@ export function renderNewPage(page, main, hasPublishedNotes = false) {
     <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="${root}assets/css/styles.css">
     <script src="${root}assets/js/main.js" defer></script>${guide ? `
-    <link rel="stylesheet" href="${root}assets/css/guide.css">
+    <link rel="stylesheet" href="${root}assets/css/guide.css?v=${page.guideCssVersion}">
     <script src="${root}assets/js/guide.js" defer></script>` : ""}
   </head>
   <body>
