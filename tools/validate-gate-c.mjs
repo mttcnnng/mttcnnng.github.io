@@ -162,9 +162,17 @@ if (!existsSync(join(root, guide, "index.html"))) {
   const html = read(guide + "index.html");
   const download = "assets/downloads/the-agentic-engineering-workspace/workspace-files.zip";
   if (!html.includes('rel="author">Matt Canning</a>')) failures.push("The workspace guide is missing its byline");
+  const setup = section(html, "workspace-setup");
+  const context = section(html, "product-knowledge");
+  const workspace = section(html, "building-out-the-workspace");
+  if (!setup.includes('id="two-files"') || !setup.includes("AGENTS.md") || !setup.includes("docs/product.md")
+    || !context.includes('id="ask-about-email"') || !workspace.includes('id="completed-tree"')
+    || html.indexOf(setup) > html.indexOf(context) || html.indexOf(context) > html.indexOf(workspace)) {
+    failures.push("Part 2 must start with the two files and the email question before expanding the same workspace");
+  }
   if (!html.includes(`href="../../${download}" download`) || !existsSync(join(root, download))
     || !html.includes('src="../../assets/js/guide.js"') || !/href="\.\.\/\.\.\/assets\/css\/guide\.css\?v=[a-f0-9]{12}"/.test(html)
-    || (html.match(/<details\b/g) ?? []).length !== 29 || (html.match(/<pre\b/g) ?? []).length !== 58
+    || (html.match(/<details\b/g) ?? []).length !== 29 || (html.match(/<pre\b/g) ?? []).length !== 53
     || (html.match(/class="inspect-photo"/g) ?? []).length !== 6) {
     failures.push("The workspace guide must retain its download, assets, disclosures, examples and screenshots");
   }
