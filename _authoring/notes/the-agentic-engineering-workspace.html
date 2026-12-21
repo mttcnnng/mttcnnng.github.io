@@ -362,6 +362,7 @@ and what you couldn't verify.
               <p>I’m quite happy to test what happens at two in the morning. I’d prefer to do it at half past ten.</p>
               <p>How do I run the prices job on my machine? Can I get it to fail on the first attempt and succeed on the second? Where do I look to see what happened?</p>
               <p>I’d start with the README. We haven’t got one yet.</p>
+              <p>Come to think of it, I haven’t even told you where to get the code.</p>
               <p>Type <code>/quit</code> in <strong>Codex</strong>. We’ll carry on in <strong>Checks</strong>, in the same <code>my-project</code> folder.</p>
               <h3 class="folder-step" id="setup-02"><span>Step 01</span> Make room for the application</h3>
               <p>I keep a list of the application repositories in <code>repositories.json</code>. We haven’t got any to clone, so the list is empty. Git can ignore the checkouts and the copies of the skills I make for Claude Code.</p>
@@ -948,6 +949,7 @@ if ($LASTEXITCODE) { throw 'Check the push' }
               <p>It would probably take me less time to raise the first issue myself than to write a skill to do it.</p>
               <p>What takes me rather longer is finding out that you raised the same issue six months ago and we had a very good reason for closing it.</p>
               <p>I’ve called my <a href="https://developers.openai.com/codex/skills/">skill</a> <code>create-task</code>. The first few lines of <code>SKILL.md</code> give it a name and tell Codex when to use it. The rest is what I’d say to somebody raising an issue on our behalf.</p>
+              <p>Even if you’ve left GitHub out of this exercise, have a look at what I’ve asked the skill to do. You could quite reasonably ask somebody raising a ticket in Jira to do much the same thing.</p>
               <p>Type <code>/quit</code> in <strong>Codex</strong> and run this in <strong>Checks</strong>. We’ll check that Codex can find the skill locally. It needs GitHub to do the job.</p>
               <pre><code class="language-powershell">New-Item -ItemType Directory -Path .agents/skills/create-task -ErrorAction Stop
 
@@ -1254,7 +1256,7 @@ if ($LASTEXITCODE) { throw 'Check access to the Project' }
               </div>
               <p>I’d told Codex I wanted to be woken up. I’d checked its summary and agreed with it.</p>
               <p>I still hadn’t written it down in <code>docs/product.md</code>, the very file I’d told you to read.</p>
-              <p>Suppose you’d arranged for me to get one email as soon as the last retry failed, with the job name and a link to the run. Nothing if a retry succeeded. You’d have met every one of the acceptance criteria in my draft issue.</p>
+              <p>Suppose you’d arranged for me to get one email as soon as the last retry failed, with the job name and a link to the run. Nothing if a retry succeeded.</p>
               <p>Both your tests would have passed and I’d have slept until breakfast.</p>
               <p>I think I’d better add that sentence to the product notes before I have another day off.</p>
               <p>Mind you, if we ring the duty phone at two in the morning and nobody answers it, have we met the requirement?</p>
